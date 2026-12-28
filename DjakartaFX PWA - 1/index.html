@@ -1,0 +1,2730 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DjakartaFX — Trading & Signal App | PT. Mahadana Asta Berjangka</title>
+  <!-- PWA Manifest & Mobile Web App Meta -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta name="theme-color" content="#0B0F19" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DjakartaFX" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Official TradingView Real-Time Widget Library -->
+  <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            dfx: {
+              black: '#07090E',
+              surface: '#0B0F19',
+              card: '#111827',
+              border: '#1E293B',
+              navy: '#0E3A75',
+              blue: '#1D63B8',
+              cyan: '#38BDF8',
+              red: '#D91E2A',
+              crimson: '#E11D2E',
+              gold: '#D4AF37',
+              bronze: '#C9A24B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      background-color: #05070B;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    /* Hide Scrollbar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth Horizontal Drag Containers */
+    .h-scroll-track {
+      cursor: grab;
+      user-select: none;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+    }
+    .h-scroll-track:active,
+    .h-scroll-track.is-dragging {
+      cursor: grabbing;
+      scroll-behavior: auto;
+    }
+
+    /* Theme Accent Variables */
+    :root {
+      --accent-primary: #1D63B8;
+      --accent-secondary: #D91E2A;
+      --accent-gold: #D4AF37;
+      --accent-glow: rgba(29, 99, 184, 0.38);
+    }
+    body.theme-crimson {
+      --accent-primary: #D91E2A;
+      --accent-secondary: #991B1B;
+      --accent-glow: rgba(217, 30, 42, 0.42);
+    }
+    body.theme-cyber {
+      --accent-primary: #0E3A75;
+      --accent-secondary: #1D63B8;
+      --accent-glow: rgba(14, 58, 117, 0.48);
+    }
+
+    .dfx-gradient-btn {
+      background: linear-gradient(135deg, #0E3A75 0%, #1D63B8 48%, #D91E2A 100%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 8px 24px -4px var(--accent-glow);
+    }
+    .dfx-gradient-btn:active {
+      transform: scale(0.97);
+    }
+
+    .dfx-center-fab {
+      background: linear-gradient(135deg, #0E3A75 0%, #1D63B8 45%, #D91E2A 100%);
+      border: 1.5px solid #D4AF37;
+      box-shadow: 0 0 0 4px #07090E, 0 8px 22px rgba(29, 99, 184, 0.5), 0 4px 16px rgba(217, 30, 42, 0.45);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .dfx-center-fab:hover {
+      transform: translateY(-2px) scale(1.04);
+    }
+    .dfx-center-fab:active {
+      transform: scale(0.95);
+    }
+
+    /* Animations */
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.05); }
+    }
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-glow {
+      animation: pulseGlow 3.4s infinite ease-in-out;
+    }
+    .animate-float {
+      animation: floatLogo 3.8s infinite ease-in-out;
+    }
+    .animate-slide-up {
+      animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .bg-trading-grid {
+      background-size: 28px 28px;
+      background-image: 
+        linear-gradient(to right, rgba(29, 99, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(217, 30, 42, 0.04) 1px, transparent 1px);
+    }
+
+    /* Dynamic Safe Area Padding for All Mobile Screens */
+    .safe-top {
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+    .safe-bottom {
+      padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
+    }
+
+    /* Smooth Rotating Partner Subtitle */
+    #header-partner-text {
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .partner-fade-out {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+
+    /* Smooth Running Text Ticker (Chart + News + Promo) */
+    @keyframes dfxMarquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .dfx-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: dfxMarquee 26s linear infinite;
+    }
+    .dfx-marquee-wrap:hover .dfx-marquee-track,
+    .dfx-marquee-wrap:active .dfx-marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Custom iOS-style Toggle Switch for Settings */
+    .dfx-toggle {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 44px;
+      height: 24px;
+      border-radius: 9999px;
+      background-color: #475569;
+      transition: background-color 0.25s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .dfx-toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .dfx-toggle-thumb {
+      position: absolute;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .dfx-toggle input:checked + .dfx-toggle-thumb {
+      transform: translateX(20px);
+    }
+    .dfx-toggle:has(input:checked) {
+      background-color: #1D63B8;
+    }
+
+    /* ===================================================================== */
+    /* SEASONAL THEME: NATAL & TAHUN BARU (AUTO-DETECTED)                    */
+    /* ===================================================================== */
+    body.season-xmas-newyear {
+      --accent-primary: #1D63B8;
+      --accent-secondary: #C81E2B;
+      --accent-gold: #E5C158;
+      --accent-glow: rgba(212, 175, 55, 0.35);
+    }
+    body.season-xmas-newyear #app-shell {
+      border-color: rgba(212, 175, 55, 0.45);
+      box-shadow: 0 0 65px rgba(200, 30, 43, 0.22), 0 0 30px rgba(212, 175, 55, 0.16);
+    }
+    @keyframes snowFall {
+      0% { transform: translateY(-10vh) translateX(0px) rotate(0deg); opacity: 0; }
+      8% { opacity: 0.95; }
+      88% { opacity: 0.85; }
+      100% { transform: translateY(106vh) translateX(28px) rotate(360deg); opacity: 0; }
+    }
+    @keyframes snowSway {
+      0%, 100% { transform: translateY(-10vh) translateX(0px) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.92; }
+      50% { transform: translateY(50vh) translateX(-18px) rotate(180deg); opacity: 0.9; }
+      90% { opacity: 0.78; }
+      100% { transform: translateY(106vh) translateX(16px) rotate(360deg); opacity: 0; }
+    }
+    .dfx-snowflake {
+      position: absolute;
+      top: -16px;
+      color: #FFFFFF;
+      user-select: none;
+      pointer-events: none;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 10px rgba(186, 230, 253, 0.75));
+      line-height: 1;
+    }
+
+    /* Realistic Snow-Capped Effect on Top of Cards/Columns during Natal & Tahun Baru */
+    body.season-xmas-newyear #view-home > div,
+    body.season-xmas-newyear #view-home > button,
+    body.season-xmas-newyear #view-home .grid > button,
+    body.season-xmas-newyear #view-home .grid > div {
+    /* Cute Santa Claus Doll Accent on Top Corner of Widget Cards during Natal & Tahun Baru */
+    body.season-xmas-newyear #view-home > div,
+    body.season-xmas-newyear #view-home > button,
+    body.season-xmas-newyear #view-home .grid > button,
+    body.season-xmas-newyear #view-home .grid > div {
+      position: relative;
+    }
+    body.season-xmas-newyear #view-home > div::after,
+    body.season-xmas-newyear #view-home > button::after,
+    body.season-xmas-newyear #view-home .grid > button::after,
+    body.season-xmas-newyear #view-home .grid > div::after {
+      content: '🎅';
+      position: absolute;
+      top: -10px;
+      right: 8px;
+      font-size: 16px;
+      line-height: 1;
+      pointer-events: none;
+      z-index: 20;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+    }
+    /* Keep compact marquee, greeting banner's inner grid, and footer copyright clean */
+    body.season-xmas-newyear .dfx-marquee-wrap::after,
+    body.season-xmas-newyear #view-home > div:last-child::after,
+    body.season-xmas-newyear #view-home .grid > button::before,
+    body.season-xmas-newyear #view-home > div::before,
+    body.season-xmas-newyear #view-home > button::before,
+    body.season-xmas-newyear #view-home .grid > div::before {
+      display: none !important;
+      content: none !important;
+    }
+    body.season-xmas-newyear #view-home > div:last-child > div:first-child {
+      position: relative;
+    }
+    body.season-xmas-newyear #view-home > div:last-child > div:first-child::after {
+      content: '🎅';
+      position: absolute;
+      top: -10px;
+      right: 10px;
+      font-size: 16px;
+      line-height: 1;
+      pointer-events: none;
+      z-index: 20;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+    }
+  </style>
+</head>
+<body class="w-full h-[100dvh] flex items-center justify-center bg-[#030407]">
+
+  <!-- Adaptive Full-Viewport Mobile App Container (Auto-fits 100% of user's phone pixel width & height) -->
+  <div id="app-shell" class="relative w-full h-[100dvh] md:max-w-[460px] md:h-[94dvh] md:rounded-[34px] md:border-[2px] md:border-slate-800/90 md:shadow-[0_0_65px_rgba(14,58,117,0.35)] bg-dfx-black overflow-hidden flex flex-col">
+
+    <!-- Subtle Seasonal Snow Overlay (Active during Natal & Tahun Baru) -->
+    <div id="seasonal-snow-layer" class="pointer-events-none absolute inset-0 z-0 overflow-hidden hidden"></div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. SPLASH & ONBOARDING SCREEN (EXACT DJAKARTAFX LOGO + DEMO / VIP)    -->
+    <!-- ===================================================================== -->
+    <div id="splash-screen" class="absolute inset-0 z-40 bg-[#05070B]/75 bg-trading-grid flex flex-col justify-between overflow-y-auto no-scrollbar px-4 sm:px-5 safe-top safe-bottom transition-opacity duration-500">
+      
+      <!-- Ambient Royal Blue & Crimson Orbs -->
+      <div class="pointer-events-none absolute -top-16 -left-16 w-60 h-60 rounded-full bg-dfx-navy/35 blur-3xl animate-glow"></div>
+      <div class="pointer-events-none absolute top-28 -right-16 w-60 h-60 rounded-full bg-dfx-red/25 blur-3xl animate-glow" style="animation-delay: 1.5s;"></div>
+
+      <!-- Exact Djakartafx Geometric Brand Logo Hero -->
+      <div class="relative z-10 flex flex-col items-center text-center mt-1">
+        <div class="animate-float relative flex flex-col items-center">
+          <!-- Exact Geometric Logo SVG matching uploaded brand mark -->
+          <svg class="w-44 h-36 sm:w-52 sm:h-44 drop-shadow-[0_14px_30px_rgba(0,0,0,0.95)]" viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Deep Metallic Royal Blue Gradient -->
+              <linearGradient id="metalBlue" x1="70" y1="35" x2="180" y2="160" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2259A8"/>
+                <stop offset="48%" stop-color="#103B7A"/>
+                <stop offset="100%" stop-color="#071F45"/>
+              </linearGradient>
+              <!-- Bright Metallic Crimson Red Gradient -->
+              <linearGradient id="metalRed" x1="135" y1="10" x2="175" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FF3344"/>
+                <stop offset="55%" stop-color="#DC1826"/>
+                <stop offset="100%" stop-color="#990D17"/>
+              </linearGradient>
+              <!-- Warm Gold Bevel Border Gradient -->
+              <linearGradient id="goldBevel" x1="65" y1="12" x2="195" y2="180" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFE89E"/>
+                <stop offset="45%" stop-color="#C9A24B"/>
+                <stop offset="78%" stop-color="#F6D57E"/>
+                <stop offset="100%" stop-color="#8A6824"/>
+              </linearGradient>
+              <!-- Golden Flare Line Gradient -->
+              <radialGradient id="goldFlare" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0%" stop-color="#FFEAA3" stop-opacity="0.98"/>
+                <stop offset="45%" stop-color="#D4AF37" stop-opacity="0.48"/>
+                <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Top-Right Bold Red '+' Cross Symbol with Gold Bevel -->
+            <path d="M144 12H157V23H168V36H157V47H144V36H133V23H144V12Z" fill="url(#metalRed)" stroke="url(#goldBevel)" stroke-width="1.6" stroke-linejoin="miter"/>
+
+            <!-- Detached Top-Left Metallic Blue Square -->
+            <rect x="85" y="38" width="20" height="20" fill="url(#metalBlue)" stroke="url(#goldBevel)" stroke-width="1.6"/>
+
+            <!-- Detached Bottom-Left Smaller Metallic Blue Square -->
+            <rect x="74" y="135" width="17" height="17" fill="url(#metalBlue)" stroke="url(#goldBevel)" stroke-width="1.6"/>
+
+            <!-- Main Left Vertical Pillar extending slightly below bottom loop -->
+            <rect x="96" y="64" width="22" height="92" fill="url(#metalBlue)" stroke="url(#goldBevel)" stroke-width="1.6"/>
+
+            <!-- Connected Right-Hand Hook Loop (Top notch step + hollow center + flush bottom) -->
+            <path d="M118 49H171V148H118V132H151V65H118V49Z" fill="url(#metalBlue)" stroke="url(#goldBevel)" stroke-width="1.6" stroke-linejoin="miter"/>
+
+            <!-- Wordmark: 'Djakarta' (Metallic Navy Blue + Gold Outline) & 'fx' (Bright Red + Gold Outline) -->
+            <text x="130" y="191" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="33" letter-spacing="-0.6">
+              <tspan fill="url(#metalBlue)" stroke="url(#goldBevel)" stroke-width="0.95" paint-order="stroke">Djakarta</tspan><tspan fill="url(#metalRed)" stroke="url(#goldBevel)" stroke-width="0.95" paint-order="stroke">fx</tspan>
+            </text>
+
+            <!-- Subtle Warm Golden Light Flare Underneath -->
+            <ellipse cx="130" cy="202" rx="88" ry="3.2" fill="url(#goldFlare)"/>
+          </svg>
+        </div>
+
+        <div class="-mt-1 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-dfx-gold/30 text-[11px] text-slate-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-dfx-gold"></span>
+          <span>Mitra Resmi <strong class="text-white">PT. Mahadana Asta Berjangka</strong></span>
+        </div>
+      </div>
+
+      <!-- Registration / Free Demo Trial Form Card -->
+      <div id="onboarding-card" class="relative z-10 my-3 bg-dfx-surface/95 backdrop-blur-xl border border-slate-800/90 rounded-3xl p-4 shadow-[0_20px_50px_rgba(0,0,0,0.85)] animate-slide-up">
+        <!-- Mode Switcher Tabs -->
+        <div class="grid grid-cols-2 gap-1.5 p-1 bg-dfx-black rounded-2xl border border-slate-800/80 mb-3.5">
+          <button type="button" id="tab-demo-btn" onclick="switchAuthTab('demo')" class="py-2 px-2 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-dfx-navy to-dfx-blue text-white border border-dfx-gold/30 shadow-md">
+            Uji Coba Demo
+          </button>
+          <button type="button" id="tab-real-btn" onclick="switchAuthTab('real')" class="py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all">
+            Daftar Akun / VIP
+          </button>
+        </div>
+
+        <div id="auth-subtitle" class="mb-3">
+          <h2 class="text-sm font-bold text-white">Akses Gratis Sinyal & Chart Real-Time</h2>
+          <p class="text-[11px] text-slate-400 mt-0.5">Coba fitur lengkap Djakartafx dengan saldo virtual $10,000.</p>
+        </div>
+
+        <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-2.5">
+          <div>
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">Nama Lengkap</label>
+            <input id="input-name" type="text" required placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-blue transition-colors" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-medium text-slate-300 mb-1">No. WhatsApp</label>
+              <input id="input-wa" type="tel" required placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-blue transition-colors" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-300 mb-1">Email Aktif</label>
+              <input id="input-email" type="email" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-blue transition-colors" />
+            </div>
+          </div>
+
+          <div id="broker-field" class="hidden">
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">ID Akun Mahadana (Opsional)</label>
+            <input id="input-broker-id" type="text" placeholder="Contoh: MAB-882910 (Kosongkan jika baru)" class="w-full px-3.5 py-2.5 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-red transition-colors" />
+          </div>
+
+          <button type="submit" id="auth-submit-btn" class="w-full mt-2 py-3 rounded-xl dfx-gradient-btn text-white font-bold text-xs tracking-wide uppercase flex items-center justify-center gap-2 transition-all">
+            <span>Mulai Uji Coba Demo</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+        </form>
+
+        <!-- Quick Instant Demo Entry -->
+        <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between">
+          <span class="text-[11px] text-slate-400">Ingin langsung melihat?</span>
+          <button type="button" onclick="enterInstantDemo()" class="text-[11px] font-bold text-dfx-gold hover:text-white underline underline-offset-2 transition-colors">
+            Masuk Tamu Demo &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- Small White Copyright Footer at Bottom of Splash Screen -->
+      <div class="relative z-10 text-center pt-1">
+        <p class="text-[11px] font-medium text-white tracking-wide">DjakartaFX - 2026</p>
+      </div>
+    </div>
+
+
+    <!-- ===================================================================== -->
+    <!-- 2. MAIN APPLICATION WORKSPACE                                         -->
+    <!-- ===================================================================== -->
+    <div id="main-app" class="hidden relative z-10 flex-1 flex flex-col h-full overflow-hidden bg-transparent">
+
+      <!-- Persistent Top App Header with Exact Djakartafx Logo -->
+      <header class="px-3.5 sm:px-4 safe-top pb-2.5 bg-dfx-surface/95 backdrop-blur-md border-b border-slate-800/80 flex items-center justify-between shrink-0 z-20">
+        <div class="flex items-center gap-2.5">
+          <!-- Exact Mini Emblem SVG matching uploaded logo -->
+          <div class="w-10 h-10 rounded-xl bg-[#070A11] border border-dfx-gold/40 flex items-center justify-center shadow-inner shrink-0">
+            <svg class="w-8 h-8" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M68 7H77V15H85V24H77V32H68V24H60V15H68V7Z" fill="#DC1826" stroke="#D4AF37" stroke-width="1.4"/>
+              <rect x="26" y="25" width="14" height="14" fill="#13458C" stroke="#D4AF37" stroke-width="1.4"/>
+              <rect x="18" y="93" width="12" height="12" fill="#13458C" stroke="#D4AF37" stroke-width="1.4"/>
+              <rect x="34" y="44" width="16" height="65" fill="#13458C" stroke="#D4AF37" stroke-width="1.4"/>
+              <path d="M50 33H88V103H50V91H74V45H50V33Z" fill="#0D346E" stroke="#D4AF37" stroke-width="1.4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-sm tracking-tight text-white">Djakarta<span class="text-dfx-crimson">fx</span></span>
+              <span id="header-badge" class="px-1.5 py-0.5 text-[9px] font-bold uppercase rounded bg-dfx-navy/60 text-dfx-gold border border-dfx-gold/40">DEMO</span>
+            </div>
+            <p id="header-partner-text" class="text-[10px] text-slate-400 truncate max-w-[175px]">PT. Mahadana Asta Berjangka</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="text-right">
+            <div class="flex items-center justify-end gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+              <span class="text-[10px] font-bold text-emerald-400">SYNC LIVE</span>
+            </div>
+            <span id="wib-clock" class="text-[10px] font-mono text-slate-300">10:06:00 WIB</span>
+          </div>
+          <button onclick="switchTab('tanya')" title="Tanya Djakarta AI" class="w-8 h-8 rounded-full bg-gradient-to-tr from-dfx-navy via-dfx-blue to-dfx-red p-[1.5px] border border-dfx-gold/50">
+            <div class="w-full h-full rounded-full bg-dfx-black flex items-center justify-center text-[10px] font-black text-white">
+              AI
+            </div>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Main Content Container -->
+      <main id="content-area" class="flex-1 overflow-y-auto no-scrollbar pb-24">
+
+        <!-- =============================================================== -->
+        <!-- TAB 1: HOME (BERANDA - QUICK ACCESS CHART, SIGNAL, NEWS & MAB)  -->
+        <!-- =============================================================== -->
+        <section id="view-home" class="p-3.5 space-y-3">
+
+          <!-- Dynamic Seasonal Banner (Shown automatically during active season) -->
+          <div id="home-season-banner" class="hidden rounded-2xl bg-gradient-to-r from-[#2A0B12] via-[#0B172C] to-[#261B0A] border border-dfx-gold/45 px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-lg">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span id="season-banner-icon" class="text-lg shrink-0">🎄</span>
+              <div class="min-w-0">
+                <p id="season-banner-title" class="text-[11px] font-extrabold text-dfx-gold truncate">Season's Greetings • Natal &amp; Tahun Baru</p>
+                <p id="season-banner-sub" class="text-[9.5px] text-slate-200 truncate">Selamat Hari Natal 2026 &amp; Menyambut Tahun Baru 2027</p>
+              </div>
+            </div>
+            <span id="season-banner-badge" class="px-1.5 py-0.5 rounded bg-dfx-gold/20 border border-dfx-gold/40 text-dfx-gold text-[8.5px] font-black shrink-0">2026/27</span>
+          </div>
+
+          <!-- Greeting & Account Summary Banner -->
+          <div class="rounded-2xl bg-gradient-to-r from-[#0B1324] via-[#0E172A] to-[#1A0D13] border border-slate-800/90 p-3 flex items-center justify-between shadow-md">
+            <div class="min-w-0">
+              <p class="text-[10px] text-slate-400">Selamat datang kembali,</p>
+              <h1 id="home-user-name" class="text-sm font-extrabold text-white truncate">Trader DjakartaFX</h1>
+            </div>
+            <div class="text-right shrink-0 pl-2">
+              <span class="text-[9px] text-slate-400 uppercase tracking-wider block">Status Akun</span>
+              <span id="home-account-type" class="inline-flex items-center gap-1 text-[11px] font-bold text-dfx-gold">
+                <span class="w-1.5 h-1.5 rounded-full bg-dfx-gold"></span>
+                Demo Account
+              </span>
+            </div>
+          </div>
+
+          <!-- Running Text Ticker: Live Chart Text + Berita Terupdate + Promo DjakartaFX -->
+          <div class="dfx-marquee-wrap relative overflow-hidden rounded-xl bg-dfx-surface/95 border border-dfx-gold/30 py-2 px-0 shadow-inner">
+            <div class="dfx-marquee-track items-center gap-6 px-3 text-[10.5px] font-mono whitespace-nowrap">
+              <!-- Set 1 -->
+              <span class="inline-flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded bg-dfx-gold/20 text-dfx-gold text-[8.5px] font-black font-sans">PROMO DFX</span>
+                <span class="font-sans font-semibold text-white">Gabung VIP Gratis via PT. Mahadana &amp; Diskon Merchandise s/d 20%!</span>
+              </span>
+              <span class="text-slate-600">•</span>
+              <span class="inline-flex items-center gap-1 text-slate-200"><b class="text-dfx-gold">XAUUSD</b> 2658.50 <span class="text-emerald-400 font-bold">+0.42% ▲</span></span>
+              <span class="inline-flex items-center gap-1 text-slate-200"><b class="text-white">EURUSD</b> 1.0558 <span class="text-dfx-crimson font-bold">-0.18% ▼</span></span>
+              <span class="inline-flex items-center gap-1 text-slate-200"><b class="text-white">GBPUSD</b> 1.2640 <span class="text-emerald-400 font-bold">+0.15% ▲</span></span>
+              <span class="inline-flex items-center gap-1 text-slate-200"><b class="text-white">USDJPY</b> 153.45 <span class="text-emerald-400 font-bold">+0.22% ▲</span></span>
+              <span class="inline-flex items-center gap-1 text-slate-200"><b class="text-dfx-cyan">BTCUSD</b> 97,420 <span class="text-emerald-400 font-bold">+1.85% ▲</span></span>
+              <span class="text-slate-600">•</span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded bg-dfx-red/25 text-dfx-crimson text-[8.5px] font-black font-sans">UPDATE</span>
+                <span id="marquee-news-text-1" class="font-sans text-slate-200">XAUUSD bertahan kokoh di atas zona Demand M15.</span>
+              </span>
+              <span class="text-slate-600">•</span>
+              <!-- Set 2 (Duplicate for seamless infinite loop) -->
+              <span class="inline-flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded bg-dfx-gold/20 text-dfx-gold text-[8.5px] font-black font-sans">PROMO DFX</span>
+                <span class="font-sans font-semibold text-white">Gabung VIP Gratis via PT. Mahadana &amp; Diskon Merchandise s/d 20%!</span>
+              </span>
+              <span class="text-slate-600">•</span>
+              <span class="inline-flex items-center gap-1 text-slate-200"><b class="text-dfx-gold">XAUUSD</b> 2658.50 <span class="text-emerald-400 font-bold">+0.42% ▲</span></span>
+              <span class="inline-flex items-center gap-1 text-slate-200"><b class="text-white">EURUSD</b> 1.0558 <span class="text-dfx-crimson font-bold">-0.18% ▼</span></span>
+              <span class="inline-flex items-center gap-1 text-slate-200"><b class="text-white">GBPUSD</b> 1.2640 <span class="text-emerald-400 font-bold">+0.15% ▲</span></span>
+              <span class="inline-flex items-center gap-1 text-slate-200"><b class="text-white">USDJPY</b> 153.45 <span class="text-emerald-400 font-bold">+0.22% ▲</span></span>
+              <span class="inline-flex items-center gap-1 text-slate-200"><b class="text-dfx-cyan">BTCUSD</b> 97,420 <span class="text-emerald-400 font-bold">+1.85% ▲</span></span>
+              <span class="text-slate-600">•</span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded bg-dfx-red/25 text-dfx-crimson text-[8.5px] font-black font-sans">UPDATE</span>
+                <span id="marquee-news-text-2" class="font-sans text-slate-200">XAUUSD bertahan kokoh di atas zona Demand M15.</span>
+              </span>
+              <span class="text-slate-600">•</span>
+            </div>
+          </div>
+
+          <!-- 1. BREAKING NEWS & KALENDER WIB -->
+          <button type="button" onclick="switchTab('news')" class="w-full rounded-2xl bg-dfx-surface/95 border border-slate-800 hover:border-dfx-gold/40 p-3 flex flex-col gap-2.5 text-left transition-all active:scale-[0.99]">
+            <div class="w-full flex items-center justify-between">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-dfx-gold/15 border border-dfx-gold/30 flex items-center justify-center text-dfx-gold shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                </div>
+                <div class="text-left min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-dfx-crimson animate-pulse shrink-0"></span>
+                    <span class="text-xs font-extrabold text-white truncate">Breaking News & Kalender WIB</span>
+                  </div>
+                  <p class="text-[10px] text-slate-400 truncate">Berita pasar emas & jadwal rilis High-Impact real-time</p>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-slate-400 shrink-0 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </div>
+
+            <!-- 2 Compact Columns Inside the Same Unified Card -->
+            <div class="w-full pt-2.5 border-t border-slate-800/80 grid grid-cols-2 divide-x divide-slate-800/80">
+              <!-- Column 1: Berita Terupdate -->
+              <div class="pr-2.5 min-w-0">
+                <div class="flex items-center justify-between gap-1 mb-1">
+                  <span class="text-[9px] font-extrabold uppercase tracking-wide text-dfx-cyan">Berita Terupdate</span>
+                  <span id="home-news-time" class="text-[8.5px] font-mono text-emerald-400 shrink-0">Baru</span>
+                </div>
+                <p id="home-news-snippet" class="text-[10px] font-semibold text-slate-200 leading-snug line-clamp-2">
+                  XAUUSD bertahan kokoh di atas zona Demand M15.
+                </p>
+              </div>
+
+              <!-- Column 2: Kalender Ekonomi Mendatang -->
+              <div class="pl-2.5 min-w-0">
+                <div class="flex items-center justify-between gap-1 mb-1">
+                  <span class="text-[9px] font-extrabold uppercase tracking-wide text-dfx-gold">Kalender WIB</span>
+                  <span class="px-1 py-0.2 rounded bg-dfx-red/20 text-dfx-crimson text-[7.5px] font-black shrink-0">HIGH</span>
+                </div>
+                <p class="text-[10px] font-semibold text-slate-200 leading-snug line-clamp-2">
+                  US Retail Sales (m/m) • <span class="font-mono text-dfx-gold">20:30 WIB</span>
+                </p>
+              </div>
+            </div>
+          </button>
+
+          <!-- 2. SIGNAL BERJALAN & LIMIT ORDER -->
+          <div class="rounded-2xl bg-gradient-to-br from-[#2B0C14]/80 via-dfx-surface to-[#0E111D] border border-dfx-red/40 p-3.5 space-y-2.5 shadow-lg">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-xl bg-dfx-red/20 border border-dfx-red/40 flex items-center justify-center text-dfx-crimson shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-dfx-crimson animate-pulse"></span>
+                    <h3 class="text-xs font-extrabold text-white">Signal Berjalan &amp; Limit Order</h3>
+                  </div>
+                  <p class="text-[9.5px] text-slate-400">Setup aktif &amp; pending order harian • 84.5% WR</p>
+                </div>
+              </div>
+              <button type="button" onclick="switchTab('signal')" class="text-[10.5px] font-bold text-dfx-gold hover:text-white shrink-0">
+                Lihat Semua &rsaquo;
+              </button>
+            </div>
+
+            <div id="home-running-signals" class="space-y-2">
+              <!-- Populated dynamically by renderSignals() -->
+            </div>
+          </div>
+
+          <!-- 3. CHART LIVE XAUUSD -->
+          <div class="rounded-2xl bg-gradient-to-br from-[#0E2447]/70 via-dfx-surface to-[#0B1220] border border-dfx-blue/45 p-3 space-y-2.5 shadow-lg">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-xl bg-dfx-blue/20 border border-dfx-blue/40 flex items-center justify-center text-dfx-cyan shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+                </div>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <h3 class="text-xs font-extrabold text-white">Chart Live XAUUSD</h3>
+                    <span class="px-1.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[8px] font-bold">● LIVE</span>
+                  </div>
+                  <p class="text-[9.5px] text-slate-400">OANDA:XAUUSD • M15 Real-Time</p>
+                </div>
+              </div>
+              <button type="button" onclick="openFullChartForPair('OANDA:XAUUSD', 'XAUUSD')" class="px-2.5 py-1 rounded-xl bg-dfx-blue/25 border border-dfx-blue/50 text-[10px] font-bold text-white hover:bg-dfx-blue shrink-0">
+                Full Chart &rsaquo;
+              </button>
+            </div>
+
+            <div class="w-full h-[260px] rounded-xl overflow-hidden border border-slate-800 bg-dfx-black">
+              <div id="tv-home-chart" class="w-full h-full"></div>
+            </div>
+          </div>
+
+          <!-- WATCHLIST EDUCATOR (Inspired by KOL Watchlist Layout) -->
+          <div class="rounded-2xl bg-dfx-surface/95 border border-slate-800/90 p-3.5 space-y-3 shadow-lg">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold text-white tracking-tight">Watchlist Educator</h3>
+              <button type="button" onclick="openAllEducators()" class="text-[11px] font-semibold text-dfx-gold hover:text-white transition-colors">
+                Lihat Semua
+              </button>
+            </div>
+
+            <!-- Disclaimer Banner -->
+            <div class="rounded-xl bg-white/[0.04] border border-slate-700/70 px-3 py-2 flex items-start gap-2">
+              <svg class="w-4 h-4 text-slate-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <p class="text-[10px] text-slate-300 leading-snug">
+                Bukan saran investasi. Trading berjangka mengandung risiko. Lakukan riset & manajemen risiko sebelum bertransaksi.
+              </p>
+            </div>
+
+            <!-- Horizontal Scrollable Educator Cards -->
+            <div id="watchlist-educator-strip" class="h-scroll-track flex gap-3 overflow-x-auto no-scrollbar pb-1">
+              <!-- Populated dynamically by renderWatchlistEducators() -->
+            </div>
+          </div>
+
+          <!-- JADWAL EVENT: ZOOM, WEBINAR & SEMINAR (Info Terdekat) -->
+          <button type="button" onclick="openEventsPage()" class="w-full text-left rounded-2xl bg-gradient-to-br from-[#0B162C] via-dfx-surface to-[#1B0D14] border border-dfx-blue/40 hover:border-dfx-gold/60 p-3.5 space-y-2.5 shadow-lg transition-all active:scale-[0.99]">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-xl bg-dfx-blue/20 border border-dfx-blue/40 flex items-center justify-center text-dfx-cyan shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-xs font-extrabold text-white leading-tight">Jadwal Event &amp; Edukasi</h3>
+                  <p class="text-[9.5px] text-slate-400">Zoom, Webinar, Live Trade &amp; Seminar</p>
+                </div>
+              </div>
+              <span class="text-[10.5px] font-bold text-dfx-gold shrink-0">Lihat Semua &rsaquo;</span>
+            </div>
+
+            <!-- Nearest Upcoming Event Highlight -->
+            <div id="home-next-event-card" class="rounded-xl bg-dfx-black/80 border border-slate-800/90 p-2.5 flex items-center justify-between gap-2.5">
+              <!-- Populated dynamically by renderHomeNextEvent() -->
+            </div>
+          </button>
+
+          <!-- INFO BROKER & PARTNERSHIP (SIDE-BY-SIDE COMPACT 2 COLUMNS) -->
+          <div class="grid grid-cols-2 gap-2.5 items-stretch">
+            <!-- LEFT: PT. Mahadana Asta Berjangka -->
+            <div class="rounded-2xl bg-gradient-to-br from-[#0B1528] via-[#0B0F19] to-[#1D0C12] border border-dfx-blue/35 p-3 shadow-lg flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-1.5 mb-2">
+                  <!-- Ornamental Gold & White Tile Logo -->
+                  <div class="w-9 h-9 rounded-xl bg-[#080B12] border border-[#B59436]/70 p-1 flex items-center justify-center shrink-0">
+                    <svg class="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M52 14C66 4 86 6 100 18C114 6 134 4 148 14C162 4 182 14 186 32C196 46 194 66 182 80C194 94 194 106 182 120C194 134 196 154 186 168C182 186 162 196 148 186C134 196 114 194 100 182C86 194 66 196 52 186C38 196 18 186 14 168C4 154 6 134 18 120C6 106 6 94 18 80C6 66 4 46 14 32C18 14 38 4 52 14Z" fill="#B59436"/>
+                      <path d="M54 22C66 13 84 15 96 26L100 30L104 26C116 15 134 13 146 22C158 13 175 21 178 36C187 48 185 66 174 78L170 82L174 86C185 96 185 104 174 114L170 118L174 122C185 134 187 152 178 164C175 179 158 187 146 178C134 187 116 185 104 174L100 170L96 174C84 185 66 187 54 178C42 187 25 179 22 164C13 152 15 134 26 122L30 118L26 114C15 104 15 96 26 86L30 82L26 78C15 66 13 48 22 36C25 21 42 13 54 22Z" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="round"/>
+                      <path d="M98 28C91 37 88 53 96 63C103 71 117 69 121 59C124 51 117 44 109 47" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+                      <path d="M102 28C109 37 112 53 104 63C97 71 83 69 79 59C76 51 83 44 91 47" stroke="#B59436" stroke-width="11" stroke-linecap="round"/>
+                      <path d="M102 28C109 37 112 53 104 63C97 71 83 69 79 59C76 51 83 44 91 47" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+                      <path d="M102 172C109 163 112 147 104 137C97 129 83 131 79 141C76 149 83 156 91 153" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+                      <path d="M98 172C91 163 88 147 96 137C103 129 117 131 121 141C124 149 117 156 109 153" stroke="#B59436" stroke-width="11" stroke-linecap="round"/>
+                      <path d="M98 172C91 163 88 147 96 137C103 129 117 131 121 141C124 149 117 156 109 153" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+                      <path d="M28 102C37 109 53 112 63 104C71 97 69 83 59 79C51 76 44 83 47 91" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+                      <path d="M28 98C37 91 53 88 63 96C71 103 69 117 59 121C51 124 44 117 47 109" stroke="#B59436" stroke-width="11" stroke-linecap="round"/>
+                      <path d="M28 98C37 91 53 88 63 96C71 103 69 117 59 121C51 124 44 117 47 109" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+                      <path d="M172 98C163 91 147 88 137 96C129 103 131 117 141 121C149 124 156 117 153 109" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+                      <path d="M172 102C163 109 147 112 137 104C129 97 131 83 141 79C149 76 156 83 153 91" stroke="#B59436" stroke-width="11" stroke-linecap="round"/>
+                      <path d="M172 102C163 109 147 112 137 104C129 97 131 83 141 79C149 76 156 83 153 91" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+                      <path d="M76 86C76 80 80 76 86 76H97V87C91 87 87 91 87 97H76V86Z" fill="#FFFFFF"/>
+                      <path d="M124 86C124 80 120 76 114 76H103V87C109 87 113 91 113 97H124V86Z" fill="#FFFFFF"/>
+                      <path d="M76 114C76 120 80 124 86 124H97V113C91 113 87 109 87 103H76V114Z" fill="#FFFFFF"/>
+                      <path d="M124 114C124 120 120 124 114 124H103V113C109 113 113 109 113 103H124V114Z" fill="#FFFFFF"/>
+                      <circle cx="100" cy="100" r="10.5" fill="#FFFFFF"/>
+                    </svg>
+                  </div>
+                  <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[8px] font-bold">BROKER</span>
+                </div>
+
+                <span class="text-[8.5px] font-bold uppercase tracking-wider text-dfx-gold block">Official Partner</span>
+                <h3 class="text-[11px] font-extrabold text-white leading-snug mt-0.5">PT. Mahadana Asta Berjangka</h3>
+                <p class="text-[9.5px] text-slate-400 leading-snug mt-1">
+                  Pialang resmi dengan <span class="text-slate-200 font-semibold">Segregated Account</span> &amp; eksekusi cepat.
+                </p>
+              </div>
+
+              <button type="button" onclick="openBrokerModal()" class="mt-2.5 w-full py-2 px-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-dfx-gold/40 text-[10px] font-bold text-white flex items-center justify-center gap-1 transition-colors">
+                <span>Buka Akun</span>
+                <svg class="w-3 h-3 text-dfx-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+
+            <!-- RIGHT: PT. Cakra Elite Lumina (Partnership WPA) -->
+            <div class="rounded-2xl bg-gradient-to-br from-[#0B1528] via-[#0B0F19] to-[#0D1A2B] border border-dfx-blue/40 p-3 shadow-lg flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-1.5 mb-2">
+                  <div class="w-9 h-9 rounded-xl bg-[#080B12] border border-dfx-blue/50 flex items-center justify-center shadow-[0_0_12px_rgba(29,99,184,0.28)] shrink-0">
+                    <svg class="w-5 h-5 text-dfx-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                  </div>
+                  <span class="px-1.5 py-0.5 rounded bg-dfx-blue/20 border border-dfx-blue/40 text-dfx-cyan text-[8px] font-bold">WPA</span>
+                </div>
+
+                <span class="text-[8.5px] font-bold uppercase tracking-wider text-dfx-cyan block">Partnership WPA</span>
+                <h4 class="text-[11px] font-extrabold text-white leading-snug mt-0.5">PT. Cakra Elite Lumina</h4>
+                <p class="text-[9.5px] text-slate-400 leading-snug mt-1">
+                  Penasehat berjangka resmi untuk arahan &amp; analisa trading.
+                </p>
+              </div>
+
+              <a href="https://cakralumina.co.id/" target="_blank" rel="noopener noreferrer" onclick="showToast('Membuka website resmi PT. Cakra Elite Lumina...')" class="mt-2.5 w-full py-2 px-2 rounded-xl bg-dfx-blue/15 hover:bg-dfx-blue/25 border border-dfx-blue/45 text-[10px] font-bold text-white flex items-center justify-center gap-1 transition-colors">
+                <span>Web Cakra</span>
+                <svg class="w-3 h-3 text-dfx-cyan shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- FOOTER HOME: TERDAFTAR DAN DIAWASI OLEH & TEMUKAN KAMI -->
+          <div class="pt-1 pb-2 space-y-4">
+            <!-- Supervision Box (Neat Left-Right Layout + OJK, BAPPEBTI, JFX, ICDX) -->
+            <div class="rounded-2xl bg-[#1F2C3D]/80 border border-slate-700/60 px-3.5 py-4 text-center shadow-lg space-y-3.5">
+              <p class="text-[11px] font-semibold text-slate-200 tracking-wide">Terdaftar dan diawasi oleh</p>
+
+              <!-- Row 1: Partners (Left & Right) -->
+              <div class="grid grid-cols-2 items-center gap-2 divide-x divide-slate-600/70 pb-3 border-b border-slate-700/60">
+                <!-- Left: PT. Mahadana Asta Berjangka -->
+                <div class="flex items-center justify-center gap-2 pr-2">
+                  <div class="w-8 h-8 rounded-lg bg-[#080B12] border border-[#B59436]/70 p-1 flex items-center justify-center shrink-0">
+                    <svg class="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M52 14C66 4 86 6 100 18C114 6 134 4 148 14C162 4 182 14 186 32C196 46 194 66 182 80C194 94 194 106 182 120C194 134 196 154 186 168C182 186 162 196 148 186C134 196 114 194 100 182C86 194 66 196 52 186C38 196 18 186 14 168C4 154 6 134 18 120C6 106 6 94 18 80C6 66 4 46 14 32C18 14 38 4 52 14Z" fill="#B59436"/>
+                      <circle cx="100" cy="100" r="34" fill="#FFFFFF"/>
+                      <circle cx="100" cy="100" r="14" fill="#B59436"/>
+                    </svg>
+                  </div>
+                  <div class="text-left leading-tight">
+                    <span class="block text-[9px] font-black text-white tracking-tight">PT. MAHADANA</span>
+                    <span class="block text-[8px] font-semibold text-dfx-gold">Asta Berjangka</span>
+                  </div>
+                </div>
+
+                <!-- Right: PT. Cakra Elite Lumina -->
+                <div class="flex items-center justify-center gap-2 pl-2">
+                  <div class="w-8 h-8 rounded-lg bg-[#080B12] border border-dfx-blue/60 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                  </div>
+                  <div class="text-left leading-tight">
+                    <span class="block text-[9px] font-black text-white tracking-tight">PT. CAKRA</span>
+                    <span class="block text-[8px] font-semibold text-dfx-cyan">Elite Lumina</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 2: Regulatory & Exchange Logos (OJK, BAPPEBTI, JFX, ICDX) -->
+              <div class="grid grid-cols-2 gap-2 items-stretch">
+                <!-- OJK -->
+                <div class="flex items-center justify-center gap-2 bg-white/[0.04] border border-slate-700/70 rounded-xl py-2.5 px-2.5 min-h-[46px]">
+                  <svg class="w-5 h-5 text-white shrink-0" viewBox="0 0 24 24" fill="none">
+                    <circle cx="9" cy="12" r="5" stroke="currentColor" stroke-width="2.2"/>
+                    <path d="M14 7v10M14 12l5-5M15.5 10.5L19 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  <div class="text-left leading-tight">
+                    <span class="block text-[10px] font-black text-white tracking-wide">OJK</span>
+                    <span class="block text-[7.5px] text-slate-300">Otoritas Jasa Keuangan</span>
+                  </div>
+                </div>
+
+                <!-- BAPPEBTI -->
+                <div class="flex items-center justify-center gap-2 bg-white/[0.04] border border-slate-700/70 rounded-xl py-2.5 px-2.5 min-h-[46px]">
+                  <svg class="w-5 h-5 text-white shrink-0" viewBox="0 0 24 24" fill="none">
+                    <path d="M4 12c3-5 13-5 16 0-3 5-13 5-16 0z" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M12 7c2.5 2 2.5 8 0 10M8 8.5c1.5 2 1.5 5 0 7M16 8.5c-1.5 2-1.5 5 0 7" stroke="currentColor" stroke-width="1.4"/>
+                  </svg>
+                  <div class="text-left leading-tight">
+                    <span class="block text-[9.5px] font-black text-white tracking-wide">BAPPEBTI</span>
+                    <span class="block text-[7.5px] text-dfx-gold">Kemendag RI</span>
+                  </div>
+                </div>
+
+                <!-- JFX -->
+                <div class="flex items-center justify-center gap-2 bg-white/[0.04] border border-slate-700/70 rounded-xl py-2.5 px-2.5 min-h-[46px]">
+                  <svg class="w-5 h-5 text-white shrink-0" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M7 15l3-4 3 2 4-5" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <div class="text-left leading-tight">
+                    <span class="block text-[10px] font-black text-white tracking-wide">JFX</span>
+                    <span class="block text-[7.5px] text-slate-300">Bursa Berjangka</span>
+                  </div>
+                </div>
+
+                <!-- ICDX -->
+                <div class="flex items-center justify-center gap-2 bg-white/[0.04] border border-slate-700/70 rounded-xl py-2.5 px-2.5 min-h-[46px]">
+                  <svg class="w-5 h-5 text-white shrink-0" viewBox="0 0 24 24" fill="none">
+                    <polygon points="12,3 20,8 20,16 12,21 4,16 4,8" stroke="currentColor" stroke-width="1.8"/>
+                    <circle cx="12" cy="12" r="2.5" fill="#D4AF37"/>
+                  </svg>
+                  <div class="text-left leading-tight">
+                    <span class="block text-[10px] font-black text-white tracking-wide">ICDX</span>
+                    <span class="block text-[7.5px] text-slate-300">BKDI Exchange</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Social Media: Temukan Kami -->
+            <div class="text-center space-y-3">
+              <p class="text-xs font-semibold text-slate-200">Temukan Kami</p>
+              <div class="flex items-center justify-center gap-3.5">
+                <button type="button" onclick="openSocial('Telegram')" title="Telegram" class="w-11 h-11 rounded-full bg-[#3688C4] hover:bg-[#2A75AE] text-white flex items-center justify-center shadow-md transition-transform active:scale-95">
+                  <svg class="w-5 h-5 -ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+                </button>
+                <button type="button" onclick="openSocial('YouTube')" title="YouTube" class="w-11 h-11 rounded-full bg-[#3688C4] hover:bg-[#2A75AE] text-white flex items-center justify-center shadow-md transition-transform active:scale-95">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
+                </button>
+                <button type="button" onclick="openSocial('Facebook')" title="Facebook" class="w-11 h-11 rounded-full bg-[#3688C4] hover:bg-[#2A75AE] text-white flex items-center justify-center shadow-md transition-transform active:scale-95">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+                </button>
+                <button type="button" onclick="openSocial('TikTok')" title="TikTok" class="w-11 h-11 rounded-full bg-[#3688C4] hover:bg-[#2A75AE] text-white flex items-center justify-center shadow-md transition-transform active:scale-95">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64c.29 0 .58.04.86.12V9.4a6.33 6.33 0 00-.86-.06A6.34 6.34 0 003.14 15.7a6.34 6.34 0 0010.82 4.48 6.28 6.28 0 001.86-4.48V8.81a8.28 8.28 0 004.77 1.52V6.88a4.8 4.8 0 01-1-.19z"/></svg>
+                </button>
+                <button type="button" onclick="openSocial('Instagram')" title="Instagram" class="w-11 h-11 rounded-full bg-[#3688C4] hover:bg-[#2A75AE] text-white flex items-center justify-center shadow-md transition-transform active:scale-95">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Small White Copyright Footer at Bottom of Home Page -->
+            <div class="pt-2 pb-1 text-center">
+              <p class="text-[11px] font-medium text-white tracking-wide">DjakartaFX - 2026</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SUB-PAGE: CHART REAL-TIME & KALKULATOR LOT                      -->
+        <!-- =============================================================== -->
+        <section id="view-chart" class="hidden p-3.5 space-y-3">
+          <!-- Back & Header -->
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" onclick="switchTab('home')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-dfx-surface border border-slate-800 text-xs font-bold text-slate-200 hover:text-white">
+              <span>&lsaquo;</span>
+              <span>Home</span>
+            </button>
+            <div class="text-right min-w-0">
+              <div class="flex items-center justify-end gap-1.5">
+                <span id="sync-symbol-label" class="text-xs font-mono font-black text-white">OANDA:XAUUSD</span>
+                <span id="sync-tf-badge" class="px-1.5 py-0.5 rounded bg-dfx-red text-white text-[9px] font-bold">M15</span>
+              </div>
+              <p id="sync-feed-desc" class="text-[10px] text-emerald-400 truncate">Gold Spot vs US Dollar • Real-Time Sync</p>
+            </div>
+          </div>
+
+          <!-- Horizontal Pair Selector with Arrow Controls -->
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="scrollStripBy('chart-pair-strip', -180)" class="w-7 h-8 rounded-xl bg-dfx-surface border border-slate-800 text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold shrink-0">&lsaquo;</button>
+            <div id="chart-pair-strip" class="h-scroll-track flex-1 flex gap-1.5 overflow-x-auto no-scrollbar">
+              <button type="button" onclick="selectSyncedPair('OANDA:XAUUSD', 'XAUUSD', 'Gold Spot vs US Dollar', this)" class="pair-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-dfx-blue text-white border border-dfx-gold/40 shrink-0">XAUUSD</button>
+              <button type="button" onclick="selectSyncedPair('OANDA:XAGUSD', 'XAGUSD', 'Silver Spot vs US Dollar', this)" class="pair-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0">XAGUSD</button>
+              <button type="button" onclick="selectSyncedPair('OANDA:EURUSD', 'EURUSD', 'Euro vs US Dollar', this)" class="pair-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0">EURUSD</button>
+              <button type="button" onclick="selectSyncedPair('OANDA:GBPUSD', 'GBPUSD', 'Pound vs US Dollar', this)" class="pair-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0">GBPUSD</button>
+              <button type="button" onclick="selectSyncedPair('OANDA:USDJPY', 'USDJPY', 'US Dollar vs Yen', this)" class="pair-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0">USDJPY</button>
+              <button type="button" onclick="selectSyncedPair('BITSTAMP:BTCUSD', 'BTCUSD', 'Bitcoin vs US Dollar', this)" class="pair-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0">BTCUSD</button>
+              <button type="button" onclick="selectSyncedPair('FOREXCOM:NAS100', 'NAS100', 'US Tech 100 Index', this)" class="pair-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0">NAS100</button>
+              <button type="button" onclick="selectSyncedPair('FOREXCOM:US30', 'US30', 'Dow Jones 30 Index', this)" class="pair-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0">US30</button>
+            </div>
+            <button type="button" onclick="scrollStripBy('chart-pair-strip', 180)" class="w-7 h-8 rounded-xl bg-dfx-surface border border-slate-800 text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold shrink-0">&rsaquo;</button>
+          </div>
+
+          <!-- Timeframe Selector -->
+          <div class="flex items-center justify-between bg-dfx-surface border border-slate-800 rounded-xl p-1">
+            <button type="button" onclick="selectSyncedTimeframe('5', 'M5', this)" class="chart-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold text-slate-400 hover:text-white">M5</button>
+            <button type="button" onclick="selectSyncedTimeframe('15', 'M15', this)" class="chart-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-dfx-red text-white">M15</button>
+            <button type="button" onclick="selectSyncedTimeframe('30', 'M30', this)" class="chart-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold text-slate-400 hover:text-white">M30</button>
+            <button type="button" onclick="selectSyncedTimeframe('60', 'H1', this)" class="chart-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold text-slate-400 hover:text-white">H1</button>
+            <button type="button" onclick="selectSyncedTimeframe('240', 'H4', this)" class="chart-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold text-slate-400 hover:text-white">H4</button>
+            <button type="button" onclick="selectSyncedTimeframe('D', 'D1', this)" class="chart-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold text-slate-400 hover:text-white">D1</button>
+          </div>
+
+          <!-- Real-Time TradingView Chart Container -->
+          <div class="w-full h-[360px] rounded-2xl overflow-hidden border border-slate-800 bg-dfx-surface">
+            <div id="tv-full-chart" class="w-full h-full"></div>
+          </div>
+
+          <!-- Lot & Risk Calculator -->
+          <div class="bg-dfx-surface border border-slate-800 rounded-2xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold text-white">Kalkulator Lot &amp; Risiko XAUUSD</h3>
+              <span id="calc-result-usd" class="text-[10px] font-mono text-dfx-crimson font-bold">Max Risk: $20.00</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[9.5px] text-slate-400 mb-1">Modal ($)</label>
+                <input id="calc-balance" type="number" value="1000" oninput="calculateLot()" class="w-full px-2.5 py-1.5 rounded-lg bg-dfx-black border border-slate-800 text-xs font-mono text-white focus:outline-none focus:border-dfx-blue" />
+              </div>
+              <div>
+                <label class="block text-[9.5px] text-slate-400 mb-1">Risk (%)</label>
+                <input id="calc-risk" type="number" value="2" step="0.5" oninput="calculateLot()" class="w-full px-2.5 py-1.5 rounded-lg bg-dfx-black border border-slate-800 text-xs font-mono text-white focus:outline-none focus:border-dfx-blue" />
+              </div>
+              <div>
+                <label class="block text-[9.5px] text-slate-400 mb-1">SL (Pips)</label>
+                <input id="calc-sl" type="number" value="50" oninput="calculateLot()" class="w-full px-2.5 py-1.5 rounded-lg bg-dfx-black border border-slate-800 text-xs font-mono text-white focus:outline-none focus:border-dfx-blue" />
+              </div>
+            </div>
+            <div class="flex items-center justify-between bg-dfx-black border border-dfx-gold/30 rounded-xl px-3 py-2">
+              <span class="text-[11px] text-slate-300">Rekomendasi Lot Ideal</span>
+              <span id="calc-result-lot" class="text-sm font-mono font-black text-dfx-gold">0.04 Lot</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SUB-PAGE: RADAR SIGNAL DJAKARTAFX                               -->
+        <!-- =============================================================== -->
+        <section id="view-signal" class="hidden p-4 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <button type="button" onclick="switchTab('home')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-dfx-surface border border-slate-800 text-xs font-bold text-slate-200 hover:text-white">
+              <span>&lsaquo;</span>
+              <span>Home</span>
+            </button>
+            <div class="text-right">
+              <h2 class="text-sm font-black text-white">Radar Signal DFX</h2>
+              <p class="text-[10px] text-emerald-400 font-semibold">Akurasi Historis: 84.5% WR</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" onclick="filterSignals('ALL', this)" class="sig-filter px-3 py-1.5 rounded-xl text-xs font-bold bg-dfx-blue text-white shrink-0">Semua</button>
+            <button type="button" onclick="filterSignals('RUNNING', this)" class="sig-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0">Running</button>
+            <button type="button" onclick="filterSignals('PENDING', this)" class="sig-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0">Pending</button>
+            <button type="button" onclick="filterSignals('HIT TP', this)" class="sig-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0">Hit TP</button>
+          </div>
+
+          <div id="signal-list-container" class="space-y-3">
+            <!-- Populated dynamically by renderSignals() -->
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SUB-PAGE: BREAKING NEWS & KALENDER EKONOMI WIB                  -->
+        <!-- =============================================================== -->
+        <section id="view-news" class="hidden p-4 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <button type="button" onclick="switchTab('home')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-dfx-surface border border-slate-800 text-xs font-bold text-slate-200 hover:text-white">
+              <span>&lsaquo;</span>
+              <span>Home</span>
+            </button>
+            <div class="text-right">
+              <h2 class="text-sm font-black text-white">Breaking News &amp; WIB</h2>
+              <p id="news-live-clock" class="text-[10px] font-mono text-emerald-400">Live Wire</p>
+            </div>
+          </div>
+
+          <!-- Auto-Updating Live Breaking Wire -->
+          <div id="live-news-wire-list" class="space-y-2.5"></div>
+
+          <!-- Kalender Ekonomi Mendatang -->
+          <div class="bg-dfx-surface border border-slate-800 rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold text-white">Kalender Ekonomi Mendatang (WIB)</h3>
+              <span class="px-1.5 py-0.5 rounded bg-dfx-red/20 border border-dfx-red/35 text-dfx-crimson text-[9px] font-black">HIGH IMPACT</span>
+            </div>
+            <div class="divide-y divide-slate-800/80 text-xs">
+              <div class="py-2 flex items-center justify-between">
+                <div>
+                  <span class="font-bold text-white block">US Retail Sales (m/m)</span>
+                  <span class="text-[10px] text-slate-400">USD • Volatilitas XAUUSD Tinggi</span>
+                </div>
+                <span class="text-[11px] font-mono font-bold text-dfx-gold">20:30 WIB</span>
+              </div>
+              <div class="py-2 flex items-center justify-between">
+                <div>
+                  <span class="font-bold text-white block">Initial Jobless Claims</span>
+                  <span class="text-[10px] text-slate-400">USD • Prediksi: 220K</span>
+                </div>
+                <span class="text-[11px] font-mono font-bold text-dfx-gold">20:30 WIB</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TradingView Live News Timeline -->
+          <div class="w-full h-[320px] rounded-2xl overflow-hidden border border-slate-800 bg-dfx-surface">
+            <div id="tv-news-timeline-container" class="w-full h-full"></div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SUB-PAGE: DAFTAR SEMUA WATCHLIST EDUCATOR                       -->
+        <!-- =============================================================== -->
+        <section id="view-educators" class="hidden p-4 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <button type="button" onclick="switchTab('home')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-dfx-surface border border-slate-800 text-xs font-bold text-slate-200 hover:text-white">
+              <span>&lsaquo;</span>
+              <span>Home</span>
+            </button>
+            <div class="text-right">
+              <h2 class="text-sm font-black text-white">Watchlist Educator</h2>
+              <p class="text-[10px] text-dfx-gold font-semibold">Analis &amp; Mentor Resmi DjakartaFX</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-white/[0.04] border border-slate-800 px-3 py-2 flex items-start gap-2">
+            <svg class="w-4 h-4 text-dfx-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <p class="text-[10px] text-slate-300 leading-snug">
+              Klik salah satu profil Educator untuk melihat biodata lengkap, statistik performa, serta catatan journal transaksi mereka.
+            </p>
+          </div>
+
+          <div id="educators-full-list" class="space-y-2.5">
+            <!-- Populated dynamically by renderAllEducatorsPage() -->
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SUB-PAGE: PROFIL & JOURNAL TRANSAKSI EDUCATOR                   -->
+        <!-- =============================================================== -->
+        <section id="view-educator-profile" class="hidden p-4 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <button type="button" onclick="openAllEducators()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-dfx-surface border border-slate-800 text-xs font-bold text-slate-200 hover:text-white">
+              <span>&lsaquo;</span>
+              <span>Semua Educator</span>
+            </button>
+            <span class="px-2 py-0.5 rounded-full bg-dfx-gold/15 border border-dfx-gold/35 text-dfx-gold text-[9px] font-bold">VERIFIED EDUCATOR</span>
+          </div>
+
+          <div id="educator-profile-content" class="space-y-3.5">
+            <!-- Populated dynamically by openEducatorProfile(id) -->
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SUB-PAGE: JADWAL LENGKAP EVENT (ZOOM, WEBINAR, SEMINAR)         -->
+        <!-- =============================================================== -->
+        <section id="view-events" class="hidden p-4 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <button type="button" onclick="switchTab('home')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-dfx-surface border border-slate-800 text-xs font-bold text-slate-200 hover:text-white">
+              <span>&lsaquo;</span>
+              <span>Home</span>
+            </button>
+            <div class="text-right">
+              <h2 class="text-sm font-black text-white">Jadwal Event DFX</h2>
+              <p class="text-[10px] text-dfx-gold font-semibold">Zoom, Webinar &amp; Seminar Resmi</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" onclick="filterEvents('ALL', this)" class="ev-filter px-3 py-1.5 rounded-xl text-xs font-bold bg-dfx-blue text-white shrink-0">Semua</button>
+            <button type="button" onclick="filterEvents('ZOOM', this)" class="ev-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0">Zoom</button>
+            <button type="button" onclick="filterEvents('WEBINAR', this)" class="ev-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0">Webinar</button>
+            <button type="button" onclick="filterEvents('SEMINAR', this)" class="ev-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0">Seminar</button>
+          </div>
+
+          <div id="events-full-list" class="space-y-3">
+            <!-- Populated dynamically by renderEventsList() -->
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 2: JOURNAL (SLOT E-BOOK ACADEMY & CATATAN TRADE MASTER)     -->
+        <!-- =============================================================== -->
+        <section id="view-journal" class="hidden p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-black text-white">Journal &amp; E-Book Academy</h2>
+              <p class="text-[11px] text-slate-400">Modul belajar &amp; catatan trade harian otomatis</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-dfx-gold/15 border border-dfx-gold/35 text-dfx-gold text-[10px] font-bold">AUTO SYNC</span>
+          </div>
+
+          <!-- SLOT E-BOOK DJAKARTAFX ACADEMY (Horizontal Scrollable) -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-dfx-gold"></span>
+                <h3 class="text-xs font-extrabold uppercase tracking-wide text-white">Slot E-Book DjakartaFX</h3>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="scrollStripBy('ebook-shelf-strip', -220)" class="w-6 h-6 rounded-lg bg-dfx-surface border border-slate-800 text-slate-300 hover:text-white flex items-center justify-center text-xs font-bold">&lsaquo;</button>
+                <button type="button" onclick="scrollStripBy('ebook-shelf-strip', 220)" class="w-6 h-6 rounded-lg bg-dfx-surface border border-slate-800 text-slate-300 hover:text-white flex items-center justify-center text-xs font-bold">&rsaquo;</button>
+              </div>
+            </div>
+
+            <div id="ebook-shelf-strip" class="h-scroll-track flex gap-3 overflow-x-auto no-scrollbar pb-1">
+              <!-- E-Book Slot 1 -->
+              <button type="button" onclick="openEbookReader(0)" class="min-w-[235px] max-w-[235px] shrink-0 text-left rounded-2xl bg-gradient-to-br from-[#0E2447] via-[#0B1220] to-[#1A0D13] border border-dfx-gold/40 p-3.5 shadow-lg hover:border-dfx-gold transition-all active:scale-[0.98]">
+                <span class="px-2 py-0.5 rounded bg-dfx-navy/80 border border-dfx-gold/30 text-dfx-gold text-[8.5px] font-extrabold">SLOT 01 • 12 BAB</span>
+                <h4 class="text-xs font-black text-white mt-2 leading-snug">Panduan XAUUSD &amp; Forex Pemula</h4>
+                <p class="text-[10px] text-slate-400 mt-1 line-clamp-2">Dasar sesi pasar, manajemen risiko, candlestick SMC &amp; psikologi.</p>
+                <span class="mt-2.5 inline-flex items-center gap-1 text-[10px] font-bold text-dfx-gold">Baca E-Book &rsaquo;</span>
+              </button>
+
+              <!-- E-Book Slot 2 -->
+              <button type="button" onclick="openEbookReader(1)" class="min-w-[235px] max-w-[235px] shrink-0 text-left rounded-2xl bg-gradient-to-br from-[#2B0C14] via-[#120D18] to-[#0B1528] border border-dfx-red/40 p-3.5 shadow-lg hover:border-dfx-gold transition-all active:scale-[0.98]">
+                <span class="px-2 py-0.5 rounded bg-dfx-red/25 border border-dfx-red/40 text-dfx-crimson text-[8.5px] font-extrabold">SLOT 02 • LANJUTAN</span>
+                <h4 class="text-xs font-black text-white mt-2 leading-snug">Strategi Pending Order &amp; Likuiditas</h4>
+                <p class="text-[10px] text-slate-400 mt-1 line-clamp-2">Validasi Buy/Sell Limit M15–H1 serta manajemen partial profit.</p>
+                <span class="mt-2.5 inline-flex items-center gap-1 text-[10px] font-bold text-dfx-gold">Baca E-Book &rsaquo;</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Ringkasan Performa Master -->
+          <div class="grid grid-cols-3 gap-2">
+            <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-2.5 text-center">
+              <span class="text-[9px] text-slate-400 block">Win Rate</span>
+              <span class="text-sm font-mono font-black text-emerald-400">84.5%</span>
+            </div>
+            <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-2.5 text-center">
+              <span class="text-[9px] text-slate-400 block">Net Pips</span>
+              <span class="text-sm font-mono font-black text-dfx-gold">+285</span>
+            </div>
+            <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-2.5 text-center">
+              <span class="text-[9px] text-slate-400 block">Input</span>
+              <span class="text-sm font-mono font-black text-dfx-cyan">Harian</span>
+            </div>
+          </div>
+
+          <!-- Filter Journal Catatan Trade Master -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold uppercase tracking-wide text-white">Catatan Trade Master</h3>
+              <span class="text-[9.5px] text-emerald-400 font-semibold">● Input Otomatis</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="filterMasterJournal('TODAY', this)" class="mj-filter px-3 py-1.5 rounded-xl text-[11px] font-bold bg-dfx-blue text-white">Hari Ini</button>
+              <button type="button" onclick="filterMasterJournal('YESTERDAY', this)" class="mj-filter px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-dfx-surface border border-slate-800 text-slate-300">Kemarin</button>
+              <button type="button" onclick="filterMasterJournal('WEEK', this)" class="mj-filter px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-dfx-surface border border-slate-800 text-slate-300">Semua Minggu Ini</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Master Journal Cards -->
+          <div id="master-journal-list" class="space-y-3">
+            <!-- Populated dynamically by renderMasterJournal() -->
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 3: TANYA DJAKARTA (AI TRADING ASSISTANT)                    -->
+        <!-- =============================================================== -->
+        <section id="view-tanya" class="hidden flex flex-col h-full p-4 space-y-3">
+          <!-- AI Assistant Header -->
+          <div class="flex items-center justify-between bg-dfx-surface border border-slate-800/90 rounded-2xl p-3 shrink-0">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-dfx-navy via-dfx-blue to-dfx-red p-[1.5px] border border-dfx-gold/50 shrink-0">
+                <div class="w-full h-full rounded-full bg-dfx-black flex items-center justify-center text-[10px] font-black text-white">
+                  DFX
+                </div>
+              </div>
+              <div>
+                <h2 class="text-xs font-black text-white">Tanya Djakarta AI</h2>
+                <p class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  Online • Asisten Analisa & Edukasi
+                </p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-lg bg-dfx-navy/60 border border-dfx-gold/35 text-dfx-gold text-[9px] font-bold">24/7</span>
+          </div>
+
+          <!-- Quick Question Chips -->
+          <div class="flex gap-2 overflow-x-auto no-scrollbar shrink-0 pb-0.5">
+            <button type="button" onclick="askQuickQuestion('Bagaimana analisa XAUUSD hari ini?')" class="px-3 py-1.5 rounded-full bg-dfx-surface border border-dfx-blue/40 hover:border-dfx-gold/50 text-[10.5px] font-semibold text-slate-200 whitespace-nowrap shrink-0">
+              Analisa XAUUSD hari ini
+            </button>
+            <button type="button" onclick="askQuickQuestion('Jelaskan legalitas broker PT. Mahadana Asta Berjangka')" class="px-3 py-1.5 rounded-full bg-dfx-surface border border-dfx-gold/35 hover:border-dfx-gold text-[10.5px] font-semibold text-slate-200 whitespace-nowrap shrink-0">
+              Legalitas Mahadana
+            </button>
+            <button type="button" onclick="askQuickQuestion('Bagaimana cara hitung lot ideal untuk XAUUSD?')" class="px-3 py-1.5 rounded-full bg-dfx-surface border border-dfx-red/40 hover:border-dfx-gold/50 text-[10.5px] font-semibold text-slate-200 whitespace-nowrap shrink-0">
+              Cara hitung lot
+            </button>
+          </div>
+
+          <!-- Chat Messages Area -->
+          <div id="chat-messages" class="flex-1 overflow-y-auto no-scrollbar space-y-3 py-1 min-h-[260px]">
+            <div class="flex items-start gap-2.5">
+              <div class="w-7 h-7 rounded-full bg-dfx-navy border border-dfx-gold/50 flex items-center justify-center text-[10px] font-black shrink-0 text-white">DFX</div>
+              <div class="bg-dfx-surface border border-slate-800 rounded-2xl rounded-tl-none p-3 text-xs text-slate-200 leading-relaxed max-w-[85%]">
+                Halo! Saya <b>Tanya Djakarta</b>, asisten pintar <b>DjakartaFX</b>. Silakan tanyakan seputar analisa <b>XAUUSD</b>, perhitungan lot & risiko, atau legalitas broker <b>PT. Mahadana Asta Berjangka</b>.
+              </div>
+            </div>
+          </div>
+
+          <!-- Chat Input Form -->
+          <form onsubmit="handleChatSubmit(event)" class="flex items-center gap-2 pt-2 border-t border-slate-800/80 shrink-0">
+            <input id="chat-input" type="text" placeholder="Ketik pertanyaan trading kamu..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-dfx-surface border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-blue" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl dfx-gradient-btn text-white text-xs font-bold shrink-0">
+              Kirim
+            </button>
+          </form>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 6B: MERCHANDISE (KOLEKSI MERCHANDISE RESMI DJAKARTAFX)      -->
+        <!-- =============================================================== -->
+        <section id="view-store" class="hidden p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-black text-white">DjakartaFX Merchandise</h2>
+              <p class="text-[11px] text-slate-400">Apparel & perlengkapan eksklusif komunitas trader</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-dfx-gold/15 border border-dfx-gold/35 text-dfx-gold text-[10px] font-bold">OFFICIAL</span>
+          </div>
+
+          <!-- Featured Merchandise Banner -->
+          <div class="rounded-3xl bg-gradient-to-br from-[#0E2447] via-[#0B0F19] to-[#240D14] border border-dfx-gold/40 p-4 shadow-xl">
+            <span class="px-2 py-0.5 rounded bg-dfx-gold/20 text-dfx-gold text-[9px] font-extrabold tracking-wide">LIMITED EDITION • 2026</span>
+            <h3 class="text-sm font-black text-white mt-2">Hoodie Djakartafx Signature Navy-Gold</h3>
+            <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">
+              Material Cotton Fleece 330gsm premium dengan bordir emblem Djakartafx biru-merah-emas. Nyaman dipakai harian maupun saat sesi trading.
+            </p>
+            <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-800/80">
+              <div>
+                <span class="text-[10px] text-slate-400 line-through block">Rp 350.000</span>
+                <span class="text-sm font-mono font-black text-dfx-gold">Rp 275.000</span>
+              </div>
+              <button type="button" onclick="orderStoreItem('Hoodie Djakartafx Signature Navy-Gold')" class="px-4 py-2 rounded-xl dfx-gradient-btn text-white text-xs font-bold">
+                Pesan Sekarang
+              </button>
+            </div>
+          </div>
+
+          <!-- Merchandise Product Grid -->
+          <div class="grid grid-cols-2 gap-3">
+            <!-- Item 1: Polo Shirt -->
+            <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-3 flex flex-col justify-between">
+              <div>
+                <div class="h-20 rounded-xl bg-dfx-black border border-dfx-blue/35 flex items-center justify-center mb-2.5 text-dfx-cyan">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                </div>
+                <span class="text-[9px] font-bold text-dfx-cyan uppercase">Apparel</span>
+                <h4 class="text-xs font-extrabold text-white mt-0.5 leading-snug">Polo Shirt Djakartafx Executive</h4>
+                <p class="text-[10px] text-slate-400 mt-1">Lacoste pique hitam-biru • S–XXL.</p>
+              </div>
+              <div class="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-between">
+                <span class="text-xs font-mono font-black text-white">Rp 185K</span>
+                <button type="button" onclick="orderStoreItem('Polo Shirt Djakartafx Executive')" class="px-2.5 py-1 rounded-lg bg-dfx-blue hover:bg-dfx-navy text-white text-[10px] font-bold">Pesan</button>
+              </div>
+            </div>
+
+            <!-- Item 2: Kaos Oversize -->
+            <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-3 flex flex-col justify-between">
+              <div>
+                <div class="h-20 rounded-xl bg-dfx-black border border-dfx-red/35 flex items-center justify-center mb-2.5 text-dfx-crimson">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 7h10l1 4-2 1v7H8v-7l-2-1 1-4z"/></svg>
+                </div>
+                <span class="text-[9px] font-bold text-dfx-crimson uppercase">Apparel</span>
+                <h4 class="text-xs font-extrabold text-white mt-0.5 leading-snug">T-Shirt Oversize Gold Hunter</h4>
+                <p class="text-[10px] text-slate-400 mt-1">Cotton combed 24s sablon plastisol.</p>
+              </div>
+              <div class="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-between">
+                <span class="text-xs font-mono font-black text-white">Rp 145K</span>
+                <button type="button" onclick="orderStoreItem('T-Shirt Oversize Gold Hunter')" class="px-2.5 py-1 rounded-lg bg-dfx-red hover:bg-red-700 text-white text-[10px] font-bold">Pesan</button>
+              </div>
+            </div>
+
+            <!-- Item 3: Tumbler -->
+            <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-3 flex flex-col justify-between">
+              <div>
+                <div class="h-20 rounded-xl bg-dfx-black border border-dfx-gold/35 flex items-center justify-center mb-2.5 text-dfx-gold">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 3h6l1 4v12a2 2 0 01-2 2h-4a2 2 0 01-2-2V7l1-4zM9 7h6"/></svg>
+                </div>
+                <span class="text-[9px] font-bold text-dfx-gold uppercase">Aksesoris</span>
+                <h4 class="text-xs font-extrabold text-white mt-0.5 leading-snug">Tumbler Vacuum Stainless DFX</h4>
+                <p class="text-[10px] text-slate-400 mt-1">500ml matte black grafir laser.</p>
+              </div>
+              <div class="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-between">
+                <span class="text-xs font-mono font-black text-white">Rp 120K</span>
+                <button type="button" onclick="orderStoreItem('Tumbler Vacuum Stainless DFX')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-dfx-blue text-white text-[10px] font-bold">Pesan</button>
+              </div>
+            </div>
+
+            <!-- Item 4: Topi Baseball -->
+            <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-3 flex flex-col justify-between">
+              <div>
+                <div class="h-20 rounded-xl bg-dfx-black border border-emerald-500/30 flex items-center justify-center mb-2.5 text-emerald-400">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 14a8 8 0 0116 0v2H4v-2zm16 2h2a1 1 0 010 2H4a2 2 0 01-2-2h18z"/></svg>
+                </div>
+                <span class="text-[9px] font-bold text-emerald-400 uppercase">Aksesoris</span>
+                <h4 class="text-xs font-extrabold text-white mt-0.5 leading-snug">Topi Baseball Djakartafx</h4>
+                <p class="text-[10px] text-slate-400 mt-1">Twill premium bordir logo merah-biru.</p>
+              </div>
+              <div class="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-between">
+                <span class="text-xs font-mono font-black text-white">Rp 95K</span>
+                <button type="button" onclick="orderStoreItem('Topi Baseball Djakartafx')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold">Pesan</button>
+              </div>
+            </div>
+
+            <!-- Item 5: Desk Mat Trading -->
+            <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-3 flex flex-col justify-between">
+              <div>
+                <div class="h-20 rounded-xl bg-dfx-black border border-dfx-blue/30 flex items-center justify-center mb-2.5 text-dfx-cyan">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z"/></svg>
+                </div>
+                <span class="text-[9px] font-bold text-dfx-cyan uppercase">Desk Setup</span>
+                <h4 class="text-xs font-extrabold text-white mt-0.5 leading-snug">Desk Mat Chart Candlestick XL</h4>
+                <p class="text-[10px] text-slate-400 mt-1">Ukuran 80x30cm anti-slip premium.</p>
+              </div>
+              <div class="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-between">
+                <span class="text-xs font-mono font-black text-white">Rp 115K</span>
+                <button type="button" onclick="orderStoreItem('Desk Mat Chart Candlestick XL')" class="px-2.5 py-1 rounded-lg bg-dfx-blue hover:bg-dfx-navy text-white text-[10px] font-bold">Pesan</button>
+              </div>
+            </div>
+
+            <!-- Item 6: Lanyard & ID Card -->
+            <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-3 flex flex-col justify-between">
+              <div>
+                <div class="h-20 rounded-xl bg-dfx-black border border-dfx-gold/30 flex items-center justify-center mb-2.5 text-dfx-gold">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V4a2 2 0 114 0v2m-4 0h4"/></svg>
+                </div>
+                <span class="text-[9px] font-bold text-dfx-gold uppercase">Komunitas</span>
+                <h4 class="text-xs font-extrabold text-white mt-0.5 leading-snug">Lanyard & Card Holder VIP</h4>
+                <p class="text-[10px] text-slate-400 mt-1">Tali tissue printing + kulit sintetis.</p>
+              </div>
+              <div class="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-between">
+                <span class="text-xs font-mono font-black text-white">Rp 55K</span>
+                <button type="button" onclick="orderStoreItem('Lanyard & Card Holder VIP')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-dfx-blue text-white text-[10px] font-bold">Pesan</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 7: SETTING (PENGATURAN, AKUN BROKER & COPYRIGHT 2026)       -->
+        <!-- =============================================================== -->
+        <section id="view-setting" class="hidden p-4 space-y-4">
+          <!-- Header with Back Button -->
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="switchTab('home')" class="w-8 h-8 rounded-full bg-white/[0.06] border border-slate-800 flex items-center justify-center text-slate-200 hover:text-white">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/></svg>
+              </button>
+              <h2 class="text-base font-black text-white">Pengaturan</h2>
+            </div>
+            <button type="button" onclick="logoutToSplash()" class="px-3 py-1.5 rounded-xl bg-dfx-red/15 border border-dfx-red/40 text-dfx-crimson text-[11px] font-bold hover:bg-dfx-red/25">
+              Keluar
+            </button>
+          </div>
+
+          <!-- Compact Profile Summary Card -->
+          <div class="bg-[#111C2D]/90 border border-slate-800/90 rounded-2xl p-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-2xl bg-[#070A11] border border-dfx-gold/45 flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M68 7H77V15H85V24H77V32H68V24H60V15H68V7Z" fill="#DC1826" stroke="#D4AF37" stroke-width="1.4"/>
+                  <rect x="26" y="25" width="14" height="14" fill="#13458C" stroke="#D4AF37" stroke-width="1.4"/>
+                  <rect x="18" y="93" width="12" height="12" fill="#13458C" stroke="#D4AF37" stroke-width="1.4"/>
+                  <rect x="34" y="44" width="16" height="65" fill="#13458C" stroke="#D4AF37" stroke-width="1.4"/>
+                  <path d="M50 33H88V103H50V91H74V45H50V33Z" fill="#0D346E" stroke="#D4AF37" stroke-width="1.4"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <h3 id="setting-user-name" class="text-sm font-bold text-white truncate">Trader DjakartaFX</h3>
+                <p id="setting-user-email" class="text-[11px] text-slate-400 truncate">demo@djakartafx.co.id</p>
+                <span id="setting-user-wa" class="text-[10px] text-dfx-gold font-mono">+62 812-0000-0000</span>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[9px] font-bold shrink-0">Terverifikasi</span>
+          </div>
+
+          <!-- GROUP 1: AKUN -->
+          <div class="space-y-2">
+            <span class="text-[11px] font-semibold text-slate-400 px-1">Akun</span>
+            <div class="bg-[#111C2D]/90 border border-slate-800/80 rounded-2xl divide-y divide-slate-800/70 overflow-hidden">
+              <button type="button" onclick="showToast('Membuka Informasi Akun DjakartaFX...')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-white/[0.03] transition-colors">
+                <div class="flex items-center gap-3">
+                  <svg class="w-5 h-5 text-[#3898EC]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <span class="text-xs font-semibold text-white">Informasi Akun</span>
+                </div>
+                <svg class="w-4 h-4 text-[#3898EC]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </button>
+
+              <button type="button" onclick="copyReferralCode()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-white/[0.03] transition-colors">
+                <div class="flex items-center gap-3">
+                  <svg class="w-5 h-5 text-[#3898EC]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+                  <span class="text-xs font-semibold text-white">Kode Referral</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-mono text-dfx-gold font-bold">P41106</span>
+                  <svg class="w-4 h-4 text-[#3898EC]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </div>
+              </button>
+
+              <button type="button" onclick="showToast('Metode Pembayaran terhubung ke PT. Mahadana Asta Berjangka.')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-white/[0.03] transition-colors">
+                <div class="flex items-center gap-3">
+                  <svg class="w-5 h-5 text-[#3898EC]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                  <span class="text-xs font-semibold text-white">Metode Pembayaran</span>
+                </div>
+                <svg class="w-4 h-4 text-[#3898EC]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- GROUP 2: KEAMANAN -->
+          <div class="space-y-2">
+            <span class="text-[11px] font-semibold text-slate-400 px-1">Keamanan</span>
+            <div class="bg-[#111C2D]/90 border border-slate-800/80 rounded-2xl divide-y divide-slate-800/70 overflow-hidden">
+              <button type="button" onclick="showToast('Autentikasi Dua Faktor (2FA) siap diaktifkan!')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-white/[0.03] transition-colors">
+                <div class="flex items-center gap-3">
+                  <svg class="w-5 h-5 text-[#3898EC]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                  <span class="text-xs font-semibold text-white">Autentikasi Dua Faktor</span>
+                </div>
+                <svg class="w-4 h-4 text-[#3898EC]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </button>
+
+              <button type="button" onclick="showToast('Fitur Ubah PIN Keamanan 6-Digit dibuka.')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-white/[0.03] transition-colors">
+                <div class="flex items-center gap-3">
+                  <span class="w-5 h-5 flex items-center justify-center text-[11px] font-mono font-black text-[#3898EC]">|**</span>
+                  <span class="text-xs font-semibold text-white">Ubah PIN</span>
+                </div>
+                <svg class="w-4 h-4 text-[#3898EC]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </button>
+
+              <div class="w-full px-4 py-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <svg class="w-5 h-5 text-[#3898EC]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <span class="text-xs font-semibold text-white">Masuk dengan Biometrik</span>
+                </div>
+                <label class="dfx-toggle">
+                  <input type="checkbox" onchange="showToast(this.checked ? 'Login Biometrik diaktifkan!' : 'Login Biometrik dinonaktifkan.')" />
+                  <span class="dfx-toggle-thumb"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- GROUP 3: PREFERENSI & BANTUAN -->
+          <div class="bg-[#111C2D]/90 border border-slate-800/80 rounded-2xl divide-y divide-slate-800/70 overflow-hidden">
+            <div class="w-full px-4 py-3.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-[#3898EC] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                <div>
+                  <span class="text-xs font-semibold text-white block">Langganan Email</span>
+                  <span class="text-[10px] text-slate-400">Terima promo dan berita dari DjakartaFX</span>
+                </div>
+              </div>
+              <label class="dfx-toggle">
+                <input type="checkbox" checked onchange="showToast(this.checked ? 'Langganan Email aktif.' : 'Langganan Email dimatikan.')" />
+                <span class="dfx-toggle-thumb"></span>
+              </label>
+            </div>
+
+            <button type="button" onclick="switchTab('tanya')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-white/[0.03] transition-colors">
+              <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-[#3898EC]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span class="text-xs font-semibold text-white">Help &amp; Support</span>
+              </div>
+              <svg class="w-4 h-4 text-[#3898EC]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+
+            <button type="button" id="btn-install-pwa" onclick="triggerPwaInstall()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-white/[0.03] transition-colors">
+              <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-dfx-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <div class="text-left">
+                  <span class="text-xs font-semibold text-white block">Install Aplikasi DjakartaFX</span>
+                  <span id="install-pwa-sub" class="text-[10px] text-slate-400">Pasang langsung di layar utama HP</span>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-dfx-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <div class="pt-2 pb-1 text-center">
+            <p class="text-[11px] font-medium text-white tracking-wide">DjakartaFX - 2026</p>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation Bar (5 Menus) -->
+      <nav class="relative shrink-0 bg-dfx-surface/95 backdrop-blur-xl border-t border-slate-800/90 px-2 pt-1.5 safe-bottom z-30">
+        <div class="grid grid-cols-5 items-end relative">
+          <button type="button" data-nav="home" onclick="switchTab('home')" class="nav-item flex flex-col items-center gap-0.5 py-1.5 text-dfx-gold transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+            <span class="text-[10px] font-bold">Home</span>
+          </button>
+
+          <button type="button" data-nav="journal" onclick="switchTab('journal')" class="nav-item flex flex-col items-center gap-0.5 py-1.5 text-slate-400 hover:text-white transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            <span class="text-[10px] font-semibold">Journal</span>
+          </button>
+
+          <div class="flex flex-col items-center -mt-6">
+            <button type="button" data-nav="tanya" onclick="switchTab('tanya')" class="nav-item dfx-center-fab w-14 h-14 rounded-full flex items-center justify-center text-white">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+            </button>
+            <span class="text-[9.5px] font-extrabold text-white mt-1 whitespace-nowrap">Tanya Djakarta</span>
+          </div>
+
+          <button type="button" data-nav="store" onclick="switchTab('store')" class="nav-item flex flex-col items-center gap-0.5 py-1.5 text-slate-400 hover:text-white transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            <span class="text-[10px] font-semibold">Store</span>
+          </button>
+
+          <button type="button" data-nav="setting" onclick="switchTab('setting')" class="nav-item flex flex-col items-center gap-0.5 py-1.5 text-slate-400 hover:text-white transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span class="text-[10px] font-semibold">Settings</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Broker Registration Modal -->
+    <div id="broker-modal" class="hidden absolute inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+      <div class="w-full max-w-sm bg-dfx-surface border border-dfx-gold/40 rounded-3xl p-5 space-y-3 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-black text-white">PT. Mahadana Asta Berjangka</h3>
+          <button type="button" onclick="closeBrokerModal()" class="text-slate-400 hover:text-white text-lg leading-none">&times;</button>
+        </div>
+        <div class="bg-dfx-black border border-slate-800 rounded-2xl p-3 text-[11px] text-slate-300 space-y-1">
+          <p>• Akun Terpisah (Segregated Account) Diawasi Bappebti</p>
+          <p>• Bimbingan 1-on-1 bersama Analis DjakartaFX</p>
+        </div>
+        <a href="https://members.mahadanaonline.com/auth/register/P41106" target="_blank" rel="noopener noreferrer" onclick="confirmBrokerRequest()" class="w-full py-3 rounded-xl dfx-gradient-btn text-white font-bold text-xs flex items-center justify-center">
+          Hubungkan Sekarang
+        </a>
+      </div>
+    </div>
+
+    <!-- E-Book Reader Modal -->
+    <div id="ebook-modal" class="hidden absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+      <div class="w-full max-w-sm max-h-[80dvh] bg-dfx-surface border border-dfx-gold/40 rounded-3xl p-4 flex flex-col gap-3 shadow-2xl">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span id="ebook-modal-badge" class="px-2 py-0.5 rounded bg-dfx-gold/20 text-dfx-gold text-[9px] font-bold">SLOT 01</span>
+            <h3 id="ebook-modal-title" class="text-sm font-black text-white mt-1">Judul E-Book</h3>
+          </div>
+          <button type="button" onclick="closeEbookReader()" class="text-slate-400 hover:text-white text-lg leading-none">&times;</button>
+        </div>
+        <div id="ebook-modal-content" class="flex-1 overflow-y-auto no-scrollbar space-y-2.5"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Box -->
+    <div id="toast-box" class="pointer-events-none opacity-0 transition-opacity duration-300 absolute bottom-24 left-1/2 -translate-x-1/2 z-50 bg-dfx-surface/95 border border-dfx-gold/50 rounded-full px-4 py-2 shadow-xl max-w-[90%]">
+      <span id="toast-text" class="text-[11px] font-semibold text-white whitespace-nowrap">Notifikasi</span>
+    </div>
+  </div>
+
+  <script>
+    let authMode = 'demo';
+    let currentUser = {
+      name: 'Trader DjakartaFX',
+      wa: '0812-0000-0000',
+      email: 'demo@djakartafx.co.id',
+      type: 'DEMO'
+    };
+
+    let syncedSymbol = 'OANDA:XAUUSD';
+    let syncedInterval = '15';
+    let syncedTfLabel = 'M15';
+    let syncedDisplayPair = 'XAUUSD';
+    let syncedDescription = 'Gold Spot vs US Dollar';
+
+    const signalsData = [
+      { pair: 'XAUUSD', action: 'BUY NOW', entry: '2658.5', sl: '2651.0', tp1: '2666.0', tp2: '2674.0', pipsLabel: '+48.5 Pips', status: 'RUNNING', confidence: '94%', time: '10 mnt lalu' },
+      { pair: 'EURUSD', action: 'SELL LIMIT', entry: '1.0580', sl: '1.0610', tp1: '1.0530', tp2: '1.0495', pipsLabel: 'WAITING', status: 'PENDING', confidence: '86%', time: '25 mnt lalu' },
+      { pair: 'GBPUSD', action: 'BUY', entry: '1.2610', sl: '1.2575', tp1: '1.2660', tp2: '1.2700', pipsLabel: '+50.0 Pips', status: 'HIT TP', confidence: '90%', time: 'Kemarin' }
+    ];
+
+    const ebooksData = [
+      {
+        badge: 'SLOT 01 • 12 BAB',
+        title: 'Panduan XAUUSD & Forex Pemula',
+        chapters: [
+          { heading: 'Bab 1: Mengenal Sesi Pasar', body: 'Pergerakan XAUUSD paling aktif saat sesi London dan Amerika (19:00–23:00 WIB).' },
+          { heading: 'Bab 2: Manajemen Risiko 1–2%', body: 'Selalu hitung ukuran lot berdasarkan jarak Stop Loss agar modal tetap terjaga.' }
+        ]
+      },
+      {
+        badge: 'SLOT 02 • LANJUTAN',
+        title: 'Strategi Pending Order & Likuiditas',
+        chapters: [
+          { heading: 'Bab 1: Validasi Zona Demand & Supply', body: 'Gunakan konfirmasi struktur M15–H1 sebelum memasang Buy/Sell Limit.' },
+          { heading: 'Bab 2: Partial Profit & Trailing SL', body: 'Amankan sebagian keuntungan di TP1 dan geser SL ke Break Even.' }
+        ]
+      }
+    ];
+
+    const masterJournalData = [
+      { dayGroup: 'TODAY', dateWib: '28 Des 2026 • 10:15 WIB', pair: 'XAUUSD', direction: 'BUY', setupTag: 'Demand M15', entryZone: '2656–2658', sl: '2651', tp1: '2666', tp2: '2674', resultType: 'RUNNING', resultText: '+48.5 Pips', masterNote: 'Momentum beli kuat setelah sweep likuiditas sesi Asia.' },
+      { dayGroup: 'YESTERDAY', dateWib: '27 Des 2026 • 20:35 WIB', pair: 'GBPUSD', direction: 'BUY', setupTag: 'Breakout H1', entryZone: '1.2605', sl: '1.2575', tp1: '1.2660', tp2: '1.2700', resultType: 'WIN', resultText: 'HIT TP1 +55', masterNote: 'Rilis data AS mendukung pelemahan DXY, target TP1 tercapai rapi.' }
+    ];
+
+    const educatorsData = [
+      { id: 'raka', rank: '#1', name: 'Raka Pratama', pairs: 'XAUUSD, NAS100', visits: '325,5k', wr: '88%', pips: '+1.240', bio: 'Mentor SMC & Gold Specialist DjakartaFX dengan pengalaman 7+ tahun.', trades: [{ pair: 'XAUUSD', action: 'BUY', entry: '2654', sl: '2648', tp: '2668', result: '+140 Pips', note: 'Reaksi bersih dari Order Block H1.' }] },
+      { id: 'nadia', rank: '#2', name: 'Nadia Kusuma', pairs: 'EURUSD, GBPUSD', visits: '208,6k', wr: '85%', pips: '+980', bio: 'Analis makroekonomi & major pairs fokus pada jadwal rilis berita.', trades: [{ pair: 'EURUSD', action: 'SELL', entry: '1.0590', sl: '1.0620', tp: '1.0525', result: '+65 Pips', note: 'Menunggu konfirmasi DXY menguat.' }] },
+      { id: 'dimas', rank: '#3', name: 'Dimas Arya', pairs: 'XAUUSD, USDJPY', visits: '190,1k', wr: '82%', pips: '+760', bio: 'Spesialis intraday & manajemen risiko disiplin sesi London–NY.', trades: [{ pair: 'USDJPY', action: 'BUY', entry: '153.10', sl: '152.70', tp: '153.85', result: '+75 Pips', note: 'Follow trend H4.' }] }
+    ];
+
+    const eventsData = [
+      { category: 'ZOOM', title: 'Live Trading & Analisa XAUUSD Sesi Amerika', date: 'Senin, 28 Des 2026 • 19:30 WIB', host: 'Raka Pratama', location: 'Zoom Meeting (Gratis Member)' },
+      { category: 'WEBINAR', title: 'Outlook Harga Emas & Forex Q1 2027', date: 'Rabu, 30 Des 2026 • 20:00 WIB', host: 'Tim Analis DjakartaFX', location: 'YouTube Live & Zoom' },
+      { category: 'SEMINAR', title: 'Workshop Exclusive Trading Bareng Mahadana', date: 'Sabtu, 09 Jan 2027 • 13:00 WIB', host: 'PT. Mahadana x DFX', location: 'Jakarta Selatan' }
+    ];
+
+    function renderWatchlistEducators() {
+      const strip = document.getElementById('watchlist-educator-strip');
+      if (!strip) return;
+      strip.innerHTML = educatorsData.map(ed => `
+        <button type="button" onclick="openEducatorProfile('${ed.id}')" class="min-w-[116px] shrink-0 flex flex-col items-center text-center p-2.5 rounded-2xl bg-dfx-black/70 border border-slate-800 hover:border-dfx-gold/50 transition-all">
+          <div class="relative mb-2">
+            <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-dfx-navy via-dfx-blue to-dfx-red flex items-center justify-center text-sm font-black text-white border border-dfx-gold/50">${ed.name.split(' ').map(w => w[0]).join('')}</div>
+            <span class="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-[8.5px] font-black">${ed.rank}</span>
+          </div>
+          <span class="text-[11px] font-extrabold text-white truncate w-full">${ed.name}</span>
+          <span class="text-[9px] text-dfx-gold mt-0.5">${ed.pairs}</span>
+          <span class="text-[9px] text-slate-400 mt-1">${ed.visits} dikunjungi</span>
+        </button>
+      `).join('');
+    }
+
+    function openAllEducators() {
+      renderAllEducatorsPage();
+      switchTab('educators');
+    }
+
+    function renderAllEducatorsPage() {
+      const list = document.getElementById('educators-full-list');
+      if (!list) return;
+      list.innerHTML = educatorsData.map(ed => `
+        <button type="button" onclick="openEducatorProfile('${ed.id}')" class="w-full text-left bg-dfx-surface border border-slate-800 hover:border-dfx-gold/50 rounded-2xl p-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-dfx-navy via-dfx-blue to-dfx-red flex items-center justify-center text-xs font-black text-white border border-dfx-gold/50 shrink-0">${ed.name.split(' ').map(w => w[0]).join('')}</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <h4 class="text-xs font-extrabold text-white truncate">${ed.name}</h4>
+                <span class="text-[9px] font-black text-emerald-400">${ed.rank}</span>
+              </div>
+              <p class="text-[10px] text-slate-400 truncate">${ed.pairs}</p>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="block text-xs font-mono font-black text-dfx-gold">${ed.wr} WR</span>
+            <span class="text-[10px] font-mono text-emerald-400">${ed.pips}</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function openEducatorProfile(id) {
+      const ed = educatorsData.find(e => e.id === id);
+      const box = document.getElementById('educator-profile-content');
+      if (!ed || !box) return;
+      box.innerHTML = `
+        <div class="bg-dfx-surface border border-slate-800 rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-dfx-navy via-dfx-blue to-dfx-red flex items-center justify-center text-sm font-black text-white border border-dfx-gold/50 shrink-0">${ed.name.split(' ').map(w => w[0]).join('')}</div>
+            <div>
+              <h3 class="text-sm font-black text-white">${ed.name}</h3>
+              <p class="text-[10.5px] text-dfx-gold font-semibold">${ed.pairs}</p>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">${ed.bio}</p>
+          <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+            <div class="bg-dfx-black rounded-xl p-2 border border-slate-800"><span class="text-[9px] text-slate-400 block">Win Rate</span><span class="text-xs font-mono font-black text-emerald-400">${ed.wr}</span></div>
+            <div class="bg-dfx-black rounded-xl p-2 border border-slate-800"><span class="text-[9px] text-slate-400 block">Net Pips</span><span class="text-xs font-mono font-black text-dfx-gold">${ed.pips}</span></div>
+            <div class="bg-dfx-black rounded-xl p-2 border border-slate-800"><span class="text-[9px] text-slate-400 block">Kunjungan</span><span class="text-xs font-mono font-black text-white">${ed.visits}</span></div>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <h4 class="text-xs font-extrabold text-white">Riwayat Journal Transaksi</h4>
+          ${ed.trades.map(t => `
+            <div class="bg-dfx-surface border border-slate-800 rounded-2xl p-3 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-white">${t.action} ${t.pair}</span>
+                <span class="text-[10px] font-mono font-bold text-emerald-400">${t.result}</span>
+              </div>
+              <p class="text-[10px] font-mono text-slate-300">Entry: ${t.entry} • SL: ${t.sl} • TP: ${t.tp}</p>
+              <p class="text-[10.5px] text-slate-400">${t.note}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      switchTab('educator-profile');
+    }
+
+    function renderHomeNextEvent() {
+      const box = document.getElementById('home-next-event-card');
+      if (!box || eventsData.length === 0) return;
+      const ev = eventsData[0];
+      box.innerHTML = `
+        <div class="min-w-0">
+          <span class="px-1.5 py-0.5 rounded bg-dfx-blue/25 text-dfx-cyan text-[8.5px] font-black">${ev.category} TERDEKAT</span>
+          <h4 class="text-[11px] font-bold text-white mt-1 truncate">${ev.title}</h4>
+          <p class="text-[9.5px] text-slate-400 mt-0.5">${ev.date}</p>
+        </div>
+        <span class="px-2.5 py-1.5 rounded-lg bg-dfx-gold/20 border border-dfx-gold/40 text-dfx-gold text-[10px] font-bold shrink-0">Daftar</span>
+      `;
+    }
+
+    function openEventsPage() {
+      renderEventsList('ALL');
+      switchTab('events');
+    }
+
+    function filterEvents(cat, btnEl) {
+      document.querySelectorAll('.ev-filter').forEach(b => {
+        b.className = 'ev-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0';
+      });
+      if (btnEl) {
+        btnEl.className = 'ev-filter px-3 py-1.5 rounded-xl text-xs font-bold bg-dfx-blue text-white shrink-0';
+      }
+      renderEventsList(cat);
+    }
+
+    function renderEventsList(filterCat = 'ALL') {
+      const list = document.getElementById('events-full-list');
+      if (!list) return;
+      const filtered = filterCat === 'ALL' ? eventsData : eventsData.filter(e => e.category === filterCat);
+      list.innerHTML = filtered.map(ev => `
+        <div class="bg-dfx-surface border border-slate-800 rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded bg-dfx-blue/25 text-dfx-cyan text-[9px] font-black">${ev.category}</span>
+            <span class="text-[10px] text-dfx-gold font-semibold">${ev.host}</span>
+          </div>
+          <h4 class="text-xs font-extrabold text-white leading-snug">${ev.title}</h4>
+          <p class="text-[10.5px] text-slate-400">${ev.date} • ${ev.location}</p>
+          <button type="button" onclick="registerEvent('${ev.title}')" class="w-full py-2 rounded-xl dfx-gradient-btn text-white text-xs font-bold">
+            Daftar Event
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function registerEvent(title) {
+      showToast(`Pendaftaran "${title}" berhasil tercatat!`);
+    }
+
+    // =========================================================================
+    // 1. REAL-TIME TRADINGVIEW WIDGET INITIALIZATION & SYNCHRONIZATION
+    // =========================================================================
+    function renderHomeLiveChart() {
+      const container = document.getElementById('tv-home-chart');
+      if (!container || typeof TradingView === 'undefined') return;
+      container.innerHTML = '';
+
+      new TradingView.widget({
+        autosize: true,
+        symbol: 'OANDA:XAUUSD',
+        interval: '15',
+        timezone: 'Asia/Jakarta',
+        theme: 'dark',
+        style: '1',
+        locale: 'id',
+        toolbar_bg: '#0B0F19',
+        enable_publishing: false,
+        hide_top_toolbar: true,
+        hide_side_toolbar: true,
+        allow_symbol_change: false,
+        save_image: false,
+        container_id: 'tv-home-chart',
+        backgroundColor: '#0B0F19',
+        gridColor: 'rgba(30, 41, 59, 0.35)'
+      });
+    }
+
+    function renderFullTradingViewWidget() {
+      const container = document.getElementById('tv-full-chart');
+      if (!container || typeof TradingView === 'undefined') return;
+      container.innerHTML = '';
+
+      new TradingView.widget({
+        autosize: true,
+        symbol: syncedSymbol,
+        interval: syncedInterval,
+        timezone: 'Asia/Jakarta',
+        theme: 'dark',
+        style: '1',
+        locale: 'id',
+        toolbar_bg: '#0B0F19',
+        enable_publishing: false,
+        hide_top_toolbar: false,
+        hide_side_toolbar: true,
+        allow_symbol_change: true,
+        save_image: false,
+        container_id: 'tv-full-chart',
+        backgroundColor: '#0B0F19',
+        gridColor: 'rgba(30, 41, 59, 0.35)'
+      });
+
+      // Update Synchronized Market Strip Labels Safely
+      const symLabelEl = document.getElementById('sync-symbol-label');
+      const tfBadgeEl = document.getElementById('sync-tf-badge');
+      const feedDescEl = document.getElementById('sync-feed-desc');
+      if (symLabelEl) symLabelEl.textContent = syncedSymbol;
+      if (tfBadgeEl) tfBadgeEl.textContent = syncedTfLabel;
+      if (feedDescEl) feedDescEl.textContent = `${syncedDescription} • Real-Time Sync`;
+    }
+
+    function selectSyncedPair(symbol, displayPair, description, btnEl) {
+      syncedSymbol = symbol;
+      syncedDisplayPair = displayPair;
+      syncedDescription = description;
+
+      document.querySelectorAll('.pair-btn').forEach(b => {
+        b.className = 'pair-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0';
+      });
+      if (btnEl) {
+        btnEl.className = 'pair-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-dfx-blue text-white border border-dfx-gold/40 shrink-0';
+      }
+
+      renderFullTradingViewWidget();
+      showToast(`Chart tersinkronisasi: ${symbol}`);
+    }
+
+    function selectSyncedTimeframe(intervalCode, tfLabel, btnEl) {
+      syncedInterval = intervalCode;
+      syncedTfLabel = tfLabel;
+
+      document.querySelectorAll('.chart-tf-btn').forEach(b => {
+        b.className = 'chart-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold text-slate-400 hover:text-white';
+      });
+      if (btnEl) {
+        btnEl.className = 'chart-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-dfx-red text-white';
+      }
+
+      renderFullTradingViewWidget();
+    }
+
+    function openFullChartForPair(symbol, displayPair) {
+      syncedSymbol = symbol;
+      syncedDisplayPair = displayPair;
+      syncedDescription = 'Gold Spot vs US Dollar';
+      switchTab('chart');
+    }
+
+    // =========================================================================
+    // 2. SPLASH & AUTHENTICATION LOGIC
+    // =========================================================================
+    function switchAuthTab(mode) {
+      authMode = mode;
+      const demoBtn = document.getElementById('tab-demo-btn');
+      const realBtn = document.getElementById('tab-real-btn');
+      const subtitle = document.getElementById('auth-subtitle');
+      const brokerField = document.getElementById('broker-field');
+      const submitBtn = document.getElementById('auth-submit-btn');
+
+      if (mode === 'demo') {
+        demoBtn.className = 'py-2 px-2 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-dfx-navy to-dfx-blue text-white border border-dfx-gold/30 shadow-md';
+        realBtn.className = 'py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all';
+        subtitle.innerHTML = `
+          <h2 class="text-sm font-bold text-white">Akses Gratis Sinyal & Chart Real-Time</h2>
+          <p class="text-[11px] text-slate-400 mt-0.5">Coba fitur lengkap Djakartafx dengan saldo virtual $10,000.</p>
+        `;
+        brokerField.classList.add('hidden');
+        submitBtn.querySelector('span').textContent = 'Mulai Uji Coba Demo';
+      } else {
+        realBtn.className = 'py-2 px-2 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-dfx-red to-dfx-crimson text-white border border-dfx-gold/30 shadow-md';
+        demoBtn.className = 'py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all';
+        subtitle.innerHTML = `
+          <h2 class="text-sm font-bold text-white">Pendaftaran Member VIP DjakartaFX</h2>
+          <p class="text-[11px] text-slate-400 mt-0.5">Terhubung langsung dengan layanan PT. Mahadana Asta Berjangka.</p>
+        `;
+        brokerField.classList.remove('hidden');
+        submitBtn.querySelector('span').textContent = 'Daftar & Masuk Aplikasi';
+      }
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById('input-name').value.trim() || 'Trader DjakartaFX';
+      const waVal = document.getElementById('input-wa').value.trim() || '0812-0000-0000';
+      const emailVal = document.getElementById('input-email').value.trim() || 'member@djakartafx.co.id';
+
+      currentUser = {
+        name: nameVal,
+        wa: waVal,
+        email: emailVal,
+        type: authMode === 'demo' ? 'DEMO' : 'VIP MEMBER'
+      };
+      launchMainApp();
+    }
+
+    function enterInstantDemo() {
+      currentUser = {
+        name: 'Tamu Demo DFX',
+        wa: '0812-2026-8888',
+        email: 'demo@djakartafx.co.id',
+        type: 'DEMO'
+      };
+      launchMainApp();
+    }
+
+    function launchMainApp() {
+      document.getElementById('home-user-name').textContent = currentUser.name;
+      document.getElementById('header-badge').textContent = currentUser.type;
+      document.getElementById('home-account-type').textContent =
+        currentUser.type === 'DEMO' ? 'Demo Account' : 'Akun Terdaftar Mahadana';
+      document.getElementById('setting-user-name').textContent = currentUser.name;
+      document.getElementById('setting-user-email').textContent = currentUser.email;
+      document.getElementById('setting-user-wa').textContent = currentUser.wa;
+
+      const splash = document.getElementById('splash-screen');
+      const mainApp = document.getElementById('main-app');
+      splash.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        splash.classList.add('hidden');
+        mainApp.classList.remove('hidden');
+      }, 320);
+    }
+
+    function logoutToSplash() {
+      const splash = document.getElementById('splash-screen');
+      const mainApp = document.getElementById('main-app');
+      mainApp.classList.add('hidden');
+      splash.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION TAB SWITCHING
+    // =========================================================================
+    function switchTab(tabName) {
+      const views = ['home', 'chart', 'signal', 'tanya', 'journal', 'news', 'store', 'setting', 'educators', 'educator-profile', 'events'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.add('hidden');
+      });
+
+      const activeView = document.getElementById(`view-${tabName}`);
+      if (activeView) activeView.classList.remove('hidden');
+
+      // Highlight bottom navigation (sub-pages keep Home active)
+      const navTarget = (tabName === 'chart' || tabName === 'signal' || tabName === 'news' || tabName === 'educators' || tabName === 'educator-profile' || tabName === 'events') ? 'home' : tabName;
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const target = btn.getAttribute('data-nav');
+        if (target === 'tanya') return;
+        if (target === navTarget) {
+          btn.classList.remove('text-slate-400');
+          btn.classList.add('text-dfx-gold');
+        } else {
+          btn.classList.remove('text-dfx-gold');
+          btn.classList.add('text-slate-400');
+        }
+      });
+
+      if (tabName === 'chart') {
+        setTimeout(() => renderFullTradingViewWidget(), 40);
+      }
+      if (tabName === 'news') {
+        setTimeout(() => initTradingViewNewsWidget(), 40);
+      }
+    }
+
+    // Rotating Header Partner Name (PT. Mahadana Asta Berjangka <-> PT. Cakra Elite Lumina)
+    const headerPartners = [
+      'PT. Mahadana Asta Berjangka',
+      'PT. Cakra Elite Lumina'
+    ];
+    let partnerIdx = 0;
+    function rotateHeaderPartner() {
+      const el = document.getElementById('header-partner-text');
+      if (!el) return;
+      el.classList.add('partner-fade-out');
+      setTimeout(() => {
+        partnerIdx = (partnerIdx + 1) % headerPartners.length;
+        el.textContent = headerPartners[partnerIdx];
+        el.classList.remove('partner-fade-out');
+      }, 450);
+    }
+    setInterval(rotateHeaderPartner, 3500);
+
+    function orderStoreItem(itemName) {
+      showToast(`Pesanan Merchandise "${itemName}" masuk ke tim DjakartaFX!`);
+    }
+
+    // =========================================================================
+    // HORIZONTAL DRAG-TO-SCROLL, WHEEL-TO-HORIZONTAL & BUTTON SCROLL HELPER
+    // =========================================================================
+    function enableHorizontalScroll(elementId) {
+      const slider = document.getElementById(elementId);
+      if (!slider) return;
+
+      let isDown = false;
+      let startX = 0;
+      let scrollLeft = 0;
+      let hasDragged = false;
+
+      // Mouse wheel vertical-to-horizontal conversion
+      slider.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          slider.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+
+      // Mouse click-and-drag scrolling
+      slider.addEventListener('mousedown', (e) => {
+        isDown = true;
+        hasDragged = false;
+        slider.classList.add('is-dragging');
+        startX = e.pageX - slider.offsetLeft;
+        scrollLeft = slider.scrollLeft;
+      });
+
+      slider.addEventListener('mouseleave', () => {
+        isDown = false;
+        slider.classList.remove('is-dragging');
+      });
+
+      slider.addEventListener('mouseup', () => {
+        isDown = false;
+        slider.classList.remove('is-dragging');
+      });
+
+      slider.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - slider.offsetLeft;
+        const walk = (x - startX) * 1.4;
+        if (Math.abs(walk) > 6) {
+          hasDragged = true;
+        }
+        slider.scrollLeft = scrollLeft - walk;
+      });
+
+      // Prevent accidental button click right after dragging
+      slider.addEventListener('click', (e) => {
+        if (hasDragged) {
+          e.preventDefault();
+          e.stopPropagation();
+          hasDragged = false;
+        }
+      }, true);
+    }
+
+    function scrollStripBy(elementId, deltaX) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.scrollBy({ left: deltaX, behavior: 'smooth' });
+    }
+
+    // Live WIB Clock
+    function updateWibClock() {
+      const now = new Date();
+      const options = { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+      const timeStr = new Intl.DateTimeFormat('id-ID', options).format(now).replace(/\./g, ':');
+      const clockEl = document.getElementById('wib-clock');
+      if (clockEl) clockEl.textContent = `${timeStr} WIB`;
+      const newsClockEl = document.getElementById('news-live-clock');
+      if (newsClockEl) newsClockEl.textContent = `${timeStr} WIB`;
+    }
+    setInterval(updateWibClock, 1000);
+    updateWibClock();
+
+    // =========================================================================
+    // REAL-TIME AUTO-UPDATING BREAKING NEWS WIRE & TRADINGVIEW TIMELINE
+    // =========================================================================
+    let tvNewsInitialized = false;
+    function initTradingViewNewsWidget() {
+      if (tvNewsInitialized) return;
+      const container = document.getElementById('tv-news-timeline-container');
+      if (!container) return;
+
+      container.innerHTML = '';
+      const widgetWrapper = document.createElement('div');
+      widgetWrapper.className = 'tradingview-widget-container';
+      widgetWrapper.style.width = '100%';
+      widgetWrapper.style.height = '100%';
+
+      const widgetDiv = document.createElement('div');
+      widgetDiv.className = 'tradingview-widget-container__widget';
+      widgetDiv.style.width = '100%';
+      widgetDiv.style.height = '100%';
+
+      const script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-timeline.js';
+      script.async = true;
+      script.innerHTML = JSON.stringify({
+        feedMode: 'all_symbols',
+        isTransparent: true,
+        displayMode: 'regular',
+        width: '100%',
+        height: '100%',
+        colorTheme: 'dark',
+        locale: 'id'
+      });
+
+      widgetWrapper.appendChild(widgetDiv);
+      widgetWrapper.appendChild(script);
+      container.appendChild(widgetWrapper);
+      tvNewsInitialized = true;
+    }
+
+    const incomingBreakingPool = [
+      {
+        tag: 'XAU/USD FLASH',
+        tagStyle: 'bg-dfx-gold/20 text-dfx-gold border-dfx-gold/40',
+        title: 'Permintaan Safe-Haven Meningkat, XAUUSD Menguji Area Likuiditas Intraday',
+        summary: 'Volume beli institusional terpantau aktif di sesi Asia-Eropa menjelang rilis data klaim pengangguran AS.'
+      },
+      {
+        tag: 'USD INDEX (DXY)',
+        tagStyle: 'bg-dfx-blue/25 text-dfx-cyan border-dfx-blue/40',
+        title: 'Indeks Dolar AS (DXY) Bergerak Konsolidasi Menanti Komentar Pejabat The Fed',
+        summary: 'Imbal hasil obligasi Treasury AS tenor 10 tahun tertahan, memberi ruang penguatan pada pasangan XAUUSD dan EURUSD.'
+      },
+      {
+        tag: 'MAHADANA DESK',
+        tagStyle: 'bg-dfx-red/20 text-dfx-crimson border-dfx-red/40',
+        title: 'Update Likuiditas Kontrak Emas Berjangka — PT. Mahadana Asta Berjangka',
+        summary: 'Spread XAUUSD terpantau stabil dan ketat; trader disarankan memperhatikan manajemen margin sebelum pukul 19:30 WIB.'
+      },
+      {
+        tag: 'COMMODITY WIRE',
+        tagStyle: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40',
+        title: 'Emas & Perak Kompak Menguat Seiring Ekspektasi Pelonggaran Kebijakan Moneter Global',
+        summary: 'XAGUSD mengikuti jejak XAUUSD menembus resistensi minor sesi pagi dengan momentum positif.'
+      },
+      {
+        tag: 'US MACRO ALERT',
+        tagStyle: 'bg-dfx-red/20 text-dfx-crimson border-dfx-red/40',
+        title: 'Konsensus Pasar Memproyeksikan Volatilitas Tinggi pada Rilis US Retail Sales Malam Ini',
+        summary: 'Analis DjakartaFX merekomendasikan pemasangan Stop Loss disiplin pada seluruh posisi aktif sebelum berita dirilis.'
+      }
+    ];
+
+    let liveNewsFeed = [
+      {
+        tag: 'XAU/USD LIVE',
+        tagStyle: 'bg-dfx-gold/20 text-dfx-gold border-dfx-gold/40',
+        title: 'XAUUSD Bertahan Kokoh di Atas Zona Demand M15 dengan Dukungan Arus Beli Global',
+        summary: 'Struktur harga jangka pendek masih membentuk Higher Low; pantau konfirmasi sesi London.',
+        createdAt: Date.now() - 8000,
+        isNew: true
+      },
+      {
+        tag: 'INFO BROKER',
+        tagStyle: 'bg-dfx-blue/25 text-dfx-cyan border-dfx-blue/40',
+        title: 'PT. Mahadana Asta Berjangka: Layanan Eksekusi & Edukasi Pasar Berjalan Normal 24/5',
+        summary: 'Seluruh transaksi nasabah terlindungi melalui rekening terpisah (Segregated Account) di bawah pengawasan Bappebti.',
+        createdAt: Date.now() - 34000,
+        isNew: false
+      }
+    ];
+    let poolCursor = 0;
+
+    function formatRelativeSeconds(timestampMs) {
+      const diffSec = Math.max(1, Math.floor((Date.now() - timestampMs) / 1000));
+      if (diffSec < 5) return 'Baru saja';
+      if (diffSec < 60) return `${diffSec} dtk lalu`;
+      const mins = Math.floor(diffSec / 60);
+      return `${mins} mnt lalu`;
+    }
+
+    function renderLiveNewsWire() {
+      const container = document.getElementById('live-news-wire-list');
+      const homeSnippet = document.getElementById('home-news-snippet');
+      const homeTime = document.getElementById('home-news-time');
+
+      if (liveNewsFeed.length > 0) {
+        const latest = liveNewsFeed[0];
+        if (homeSnippet) homeSnippet.textContent = latest.title;
+        if (homeTime) homeTime.textContent = formatRelativeSeconds(latest.createdAt);
+        const m1 = document.getElementById('marquee-news-text-1');
+        const m2 = document.getElementById('marquee-news-text-2');
+        if (m1) m1.textContent = latest.title;
+        if (m2) m2.textContent = latest.title;
+      }
+
+      if (!container) return;
+
+      container.innerHTML = liveNewsFeed.slice(0, 4).map((item, idx) => `
+        <article class="bg-dfx-surface border ${idx === 0 && item.isNew ? 'border-dfx-gold/55 shadow-[0_0_16px_rgba(212,175,55,0.15)]' : 'border-slate-800'} rounded-2xl p-3 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded border text-[9px] font-extrabold ${item.tagStyle}">${item.tag}</span>
+              ${idx === 0 && item.isNew ? '<span class="px-1.5 py-0.5 rounded bg-dfx-crimson text-white text-[8.5px] font-black animate-pulse">BARU</span>' : ''}
+            </div>
+            <span class="text-[10px] font-mono text-emerald-400">${formatRelativeSeconds(item.createdAt)}</span>
+          </div>
+          <h4 class="text-xs font-bold text-white leading-snug">${item.title}</h4>
+          <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">${item.summary}</p>
+        </article>
+      `).join('');
+    }
+
+    // Stream a fresh breaking headline every 7 seconds & refresh relative timestamps every second
+    setInterval(() => {
+      const nextItem = incomingBreakingPool[poolCursor % incomingBreakingPool.length];
+      poolCursor++;
+      liveNewsFeed.forEach(n => n.isNew = false);
+      liveNewsFeed.unshift({
+        ...nextItem,
+        createdAt: Date.now(),
+        isNew: true
+      });
+      if (liveNewsFeed.length > 8) liveNewsFeed.pop();
+      renderLiveNewsWire();
+    }, 7000);
+
+    setInterval(() => {
+      renderLiveNewsWire();
+    }, 1000);
+
+    // =========================================================================
+    // 4. SIGNALS RENDERING & COPY ACTION
+    // =========================================================================
+    function renderSignals(filter = 'ALL') {
+      const homeContainer = document.getElementById('home-running-signals');
+      const fullContainer = document.getElementById('signal-list-container');
+
+      const activeAndLimit = signalsData.filter(s => s.status === 'RUNNING' || s.status === 'PENDING');
+      if (homeContainer) {
+        homeContainer.innerHTML = activeAndLimit.map(sig => {
+          const isBuy = sig.action.includes('BUY');
+          const isPending = sig.status === 'PENDING';
+          return `
+            <div class="bg-dfx-black/80 border border-slate-800/90 rounded-xl p-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-1.5 py-0.5 rounded text-[9.5px] font-black ${isBuy ? 'bg-dfx-blue/25 text-dfx-cyan' : 'bg-dfx-red/25 text-dfx-crimson'}">${sig.action}</span>
+                  <span class="text-xs font-extrabold text-white">${sig.pair}</span>
+                  <span class="text-[10px] font-mono text-slate-400">@ ${sig.entry}</span>
+                </div>
+                <div class="flex items-center gap-2.5 mt-1 text-[9.5px] font-mono text-slate-300">
+                  <span>SL: <b class="text-dfx-crimson">${sig.sl}</b></span>
+                  <span>TP1: <b class="text-emerald-400">${sig.tp1}</b></span>
+                  <span>TP2: <b class="text-emerald-400">${sig.tp2}</b></span>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="block text-[10.5px] font-mono font-black ${isPending ? 'text-dfx-gold' : 'text-emerald-400'}">${sig.pipsLabel}</span>
+                <span class="text-[8.5px] text-slate-400">${isPending ? 'LIMIT ORDER' : 'RUNNING'}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (fullContainer) {
+        const filtered = filter === 'ALL' ? signalsData : signalsData.filter(s => s.status === filter);
+        fullContainer.innerHTML = filtered.map(sig => {
+          const isBuy = sig.action.includes('BUY');
+          return `
+            <div class="bg-dfx-surface border border-slate-800 rounded-3xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-black ${isBuy ? 'bg-dfx-blue text-white' : 'bg-dfx-red text-white'}">${sig.action}</span>
+                  <div>
+                    <h3 class="text-sm font-black text-white">${sig.pair}</h3>
+                    <span class="text-[10px] text-slate-400">${sig.time}</span>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${sig.status === 'RUNNING' ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-white/10 text-slate-300'}">${sig.status}</span>
+              </div>
+
+              <div class="grid grid-cols-4 gap-1.5 bg-dfx-black rounded-2xl p-2.5 border border-slate-800/80 text-center font-mono">
+                <div>
+                  <span class="text-[9px] text-slate-400 block">ENTRY</span>
+                  <span class="text-xs font-bold text-white">${sig.entry}</span>
+                </div>
+                <div>
+                  <span class="text-[9px] text-dfx-crimson block">STOP LOSS</span>
+                  <span class="text-xs font-bold text-dfx-crimson">${sig.sl}</span>
+                </div>
+                <div>
+                  <span class="text-[9px] text-emerald-400 block">TP 1</span>
+                  <span class="text-xs font-bold text-emerald-400">${sig.tp1}</span>
+                </div>
+                <div>
+                  <span class="text-[9px] text-emerald-400 block">TP 2</span>
+                  <span class="text-xs font-bold text-emerald-400">${sig.tp2}</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] text-slate-400">Probabilitas DFX: <strong class="text-dfx-gold">${sig.confidence}</strong></span>
+                <button onclick="copySignalText('${sig.pair} ${sig.action} @ ${sig.entry} | SL: ${sig.sl} | TP1: ${sig.tp1} | TP2: ${sig.tp2}')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-dfx-blue text-white text-[11px] font-bold transition-colors">
+                  Salin Setup
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function filterSignals(status, btnEl) {
+      document.querySelectorAll('.sig-filter').forEach(b => {
+        b.className = 'sig-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300';
+      });
+      btnEl.className = 'sig-filter px-3 py-1.5 rounded-xl text-xs font-bold bg-dfx-blue text-white';
+      renderSignals(status);
+    }
+
+    function copySignalText(text) {
+      const temp = document.createElement('textarea');
+      temp.value = `DjakartaFX Signal: ${text}`;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('Setup signal berhasil disalin!');
+    }
+
+    // =========================================================================
+    // 5. JOURNAL TAB: E-BOOK READER & AUTOMATED MASTER DAILY JOURNAL
+    // =========================================================================
+    function openEbookReader(index) {
+      const book = ebooksData[index];
+      if (!book) return;
+
+      document.getElementById('ebook-modal-badge').textContent = book.badge;
+      document.getElementById('ebook-modal-title').textContent = book.title;
+      document.getElementById('ebook-modal-content').innerHTML = book.chapters.map(ch => `
+        <div class="bg-dfx-black/90 border border-slate-800 rounded-2xl p-3">
+          <h4 class="text-xs font-extrabold text-dfx-gold mb-1">${ch.heading}</h4>
+          <p class="text-[11px] text-slate-300 leading-relaxed">${ch.body}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('ebook-modal').classList.remove('hidden');
+    }
+
+    function closeEbookReader() {
+      document.getElementById('ebook-modal').classList.add('hidden');
+    }
+
+    function renderMasterJournal(filterGroup = 'TODAY') {
+      const container = document.getElementById('master-journal-list');
+      if (!container) return;
+
+      const filtered = filterGroup === 'WEEK'
+        ? masterJournalData
+        : masterJournalData.filter(item => item.dayGroup === filterGroup);
+
+      container.innerHTML = filtered.map(entry => {
+        const isBuy = entry.direction.includes('BUY');
+        let resultBadgeClass = 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
+        if (entry.resultType === 'LOSS') {
+          resultBadgeClass = 'bg-dfx-red/20 text-dfx-crimson border-dfx-red/40';
+        } else if (entry.resultType === 'RUNNING') {
+          resultBadgeClass = 'bg-dfx-blue/25 text-dfx-cyan border-dfx-blue/40';
+        }
+
+        return `
+          <div class="bg-dfx-surface border border-slate-800/95 rounded-3xl p-3.5 space-y-2.5 shadow-md">
+            <!-- Top Row: Date WIB & Actual Result -->
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-mono text-slate-400">${entry.dateWib}</span>
+              <span class="px-2 py-0.5 rounded-full border text-[10px] font-mono font-extrabold ${resultBadgeClass}">
+                ${entry.resultText}
+              </span>
+            </div>
+
+            <!-- Pair, Direction & Setup Tag -->
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-[10px] font-black ${isBuy ? 'bg-dfx-blue text-white' : 'bg-dfx-red text-white'}">${entry.direction}</span>
+                <span class="text-sm font-black text-white">${entry.pair}</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-md bg-dfx-navy/60 border border-dfx-gold/30 text-dfx-gold text-[10px] font-bold">
+                ${entry.setupTag}
+              </span>
+            </div>
+
+            <!-- Entry Zone, SL, TP1, TP2 -->
+            <div class="grid grid-cols-4 gap-1.5 bg-dfx-black rounded-2xl p-2 border border-slate-800/80 text-center font-mono">
+              <div>
+                <span class="text-[9px] text-slate-400 block">ZONA ENTRY</span>
+                <span class="text-[10px] font-bold text-white">${entry.entryZone}</span>
+              </div>
+              <div>
+                <span class="text-[9px] text-dfx-crimson block">SL</span>
+                <span class="text-[10px] font-bold text-dfx-crimson">${entry.sl}</span>
+              </div>
+              <div>
+                <span class="text-[9px] text-emerald-400 block">TP 1</span>
+                <span class="text-[10px] font-bold text-emerald-400">${entry.tp1}</span>
+              </div>
+              <div>
+                <span class="text-[9px] text-emerald-400 block">TP 2</span>
+                <span class="text-[10px] font-bold text-emerald-400">${entry.tp2}</span>
+              </div>
+            </div>
+
+            <!-- Master DjakartaFX Daily Evaluation Note -->
+            <div class="bg-[#080B12] border-l-2 border-dfx-gold rounded-r-xl p-2.5">
+              <span class="text-[9px] font-extrabold uppercase tracking-wider text-dfx-gold block mb-0.5">Catatan Evaluasi Master DjakartaFX:</span>
+              <p class="text-[11px] text-slate-300 leading-relaxed">${entry.masterNote}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterMasterJournal(group, btnEl) {
+      document.querySelectorAll('.mj-filter').forEach(b => {
+        b.className = 'mj-filter px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-dfx-surface border border-slate-800 text-slate-300';
+      });
+      btnEl.className = 'mj-filter px-3 py-1.5 rounded-xl text-[11px] font-bold bg-dfx-blue text-white';
+      renderMasterJournal(group);
+    }
+
+    // =========================================================================
+    // 6. TANYA DJAKARTA AI ASSISTANT
+    // =========================================================================
+    function askQuickQuestion(questionText) {
+      switchTab('tanya');
+      const input = document.getElementById('chat-input');
+      input.value = questionText;
+      handleChatSubmit(new Event('submit'));
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const msg = input.value.trim();
+      if (!msg) return;
+
+      const chatBox = document.getElementById('chat-messages');
+
+      chatBox.innerHTML += `
+        <div class="flex justify-end">
+          <div class="bg-dfx-blue text-white rounded-2xl rounded-tr-none p-3 text-xs leading-relaxed max-w-[82%] shadow-md">
+            ${msg}
+          </div>
+        </div>
+      `;
+      input.value = '';
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      const lower = msg.toLowerCase();
+      let reply = `Terima kasih telah bertanya kepada <b>Tanya Djakarta</b>. Anda dapat memantau pergerakan harga <b>OANDA:XAUUSD</b> secara real-time di tab <b>Beranda</b> dan <b>Chart</b>, serta mempelajari modul strategi lengkap di <b>Slot E-Book</b> pada tab <b>Journal</b>.`;
+
+      if (lower.includes('mahadana') || lower.includes('legalitas') || lower.includes('broker')) {
+        reply = `<b>PT. Mahadana Asta Berjangka</b> adalah pialang berjangka resmi di Indonesia yang memiliki izin dan diawasi oleh <b>Bappebti</b>, serta anggota resmi <b>Bursa Berjangka Jakarta (JFX/BBJ)</b> dan <b>PT. Kliring Berjangka Indonesia (KBI)</b>. Dana nasabah ditempatkan pada rekening terpisah (Segregated Account).`;
+      } else if (lower.includes('xau') || lower.includes('emas') || lower.includes('analisa') || lower.includes('gold')) {
+        reply = `<b>Outlook XAUUSD Hari Ini:</b><br>• Pantau reaksi harga di zona likuiditas M15 pada grafik real-time <b>OANDA:XAUUSD</b>.<br>• Strategi Master DjakartaFX: Fokus peluang <b>BUY LIMIT</b> di area Demand M15 dengan manajemen risiko terukur.`;
+      } else if (lower.includes('lot') || lower.includes('risiko')) {
+        reply = `Untuk transaksi <b>XAUUSD</b> dengan modal <b>$1,000</b> dan risiko 2% ($20), jika jarak Stop Loss adalah 50 pips, ukuran lot ideal adalah <b>0.04 Lot</b>. Anda dapat menghitungnya langsung di kalkulator tab <b>Chart</b>.`;
+      }
+
+      setTimeout(() => {
+        chatBox.innerHTML += `
+          <div class="flex items-start gap-2.5">
+            <div class="w-7 h-7 rounded-full bg-dfx-navy border border-dfx-gold/50 flex items-center justify-center text-[10px] font-black shrink-0 text-white">DFX</div>
+            <div class="bg-dfx-surface border border-slate-800 rounded-2xl rounded-tl-none p-3 text-xs text-slate-200 leading-relaxed max-w-[85%]">
+              ${reply}
+            </div>
+          </div>
+        `;
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 420);
+    }
+
+    // =========================================================================
+    // 7. CALCULATOR, THEME SWITCHER, MODALS & TOAST
+    // =========================================================================
+    function calculateLot() {
+      const balEl = document.getElementById('calc-balance');
+      const riskEl = document.getElementById('calc-risk');
+      const slEl = document.getElementById('calc-sl');
+      const resultLotEl = document.getElementById('calc-result-lot');
+      const resultUsdEl = document.getElementById('calc-result-usd');
+
+      if (!balEl || !riskEl || !slEl || !resultLotEl || !resultUsdEl) return;
+
+      const bal = parseFloat(balEl.value) || 1000;
+      const riskPct = parseFloat(riskEl.value) || 2;
+      const slPips = parseFloat(slEl.value) || 50;
+
+      const riskUsd = bal * (riskPct / 100);
+      const lot = Math.max(0.01, riskUsd / (slPips * 10));
+
+      resultLotEl.textContent = `${lot.toFixed(2)} Lot`;
+      resultUsdEl.textContent = `Max Risk: $${riskUsd.toFixed(2)}`;
+    }
+
+    function setThemeMode(mode) {
+      document.body.classList.remove('theme-crimson', 'theme-cyber', 'season-xmas-newyear');
+      const labelEl = document.getElementById('current-theme-label');
+      const snowLayer = document.getElementById('seasonal-snow-layer');
+      const banner = document.getElementById('home-season-banner');
+
+      if (mode === 'auto') {
+        applySeasonalTheme();
+        showToast('Tema otomatis mengikuti musim berjalan (Natal & Tahun Baru)!');
+        return;
+      }
+
+      if (snowLayer) snowLayer.classList.add('hidden');
+      if (banner) banner.classList.add('hidden');
+
+      if (mode === 'crimson') {
+        document.body.classList.add('theme-crimson');
+        if (labelEl) labelEl.textContent = 'Crimson Hitam';
+      } else if (mode === 'cyber') {
+        document.body.classList.add('theme-cyber');
+        if (labelEl) labelEl.textContent = 'Royal Navy';
+      } else {
+        if (labelEl) labelEl.textContent = 'Biru-Merah (Default)';
+      }
+      showToast('Mode warna DjakartaFX diperbarui!');
+    }
+
+    function applySeasonalTheme() {
+      const now = new Date();
+      const month = now.getMonth() + 1; // 1 - 12
+      const day = now.getDate();
+      const snowLayer = document.getElementById('seasonal-snow-layer');
+      const banner = document.getElementById('home-season-banner');
+      const bIcon = document.getElementById('season-banner-icon');
+      const bTitle = document.getElementById('season-banner-title');
+      const bSub = document.getElementById('season-banner-sub');
+      const bBadge = document.getElementById('season-banner-badge');
+
+      // Reset any manual theme classes so theme is purely automatic
+      document.body.classList.remove('theme-crimson', 'theme-cyber', 'season-xmas-newyear');
+
+      // Natal & Tahun Baru Season (December 1 - January 7)
+      const isXmasNewYear = (month === 12) || (month === 1 && day <= 7);
+
+      if (isXmasNewYear) {
+        document.body.classList.add('season-xmas-newyear');
+        if (banner) banner.classList.remove('hidden');
+        if (bIcon) bIcon.textContent = '🎄';
+        if (bTitle) bTitle.textContent = "Season's Greetings • Natal & Tahun Baru";
+        if (bSub) bSub.textContent = 'Selamat Hari Natal 2026 & Menyambut Tahun Baru 2027';
+        if (bBadge) bBadge.textContent = '2026/27';
+
+        if (snowLayer) {
+          snowLayer.classList.remove('hidden');
+          if (snowLayer.children.length === 0) {
+            const flakes = ['❄', '❅', '❆', '✧', '✦'];
+            for (let i = 0; i < 28; i++) {
+              const span = document.createElement('span');
+              span.className = 'dfx-snowflake';
+              span.textContent = flakes[i % flakes.length];
+              span.style.left = `${(i * 3.6 + Math.random() * 2.5) % 97}%`;
+              span.style.fontSize = `${10 + Math.random() * 9}px`;
+              span.style.animationName = i % 2 === 0 ? 'snowFall' : 'snowSway';
+              span.style.animationDuration = `${6.5 + Math.random() * 6}s`;
+              span.style.animationDelay = `${Math.random() * 6}s`;
+              span.style.opacity = `${0.75 + Math.random() * 0.25}`;
+              snowLayer.appendChild(span);
+            }
+          }
+        }
+      } else {
+        // Normal default DjakartaFX theme (biru-merah-hitam)
+        if (snowLayer) snowLayer.classList.add('hidden');
+        if (banner) banner.classList.add('hidden');
+      }
+    }
+
+    function copyReferralCode() {
+      const temp = document.createElement('textarea');
+      temp.value = 'P41106';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('Kode referral P41106 disalin!');
+    }
+
+    function openSocial(platform) {
+      showToast(`Membuka kanal resmi ${platform} DjakartaFX...`);
+    }
+
+    function openBrokerModal() {
+      document.getElementById('broker-modal').classList.remove('hidden');
+    }
+
+    function closeBrokerModal() {
+      document.getElementById('broker-modal').classList.add('hidden');
+    }
+
+    function confirmBrokerRequest() {
+      closeBrokerModal();
+      showToast('Membuka portal pendaftaran PT. Mahadana Asta Berjangka...');
+    }
+
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      const txt = document.getElementById('toast-text');
+      txt.textContent = message;
+      box.classList.remove('opacity-0');
+      setTimeout(() => {
+        box.classList.add('opacity-0');
+      }, 2600);
+    }
+
+    // Initialize Initial Renders
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSignals();
+      renderHomeLiveChart();
+      renderMasterJournal('TODAY');
+      renderLiveNewsWire();
+      renderWatchlistEducators();
+      renderHomeNextEvent();
+      applySeasonalTheme();
+      calculateLot();
+      enableHorizontalScroll('chart-pair-strip');
+      enableHorizontalScroll('ebook-shelf-strip');
+      enableHorizontalScroll('watchlist-educator-strip');
+
+      // Registrasi Service Worker PWA (Harga real-time TradingView tetap Network-Only)
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('Registrasi SW dilewati:', err);
+        });
+      }
+    });
+
+    // Tangani prompt install PWA otomatis di Android/Chrome
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const subEl = document.getElementById('install-pwa-sub');
+      if (subEl) subEl.textContent = 'Siap di-install! Ketuk untuk memasang';
+      showToast('DjakartaFX siap di-install ke layar utama HP!');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const subEl = document.getElementById('install-pwa-sub');
+      if (subEl) subEl.textContent = 'Aplikasi sudah terpasang di HP ini';
+      showToast('DjakartaFX berhasil di-install!');
+    });
+
+    // Fungsi tombol Install Aplikasi (Android & iOS)
+    function triggerPwaInstall() {
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) {
+        showToast('Aplikasi DjakartaFX sudah terpasang di HP ini.');
+        return;
+      }
+
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then((choice) => {
+          if (choice.outcome === 'accepted') {
+            showToast('Sedang meng-install DjakartaFX...');
+          }
+          deferredInstallPrompt = null;
+        });
+        return;
+      }
+
+      const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+      if (isIOS) {
+        showToast('Di iPhone: Tekan Share (kotak panah) → Add to Home Screen.');
+      } else {
+        showToast('Ketuk titik tiga (⋮) di kanan atas browser → Install app.');
+      }
+    }
+
+    window.addEventListener('online', () => {
+      showToast('Koneksi kembali! Harga real-time disinkronisasi ulang.');
+    });
+  </script>
+</body>
+</html>
