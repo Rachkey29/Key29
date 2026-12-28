@@ -139,24 +139,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Opening Loading Scene Animations */
-    @keyframes loaderBarFill {
-      0% { width: 0%; }
-      45% { width: 58%; }
-      80% { width: 86%; }
-      100% { width: 100%; }
-    }
-    @keyframes loaderLogoReveal {
-      0% { opacity: 0; transform: scale(0.86) translateY(10px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .animate-loader-logo {
-      animation: loaderLogoReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    .animate-loader-bar {
-      animation: loaderBarFill 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
     .animate-glow {
       animation: pulseGlow 3.4s infinite ease-in-out;
     }
@@ -239,46 +221,6 @@
     }
     .dfx-toggle:has(input:checked) {
       background-color: #1D63B8;
-    }
-
-    /* Locked Feature Blur & Overlay System (Demo & Guest Tiers) */
-    .dfx-locked-view {
-      position: relative;
-    }
-    .dfx-locked-view > *:not(.dfx-lock-overlay) {
-      filter: blur(4px) saturate(0.45);
-      opacity: 0.42;
-      pointer-events: none;
-      user-select: none;
-    }
-    .dfx-nav-locked {
-      position: relative;
-      opacity: 0.65;
-    }
-    .dfx-nav-lock-badge {
-      position: absolute;
-      top: 2px;
-      right: 12px;
-      width: 14px;
-      height: 14px;
-      border-radius: 9999px;
-      background: #0B0F19;
-      border: 1px solid rgba(212, 175, 55, 0.75);
-      color: #D4AF37;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 8px;
-      line-height: 1;
-      z-index: 5;
-      pointer-events: none;
-    }
-    .dfx-fab-lock-badge {
-      top: -2px;
-      right: -2px;
-      width: 18px;
-      height: 18px;
-      font-size: 10px;
     }
 
     /* ===================================================================== */
@@ -380,72 +322,6 @@
     <div id="seasonal-snow-layer" class="pointer-events-none absolute inset-0 z-0 overflow-hidden hidden"></div>
 
     <!-- ===================================================================== -->
-    <!-- 0. LOADING OPENING SCENE (CINEMATIC INTRO SPLASH)                     -->
-    <!-- ===================================================================== -->
-    <div id="opening-loader" class="absolute inset-0 z-[60] bg-[#05070B] bg-trading-grid flex flex-col items-center justify-between px-6 py-10 transition-opacity duration-700 ease-out">
-      <!-- Ambient Glow Orbs -->
-      <div class="pointer-events-none absolute -top-20 -left-20 w-64 h-64 rounded-full bg-dfx-navy/40 blur-3xl animate-glow"></div>
-      <div class="pointer-events-none absolute -bottom-20 -right-20 w-64 h-64 rounded-full bg-dfx-red/30 blur-3xl animate-glow" style="animation-delay: 1s;"></div>
-
-      <div class="h-4"></div>
-
-      <!-- Center Logo & Progress Bar -->
-      <div class="relative z-10 flex flex-col items-center text-center w-full max-w-[260px]">
-        <div class="animate-loader-logo relative">
-          <div class="absolute inset-0 rounded-full bg-dfx-blue/20 blur-2xl scale-90"></div>
-          <svg class="relative w-44 h-36 drop-shadow-[0_16px_36px_rgba(0,0,0,0.95)]" viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="loaderMetalBlue" x1="70" y1="35" x2="180" y2="160" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#2259A8"/>
-                <stop offset="48%" stop-color="#103B7A"/>
-                <stop offset="100%" stop-color="#071F45"/>
-              </linearGradient>
-              <linearGradient id="loaderMetalRed" x1="135" y1="10" x2="175" y2="48" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FF3344"/>
-                <stop offset="55%" stop-color="#DC1826"/>
-                <stop offset="100%" stop-color="#990D17"/>
-              </linearGradient>
-              <linearGradient id="loaderGoldBevel" x1="65" y1="12" x2="195" y2="180" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFE89E"/>
-                <stop offset="45%" stop-color="#C9A24B"/>
-                <stop offset="78%" stop-color="#F6D57E"/>
-                <stop offset="100%" stop-color="#8A6824"/>
-              </linearGradient>
-              <radialGradient id="loaderGoldFlare" cx="0.5" cy="0.5" r="0.5">
-                <stop offset="0%" stop-color="#FFEAA3" stop-opacity="0.98"/>
-                <stop offset="45%" stop-color="#D4AF37" stop-opacity="0.48"/>
-                <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <path d="M144 12H157V23H168V36H157V47H144V36H133V23H144V12Z" fill="url(#loaderMetalRed)" stroke="url(#loaderGoldBevel)" stroke-width="1.6" stroke-linejoin="miter"/>
-            <rect x="85" y="38" width="20" height="20" fill="url(#loaderMetalBlue)" stroke="url(#loaderGoldBevel)" stroke-width="1.6"/>
-            <rect x="74" y="135" width="17" height="17" fill="url(#loaderMetalBlue)" stroke="url(#loaderGoldBevel)" stroke-width="1.6"/>
-            <rect x="96" y="64" width="22" height="92" fill="url(#loaderMetalBlue)" stroke="url(#loaderGoldBevel)" stroke-width="1.6"/>
-            <path d="M118 49H171V148H118V132H151V65H118V49Z" fill="url(#loaderMetalBlue)" stroke="url(#loaderGoldBevel)" stroke-width="1.6" stroke-linejoin="miter"/>
-            <text x="130" y="191" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="33" letter-spacing="-0.6">
-              <tspan fill="url(#loaderMetalBlue)" stroke="url(#loaderGoldBevel)" stroke-width="0.95" paint-order="stroke">Djakarta</tspan><tspan fill="url(#loaderMetalRed)" stroke="url(#loaderGoldBevel)" stroke-width="0.95" paint-order="stroke">fx</tspan>
-            </text>
-            <ellipse cx="130" cy="202" rx="88" ry="3.2" fill="url(#loaderGoldFlare)"/>
-          </svg>
-        </div>
-
-        <p class="mt-2 text-[10px] font-bold uppercase tracking-[0.22em] text-dfx-gold/90">Trading &amp; Signal Ecosystem</p>
-
-        <!-- Loading Progress Bar -->
-        <div class="mt-7 w-full h-1.5 rounded-full bg-slate-800/80 border border-slate-700/60 overflow-hidden">
-          <div class="h-full rounded-full bg-gradient-to-r from-dfx-navy via-dfx-cyan to-dfx-red animate-loader-bar"></div>
-        </div>
-        <p id="opening-loader-status" class="mt-2.5 text-[10.5px] font-mono text-slate-400">Memuat antarmuka DjakartaFX...</p>
-      </div>
-
-      <!-- Bottom Partner & Copyright -->
-      <div class="relative z-10 text-center space-y-1">
-        <p class="text-[9.5px] text-slate-400">Mitra Resmi <span class="text-white font-semibold">PT. Mahadana Asta Berjangka</span> &amp; <span class="text-white font-semibold">PT. Cakra Elite Lumina</span></p>
-        <p class="text-[10.5px] font-medium text-white tracking-wide">DjakartaFX - 2026</p>
-      </div>
-    </div>
-
-    <!-- ===================================================================== -->
     <!-- 1. SPLASH & ONBOARDING SCREEN (EXACT DJAKARTAFX LOGO + DEMO / VIP)    -->
     <!-- ===================================================================== -->
     <div id="splash-screen" class="absolute inset-0 z-40 bg-[#05070B]/75 bg-trading-grid flex flex-col justify-between overflow-y-auto no-scrollbar px-4 sm:px-5 safe-top safe-bottom transition-opacity duration-500">
@@ -531,8 +407,8 @@
         </div>
 
         <div id="auth-subtitle" class="mb-3">
-          <h2 class="text-sm font-bold text-white">Akses Journal Gratis DjakartaFX &amp; Chart Real-Time</h2>
-          <p class="text-[11px] text-slate-400 mt-0.5">Coba fitur lengkap DjakartaFX dengan fitur VIP Member</p>
+          <h2 class="text-sm font-bold text-white">Akses Gratis Sinyal & Chart Real-Time</h2>
+          <p class="text-[11px] text-slate-400 mt-0.5">Coba fitur lengkap Djakartafx dengan saldo virtual $10,000.</p>
         </div>
 
         <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-2.5">
@@ -629,25 +505,6 @@
         <!-- TAB 1: HOME (BERANDA - QUICK ACCESS CHART, SIGNAL, NEWS & MAB)  -->
         <!-- =============================================================== -->
         <section id="view-home" class="p-3.5 space-y-3">
-
-          <!-- Floating Lock Overlay (Shown for DEMO & GUEST accounts) -->
-          <div id="home-lock-overlay" class="dfx-lock-overlay hidden sticky top-2 z-40 rounded-2xl bg-[#07090E]/92 backdrop-blur-md border border-dfx-gold/55 p-4 text-center shadow-[0_14px_40px_rgba(0,0,0,0.85)]">
-            <div class="w-11 h-11 mx-auto rounded-2xl bg-dfx-gold/15 border border-dfx-gold/45 flex items-center justify-center text-dfx-gold mb-2">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-            </div>
-            <h3 id="home-lock-title" class="text-xs font-black text-white">Halaman Home Terkunci</h3>
-            <p id="home-lock-desc" class="text-[10.5px] text-slate-300 mt-1 leading-relaxed">
-              Upgrade ke <b class="text-dfx-gold">VIP Member</b> untuk membuka Chart Real-Time, Signal, Breaking News, Watchlist Educator &amp; Event.
-            </p>
-            <div class="mt-3 flex items-center justify-center gap-2">
-              <button type="button" onclick="openUpgradeToVip()" class="px-3.5 py-2 rounded-xl dfx-gradient-btn text-white text-[11px] font-bold">
-                Daftar VIP Member
-              </button>
-              <button id="home-lock-secondary-btn" type="button" onclick="switchTab('journal')" class="px-3 py-2 rounded-xl bg-white/[0.06] border border-slate-700 text-slate-200 text-[11px] font-semibold">
-                Buka Journal
-              </button>
-            </div>
-          </div>
 
           <!-- Dynamic Seasonal Banner (Shown automatically during active season) -->
           <div id="home-season-banner" class="hidden rounded-2xl bg-gradient-to-r from-[#2A0B12] via-[#0B172C] to-[#261B0A] border border-dfx-gold/45 px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-lg">
@@ -1747,29 +1604,6 @@
       </div>
     </div>
 
-    <!-- VIP Lock Prompt Modal -->
-    <div id="lock-modal" class="hidden absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-      <div class="w-full max-w-sm bg-dfx-surface border border-dfx-gold/45 rounded-3xl p-5 text-center space-y-3 shadow-2xl">
-        <div class="w-12 h-12 mx-auto rounded-2xl bg-dfx-gold/15 border border-dfx-gold/45 flex items-center justify-center text-dfx-gold">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-        </div>
-        <div>
-          <h3 id="lock-modal-title" class="text-sm font-black text-white">Fitur Khusus VIP Member</h3>
-          <p id="lock-modal-desc" class="text-[11px] text-slate-300 mt-1 leading-relaxed">
-            Fitur ini sedang digembok. Daftar sebagai <b>VIP Member</b> untuk mendapatkan akses penuh ke seluruh fitur DjakartaFX.
-          </p>
-        </div>
-        <div class="flex flex-col gap-2 pt-1">
-          <button type="button" onclick="openUpgradeToVip()" class="w-full py-2.5 rounded-xl dfx-gradient-btn text-white text-xs font-bold">
-            Daftar Akun / VIP Member
-          </button>
-          <button type="button" onclick="closeLockModal()" class="w-full py-2 rounded-xl bg-white/[0.06] border border-slate-700 text-slate-300 text-xs font-semibold hover:text-white">
-            Tutup
-          </button>
-        </div>
-      </div>
-    </div>
-
     <!-- Toast Notification Box -->
     <div id="toast-box" class="pointer-events-none opacity-0 transition-opacity duration-300 absolute bottom-24 left-1/2 -translate-x-1/2 z-50 bg-dfx-surface/95 border border-dfx-gold/50 rounded-full px-4 py-2 shadow-xl max-w-[90%]">
       <span id="toast-text" class="text-[11px] font-semibold text-white whitespace-nowrap">Notifikasi</span>
@@ -2079,8 +1913,8 @@
         demoBtn.className = 'py-2 px-2 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-dfx-navy to-dfx-blue text-white border border-dfx-gold/30 shadow-md';
         realBtn.className = 'py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all';
         subtitle.innerHTML = `
-          <h2 class="text-sm font-bold text-white">Akses Journal Gratis DjakartaFX &amp; Chart Real-Time</h2>
-          <p class="text-[11px] text-slate-400 mt-0.5">Coba fitur lengkap DjakartaFX dengan fitur VIP Member</p>
+          <h2 class="text-sm font-bold text-white">Akses Gratis Sinyal & Chart Real-Time</h2>
+          <p class="text-[11px] text-slate-400 mt-0.5">Coba fitur lengkap Djakartafx dengan saldo virtual $10,000.</p>
         `;
         brokerField.classList.add('hidden');
         submitBtn.querySelector('span').textContent = 'Mulai Uji Coba Demo';
@@ -2116,24 +1950,19 @@
         name: 'Tamu Demo DFX',
         wa: '0812-2026-8888',
         email: 'demo@djakartafx.co.id',
-        type: 'GUEST'
+        type: 'DEMO'
       };
       launchMainApp();
     }
 
     function launchMainApp() {
       document.getElementById('home-user-name').textContent = currentUser.name;
-      const badgeLabel = currentUser.type === 'GUEST' ? 'TAMU DEMO' : (currentUser.type === 'DEMO' ? 'DEMO' : 'VIP MEMBER');
-      document.getElementById('header-badge').textContent = badgeLabel;
+      document.getElementById('header-badge').textContent = currentUser.type;
       document.getElementById('home-account-type').textContent =
-        currentUser.type === 'VIP MEMBER'
-          ? 'Akun Terdaftar Mahadana'
-          : (currentUser.type === 'DEMO' ? 'Uji Coba Demo (Terbatas)' : 'Tamu Demo (Terkunci)');
+        currentUser.type === 'DEMO' ? 'Demo Account' : 'Akun Terdaftar Mahadana';
       document.getElementById('setting-user-name').textContent = currentUser.name;
       document.getElementById('setting-user-email').textContent = currentUser.email;
       document.getElementById('setting-user-wa').textContent = currentUser.wa;
-
-      applyAccessLocks();
 
       const splash = document.getElementById('splash-screen');
       const mainApp = document.getElementById('main-app');
@@ -2141,103 +1970,7 @@
       setTimeout(() => {
         splash.classList.add('hidden');
         mainApp.classList.remove('hidden');
-        // Arahkan ke halaman utama sesuai hak akses
-        if (currentUser.type === 'GUEST') {
-          switchTab('setting');
-          showToast('Mode Tamu Demo: Semua fitur dikunci kecuali Settings.');
-        } else if (currentUser.type === 'DEMO') {
-          switchTab('journal');
-          showToast('Mode Uji Coba Demo: Akses dibuka untuk Journal & Settings.');
-        } else {
-          switchTab('home');
-        }
       }, 320);
-    }
-
-    function isTabLocked(tabName) {
-      if (currentUser.type === 'VIP MEMBER') return false;
-      if (currentUser.type === 'DEMO') {
-        return tabName !== 'journal' && tabName !== 'setting';
-      }
-      // GUEST (Masuk Tamu Demo): semua terkunci kecuali setting
-      return tabName !== 'setting';
-    }
-
-    function applyAccessLocks() {
-      const homeView = document.getElementById('view-home');
-      const homeOverlay = document.getElementById('home-lock-overlay');
-      const homeLockTitle = document.getElementById('home-lock-title');
-      const homeLockDesc = document.getElementById('home-lock-desc');
-      const homeSecBtn = document.getElementById('home-lock-secondary-btn');
-
-      // Kunci & samarkan isi Home untuk DEMO dan GUEST
-      if (homeView && homeOverlay) {
-        if (currentUser.type === 'VIP MEMBER') {
-          homeView.classList.remove('dfx-locked-view');
-          homeOverlay.classList.add('hidden');
-        } else {
-          homeView.classList.add('dfx-locked-view');
-          homeOverlay.classList.remove('hidden');
-          if (currentUser.type === 'DEMO') {
-            if (homeLockTitle) homeLockTitle.textContent = 'Home Terkunci • Mode Uji Coba Demo';
-            if (homeLockDesc) homeLockDesc.innerHTML = 'Mode Demo hanya membuka <b class="text-white">Journal</b> &amp; <b class="text-white">Settings</b>. Daftar <b class="text-dfx-gold">VIP Member</b> untuk akses penuh Chart, Signal, News &amp; Event.';
-            if (homeSecBtn) {
-              homeSecBtn.textContent = 'Buka Journal';
-              homeSecBtn.onclick = () => switchTab('journal');
-            }
-          } else {
-            if (homeLockTitle) homeLockTitle.textContent = 'Home Terkunci • Mode Tamu Demo';
-            if (homeLockDesc) homeLockDesc.innerHTML = 'Mode Tamu hanya membuka <b class="text-white">Settings</b>. Daftar <b class="text-dfx-gold">VIP Member</b> untuk membuka seluruh fitur DjakartaFX.';
-            if (homeSecBtn) {
-              homeSecBtn.textContent = 'Buka Settings';
-              homeSecBtn.onclick = () => switchTab('setting');
-            }
-          }
-        }
-      }
-
-      // Pasang / hapus ikon gembok di tombol navigasi bawah
-      document.querySelectorAll('.nav-item').forEach(btn => {
-        const target = btn.getAttribute('data-nav');
-        const oldBadge = btn.querySelector('.dfx-nav-lock-badge');
-        if (oldBadge) oldBadge.remove();
-        btn.classList.remove('dfx-nav-locked');
-
-        if (isTabLocked(target)) {
-          btn.classList.add('dfx-nav-locked');
-          const badge = document.createElement('span');
-          badge.className = 'dfx-nav-lock-badge' + (target === 'tanya' ? ' dfx-fab-lock-badge' : '');
-          badge.textContent = '🔒';
-          btn.style.position = 'relative';
-          btn.appendChild(badge);
-        }
-      });
-    }
-
-    function openLockModal(featureLabel) {
-      const modal = document.getElementById('lock-modal');
-      const title = document.getElementById('lock-modal-title');
-      const desc = document.getElementById('lock-modal-desc');
-      if (title) title.textContent = `${featureLabel} Terkunci`;
-      if (desc) {
-        if (currentUser.type === 'DEMO') {
-          desc.innerHTML = `Akun <b>Uji Coba Demo</b> hanya dapat mengakses <b>Journal</b> dan <b>Settings</b>. Upgrade ke <b>VIP Member</b> untuk membuka seluruh fitur DjakartaFX.`;
-        } else {
-          desc.innerHTML = `Akun <b>Tamu Demo</b> hanya dapat mengakses <b>Settings</b>. Daftar sebagai <b>VIP Member</b> untuk membuka seluruh fitur DjakartaFX.`;
-        }
-      }
-      if (modal) modal.classList.remove('hidden');
-    }
-
-    function closeLockModal() {
-      const modal = document.getElementById('lock-modal');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    function openUpgradeToVip() {
-      closeLockModal();
-      logoutToSplash();
-      switchAuthTab('real');
     }
 
     function logoutToSplash() {
@@ -2251,23 +1984,6 @@
     // 3. NAVIGATION TAB SWITCHING
     // =========================================================================
     function switchTab(tabName) {
-      // Home tetap bisa dilihat dalam kondisi samar/terkunci oleh DEMO & GUEST
-      if (tabName !== 'home' && isTabLocked(tabName)) {
-        const labels = {
-          journal: 'Journal & E-Book',
-          tanya: 'Tanya Djakarta AI',
-          store: 'Merchandise Store',
-          chart: 'Chart Real-Time',
-          signal: 'Radar Signal',
-          news: 'Breaking News & Kalender',
-          educators: 'Watchlist Educator',
-          'educator-profile': 'Profil Educator',
-          events: 'Jadwal Event'
-        };
-        openLockModal(labels[tabName] || 'Fitur ini');
-        return;
-      }
-
       const views = ['home', 'chart', 'signal', 'tanya', 'journal', 'news', 'store', 'setting', 'educators', 'educator-profile', 'events'];
       views.forEach(v => {
         const el = document.getElementById(`view-${v}`);
@@ -2942,22 +2658,6 @@
 
     // Initialize Initial Renders
     window.addEventListener('DOMContentLoaded', () => {
-      // Jalankan animasi Loading Opening Scene saat aplikasi pertama kali dibuka
-      const openingLoader = document.getElementById('opening-loader');
-      const loaderStatus = document.getElementById('opening-loader-status');
-      if (openingLoader) {
-        setTimeout(() => {
-          if (loaderStatus) loaderStatus.textContent = 'Menghubungkan feed real-time...';
-        }, 750);
-        setTimeout(() => {
-          if (loaderStatus) loaderStatus.textContent = 'Siap digunakan.';
-        }, 1650);
-        setTimeout(() => {
-          openingLoader.classList.add('opacity-0', 'pointer-events-none');
-          setTimeout(() => openingLoader.classList.add('hidden'), 700);
-        }, 2350);
-      }
-
       renderSignals();
       renderHomeLiveChart();
       renderMasterJournal('TODAY');
