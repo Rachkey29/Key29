@@ -493,7 +493,7 @@
               <p class="text-[10px] font-bold text-emerald-400 mt-0.5">Akun baru: $15 untuk 1 bulan pertama</p>
             </div>
             <ul class="pt-2 border-t border-slate-800 space-y-1 text-[10.5px] text-slate-200 font-medium">
-              <li class="flex items-center gap-1.5"><span class="text-dfx-crimson font-bold">✓</span> Eksekusi cepat &amp; spread rendah</li>
+              <li class="flex items-center gap-1.5"><span class="text-dfx-crimson font-bold">✓</span> Eksekusi dasar hingga pro</li>
               <li class="flex items-center gap-1.5"><span class="text-dfx-crimson font-bold">✓</span> Rencana pemulihan equity terukur</li>
               <li class="flex items-center gap-1.5"><span class="text-dfx-crimson font-bold">✓</span> Pendampingan strategi &amp; risiko</li>
               <li class="flex items-center gap-1.5"><span class="text-dfx-crimson font-bold">✓</span> Konsultasi bersama tim WPA</li>
@@ -537,17 +537,26 @@
             <span id="vip-selected-badge" class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-dfx-blue/20 text-dfx-cyan border border-dfx-blue/40">STARTER PACK</span>
           </div>
 
+          <!-- Ringkasan Harga Otomatis (Deteksi Member Baru vs Lama) -->
+          <div id="vip-pricing-summary" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-500/40 p-2.5 text-[10.5px] leading-snug">
+            <div class="flex items-center justify-between gap-2">
+              <span id="vip-pricing-status" class="font-extrabold text-emerald-400">Akun Baru Terdeteksi • Diskon 90% Bln 1</span>
+              <span id="vip-pricing-amount" class="font-mono font-black text-white">$5</span>
+            </div>
+            <p id="vip-pricing-note" class="text-[9.5px] text-slate-300 mt-0.5">Bulan pertama $5, bulan berikutnya kembali ke harga normal $50/bln.</p>
+          </div>
+
           <!-- DETAIL RECOVERY PACK (Gambar 4) -->
           <div id="vip-recovery-fields" class="hidden rounded-2xl bg-[#2A0B12]/45 border border-dfx-red/45 p-3 space-y-2">
             <span class="text-[9.5px] font-black uppercase tracking-wider text-dfx-crimson block">Detail Recovery Pack</span>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
                 <label class="block text-[10px] font-semibold text-slate-200 mb-1">Equity yang Ingin Direcovery <span class="text-dfx-crimson">*</span></label>
-                <input id="input-recovery-equity" type="text" placeholder="Contoh: $1,000 / Rp15jt" class="w-full px-3 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-red transition-colors" />
+                <input id="input-recovery-equity" type="text" placeholder="Contoh: $1000/14juta" class="w-full px-3 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-red transition-colors" />
               </div>
               <div>
                 <label class="block text-[10px] font-semibold text-slate-200 mb-1">Modal Awal Recovery <span class="text-dfx-crimson">*</span></label>
-                <input id="input-recovery-capital" type="text" placeholder="Contoh: $300 / Rp5jt" class="w-full px-3 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-red transition-colors" />
+                <input id="input-recovery-capital" type="text" placeholder="Contoh: $300/4,2juta" class="w-full px-3 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-red transition-colors" />
               </div>
             </div>
           </div>
@@ -557,7 +566,7 @@
             <span class="text-[9.5px] font-black uppercase tracking-wider text-dfx-cyan block">Detail Compounding Pack</span>
             <div>
               <label class="block text-[10px] font-semibold text-slate-200 mb-1">Kesiapan Modal Awal <span class="text-dfx-crimson">*</span></label>
-              <input id="input-compounding-capital" type="text" placeholder="Contoh: $500 / Rp8jt" class="w-full px-3 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-blue transition-colors" />
+              <input id="input-compounding-capital" type="text" placeholder="Contoh: $1000/14juta" class="w-full px-3 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-blue transition-colors" />
             </div>
           </div>
 
@@ -568,7 +577,7 @@
             </div>
             <div>
               <label class="block text-[11px] font-medium text-slate-300 mb-1">No. WhatsApp / HP <span class="text-dfx-crimson">*</span></label>
-              <input id="input-wa" type="tel" required placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-blue transition-colors" />
+              <input id="input-wa" type="tel" required oninput="updateVipPricingPreview()" placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-blue transition-colors" />
             </div>
           </div>
 
@@ -596,7 +605,7 @@
 
           <div>
             <label class="block text-[11px] font-medium text-slate-300 mb-1">Alamat Email <span class="text-dfx-crimson">*</span></label>
-            <input id="input-email" type="email" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-blue transition-colors" />
+            <input id="input-email" type="email" required oninput="updateVipPricingPreview()" placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-blue transition-colors" />
           </div>
 
           <div id="vip-password-field" class="hidden">
@@ -2033,6 +2042,101 @@
       </div>
     </div>
 
+    <!-- VIP Payment Method Modal (Bank BCA, Mandiri, BRI & QRIS) -->
+    <div id="payment-modal" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center safe-modal overflow-y-auto">
+      <div class="w-full max-w-sm my-auto max-h-[90dvh] overflow-y-auto no-scrollbar bg-dfx-surface border border-dfx-gold/45 rounded-3xl p-4 space-y-3 shadow-2xl">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-black text-white">Metode Pembayaran</h3>
+            <p class="text-[10px] text-slate-400">Terhubung langsung ke rekening Admin DjakartaFX</p>
+          </div>
+          <button type="button" onclick="closePaymentModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+        </div>
+
+        <!-- Ringkasan Tagihan -->
+        <div class="rounded-2xl bg-dfx-black border border-slate-800 p-3 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span id="pay-pack-name" class="text-xs font-extrabold text-white">STARTER PACK</span>
+            <span id="pay-promo-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/35 text-emerald-400 text-[8.5px] font-black">DISKON 90% BLN 1</span>
+          </div>
+          <div class="flex items-baseline justify-between pt-1">
+            <span class="text-[10px] text-slate-400">Total Bayar</span>
+            <div class="text-right">
+              <span id="pay-total-usd" class="text-base font-mono font-black text-dfx-gold">$5</span>
+              <span id="pay-total-idr" class="block text-[10px] font-mono text-emerald-400">≈ Rp 70.000 (rate 14.000)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pilihan Transfer Bank -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10.5px] font-extrabold text-white">Transfer Bank</span>
+            <span class="px-1.5 py-0.5 rounded bg-dfx-red/20 text-dfx-crimson text-[8.5px] font-bold">Gratis Admin</span>
+          </div>
+          <div id="payment-bank-options" class="space-y-1.5">
+            <button type="button" data-pay-method="BCA" onclick="selectPaymentMethod('BCA')" class="pay-method-btn w-full flex items-center justify-between p-2.5 rounded-xl bg-dfx-black border border-dfx-gold/60 text-left transition-all">
+              <div class="flex items-center gap-2.5">
+                <span class="w-10 h-7 rounded-lg bg-[#005CAA] text-white text-[10px] font-black flex items-center justify-center shrink-0">BCA</span>
+                <div>
+                  <span class="block text-xs font-bold text-white">Bank BCA</span>
+                  <span class="block text-[9.5px] text-slate-400">Transfer ke rekening Admin DFX</span>
+                </div>
+              </div>
+              <span class="pay-check text-dfx-gold font-black text-sm">✓</span>
+            </button>
+
+            <button type="button" data-pay-method="MANDIRI" onclick="selectPaymentMethod('MANDIRI')" class="pay-method-btn w-full flex items-center justify-between p-2.5 rounded-xl bg-dfx-black border border-slate-800 hover:border-slate-700 text-left transition-all">
+              <div class="flex items-center gap-2.5">
+                <span class="w-10 h-7 rounded-lg bg-[#003D79] text-[#F7B500] text-[9px] font-black flex items-center justify-center shrink-0">MDR</span>
+                <div>
+                  <span class="block text-xs font-bold text-white">Bank Mandiri</span>
+                  <span class="block text-[9.5px] text-slate-400">Transfer ke rekening Admin DFX</span>
+                </div>
+              </div>
+              <span class="pay-check text-dfx-gold font-black text-sm hidden">✓</span>
+            </button>
+
+            <button type="button" data-pay-method="BRI" onclick="selectPaymentMethod('BRI')" class="pay-method-btn w-full flex items-center justify-between p-2.5 rounded-xl bg-dfx-black border border-slate-800 hover:border-slate-700 text-left transition-all">
+              <div class="flex items-center gap-2.5">
+                <span class="w-10 h-7 rounded-lg bg-[#00529C] text-white text-[10px] font-black flex items-center justify-center shrink-0">BRI</span>
+                <div>
+                  <span class="block text-xs font-bold text-white">Bank BRI</span>
+                  <span class="block text-[9.5px] text-slate-400">Transfer ke rekening Admin DFX</span>
+                </div>
+              </div>
+              <span class="pay-check text-dfx-gold font-black text-sm hidden">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pilihan QRIS -->
+        <div class="space-y-1.5">
+          <span class="text-[10.5px] font-extrabold text-white block">QRIS</span>
+          <button type="button" data-pay-method="QRIS" onclick="selectPaymentMethod('QRIS')" class="pay-method-btn w-full flex items-center justify-between p-2.5 rounded-xl bg-dfx-black border border-slate-800 hover:border-slate-700 text-left transition-all">
+            <div class="flex items-center gap-2.5">
+              <span class="w-10 h-7 rounded-lg bg-white text-black text-[9.5px] font-black flex items-center justify-center shrink-0">QRIS</span>
+              <div>
+                <span class="block text-xs font-bold text-white">QRIS DjakartaFX</span>
+                <span class="block text-[9.5px] text-slate-400">Scan via m-Banking / e-Wallet</span>
+              </div>
+            </div>
+            <span class="pay-check text-dfx-gold font-black text-sm hidden">✓</span>
+          </button>
+        </div>
+
+        <!-- Detail Rekening / Kode QRIS Terpilih -->
+        <div id="payment-detail-box" class="rounded-2xl bg-[#0B1528] border border-dfx-blue/45 p-3 space-y-2">
+          <!-- Diisi otomatis oleh renderPaymentDetail() -->
+        </div>
+
+        <button type="button" onclick="confirmVipPayment()" class="w-full py-3 rounded-xl dfx-gradient-btn text-white font-bold text-xs uppercase tracking-wide">
+          Saya Sudah Bayar &amp; Masuk &rarr;
+        </button>
+        <p class="text-[9.5px] text-center text-slate-400">Admin DjakartaFX akan memverifikasi pembayaran melalui data member kamu.</p>
+      </div>
+    </div>
+
     <!-- E-Book Reader Modal -->
     <div id="ebook-modal" class="hidden absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center safe-modal overflow-y-auto">
       <div class="w-full max-w-sm my-auto max-h-[82dvh] bg-dfx-surface border border-dfx-gold/40 rounded-3xl p-4 flex flex-col gap-3 shadow-2xl">
@@ -2414,6 +2518,62 @@
     }
 
     let selectedVipPackKey = '';
+    const VIP_PACK_PRICES = {
+      starter: { label: 'STARTER PACK', normal: 50, promo: 5 },
+      recovery: { label: 'RECOVERY PACK', normal: 150, promo: 15 },
+      compounding: { label: 'COMPOUNDING PACK', normal: 500, promo: 50 }
+    };
+
+    function normalizePhone(val) {
+      return String(val || '').replace(/\D/g, '');
+    }
+
+    function findExistingMember(email, wa) {
+      const cleanEmail = String(email || '').trim().toLowerCase();
+      const cleanWa = normalizePhone(wa);
+      return membersData.find(m => {
+        const mEmail = String(m.email || '').trim().toLowerCase();
+        const mWa = normalizePhone(m.wa);
+        const emailMatch = cleanEmail.length > 0 && mEmail === cleanEmail;
+        const waMatch = cleanWa.length >= 8 && mWa === cleanWa;
+        return emailMatch || waMatch;
+      }) || null;
+    }
+
+    function updateVipPricingPreview() {
+      if (authMode !== 'real' || !selectedVipPackKey) return;
+      const box = document.getElementById('vip-pricing-summary');
+      const statusEl = document.getElementById('vip-pricing-status');
+      const amountEl = document.getElementById('vip-pricing-amount');
+      const noteEl = document.getElementById('vip-pricing-note');
+      const badge = document.getElementById('vip-selected-badge');
+      const submitSpan = document.getElementById('auth-submit-btn')?.querySelector('span');
+      if (!box || !statusEl || !amountEl || !noteEl) return;
+
+      const pack = VIP_PACK_PRICES[selectedVipPackKey] || VIP_PACK_PRICES.starter;
+      const emailVal = document.getElementById('input-email')?.value || '';
+      const waVal = document.getElementById('input-wa')?.value || '';
+      const existing = findExistingMember(emailVal, waVal);
+
+      box.classList.remove('hidden');
+      if (existing) {
+        box.className = 'rounded-2xl bg-amber-500/10 border border-amber-500/45 p-2.5 text-[10.5px] leading-snug';
+        statusEl.className = 'font-extrabold text-amber-300';
+        statusEl.textContent = 'Member Lama Terdeteksi • Harga Normal';
+        amountEl.textContent = `$${pack.normal}/bln`;
+        noteEl.textContent = `Promo diskon 90% hanya untuk akun baru. Perpanjangan ${pack.label} berlaku harga normal $${pack.normal}/bln.`;
+        if (badge) badge.textContent = `${pack.label} • $${pack.normal} NORMAL`;
+        if (submitSpan) submitSpan.textContent = `Lanjut ($${pack.normal} Normal)`;
+      } else {
+        box.className = 'rounded-2xl bg-emerald-500/10 border border-emerald-500/40 p-2.5 text-[10.5px] leading-snug';
+        statusEl.className = 'font-extrabold text-emerald-400';
+        statusEl.textContent = 'Akun Baru Terdeteksi • Diskon 90% Bln 1';
+        amountEl.textContent = `$${pack.promo}`;
+        noteEl.textContent = `Bulan pertama $${pack.promo}, bulan berikutnya otomatis kembali ke harga normal $${pack.normal}/bln.`;
+        if (badge) badge.textContent = `${pack.label} • $${pack.promo} BLN 1`;
+        if (submitSpan) submitSpan.textContent = `Daftar ($${pack.promo} Bln 1)`;
+      }
+    }
 
     function toggleVipPasswordVisibility() {
       const passInput = document.getElementById('input-vip-password');
@@ -2479,6 +2639,7 @@
         document.getElementById('input-compounding-capital').required = true;
         submitSpan.textContent = 'Daftar Compounding Pack';
       }
+      updateVipPricingPreview();
     }
 
     function switchAuthTab(mode) {
@@ -2497,6 +2658,7 @@
         packagesBox.classList.add('hidden');
         authForm.classList.remove('hidden');
         document.getElementById('vip-selected-header').classList.add('hidden');
+        document.getElementById('vip-pricing-summary')?.classList.add('hidden');
         document.getElementById('vip-recovery-fields').classList.add('hidden');
         document.getElementById('vip-compounding-fields').classList.add('hidden');
         document.getElementById('vip-extra-fields').classList.add('hidden');
@@ -2529,20 +2691,146 @@
         pack: authMode === 'demo' ? '' : (selectedVipPackKey || 'starter').toUpperCase()
       };
 
-      // Save newly registered VIP member into Master Admin's membersData list
+      // Untuk pendaftaran VIP, arahkan dulu ke modal Metode Pembayaran (Bank BCA, Mandiri, BRI & QRIS)
       if (authMode === 'real') {
-        membersData.unshift({
-          name: `${nameVal} (${currentUser.pack})`,
-          email: emailVal,
-          wa: waVal,
-          password: passVal || 'vip2026',
-          tier: 'VIP MEMBER',
-          status: 'Aktif'
-        });
-        saveCmsState();
-        showToast(`Pendaftaran ${currentUser.pack} Pack berhasil!`);
+        const pack = VIP_PACK_PRICES[selectedVipPackKey] || VIP_PACK_PRICES.starter;
+        const existing = findExistingMember(emailVal, waVal);
+        const amountUsd = existing ? pack.normal : pack.promo;
+        const amountIdr = amountUsd * 14000;
+
+        pendingVipRegistration = {
+          nameVal,
+          waVal,
+          emailVal,
+          passVal,
+          pack,
+          existing: Boolean(existing),
+          amountUsd,
+          amountIdr
+        };
+        openPaymentModal();
+        return;
       }
 
+      launchMainApp();
+    }
+
+    // Konfigurasi rekening Admin DjakartaFX (BCA, Mandiri, BRI & QRIS)
+    const ADMIN_PAYMENT_ACCOUNTS = {
+      BCA: { label: 'Bank BCA', number: '8820 1928 3746', holder: 'Admin DjakartaFX' },
+      MANDIRI: { label: 'Bank Mandiri', number: '1240 0098 7654 3', holder: 'Admin DjakartaFX' },
+      BRI: { label: 'Bank BRI', number: '0206 0100 1234 567', holder: 'Admin DjakartaFX' },
+      QRIS: { label: 'QRIS DjakartaFX', merchant: 'DJAKARTAFX OFFICIAL', nmid: 'ID1026000882910' }
+    };
+    let selectedPaymentMethod = 'BCA';
+    let pendingVipRegistration = null;
+
+    function openPaymentModal() {
+      if (!pendingVipRegistration) return;
+      const p = pendingVipRegistration;
+      document.getElementById('pay-pack-name').textContent = p.pack.label;
+      document.getElementById('pay-promo-badge').textContent = p.existing ? 'HARGA NORMAL' : 'DISKON 90% BLN 1';
+      document.getElementById('pay-promo-badge').className = p.existing
+        ? 'px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[8.5px] font-black'
+        : 'px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/35 text-emerald-400 text-[8.5px] font-black';
+      document.getElementById('pay-total-usd').textContent = `$${p.amountUsd}`;
+      document.getElementById('pay-total-idr').textContent = `≈ Rp ${p.amountIdr.toLocaleString('id-ID')} (rate 14.000)`;
+      selectPaymentMethod('BCA');
+      document.getElementById('payment-modal').classList.remove('hidden');
+    }
+
+    function closePaymentModal() {
+      document.getElementById('payment-modal').classList.add('hidden');
+    }
+
+    function selectPaymentMethod(method) {
+      selectedPaymentMethod = method;
+      document.querySelectorAll('.pay-method-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-pay-method') === method;
+        btn.classList.toggle('border-dfx-gold/60', isActive);
+        btn.classList.toggle('border-slate-800', !isActive);
+        const check = btn.querySelector('.pay-check');
+        if (check) check.classList.toggle('hidden', !isActive);
+      });
+      renderPaymentDetail();
+    }
+
+    function copyPaymentText(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text.replace(/\s+/g, '');
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(`Nomor rekening ${text} berhasil disalin!`);
+    }
+
+    function renderPaymentDetail() {
+      const box = document.getElementById('payment-detail-box');
+      if (!box) return;
+      const acc = ADMIN_PAYMENT_ACCOUNTS[selectedPaymentMethod];
+      if (!acc) return;
+
+      if (selectedPaymentMethod === 'QRIS') {
+        box.innerHTML = `
+          <div class="text-center space-y-2">
+            <span class="text-[10px] font-extrabold text-dfx-gold uppercase tracking-wide">${acc.merchant}</span>
+            <div class="mx-auto w-36 h-36 bg-white rounded-2xl p-2 flex items-center justify-center shadow-inner">
+              <img src="https://placehold.co/240x240/FFFFFF/0B0F19?text=QRIS+DFX" alt="QRIS DjakartaFX" class="w-full h-full object-contain rounded-lg" />
+            </div>
+            <p class="text-[9.5px] font-mono text-slate-300">NMID: ${acc.nmid}</p>
+            <p class="text-[9.5px] text-slate-400">Scan QRIS menggunakan aplikasi m-Banking atau e-Wallet apa saja.</p>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[9.5px] font-bold text-dfx-cyan uppercase block">${acc.label}</span>
+              <span class="text-sm font-mono font-black text-white tracking-wider">${acc.number}</span>
+              <span class="block text-[10px] text-slate-300 mt-0.5">a.n. <b class="text-white">${acc.holder}</b></span>
+            </div>
+            <button type="button" onclick="copyPaymentText('${acc.number}')" class="px-3 py-1.5 rounded-xl bg-dfx-gold/20 hover:bg-dfx-gold/30 border border-dfx-gold/45 text-dfx-gold text-[10px] font-bold shrink-0">
+              Salin
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function confirmVipPayment() {
+      if (!pendingVipRegistration) {
+        closePaymentModal();
+        return;
+      }
+      const p = pendingVipRegistration;
+      const existing = findExistingMember(p.emailVal, p.waVal);
+      if (existing) {
+        existing.tier = 'VIP MEMBER';
+        existing.status = 'Pending';
+        existing.paymentMethod = selectedPaymentMethod;
+        existing.billingNote = `Harga Normal ($${p.pack.normal}/bln) • Via ${selectedPaymentMethod}`;
+        existing.promoUsed = true;
+        saveCmsState();
+        showToast(`Konfirmasi ${selectedPaymentMethod} terkirim. Harga normal $${p.pack.normal}/bln.`);
+      } else {
+        membersData.unshift({
+          name: `${p.nameVal} (${currentUser.pack})`,
+          email: p.emailVal,
+          wa: p.waVal,
+          password: p.passVal || 'vip2026',
+          tier: 'VIP MEMBER',
+          status: 'Pending',
+          paymentMethod: selectedPaymentMethod,
+          promoUsed: true,
+          joinedAt: new Date().toISOString(),
+          billingNote: `Bln 1: $${p.pack.promo} (Diskon 90%) → Bln 2+: $${p.pack.normal}/bln • Via ${selectedPaymentMethod}`
+        });
+        saveCmsState();
+        showToast(`Konfirmasi ${selectedPaymentMethod} berhasil! Akun ${currentUser.pack} Pack masuk verifikasi.`);
+      }
+      pendingVipRegistration = null;
+      closePaymentModal();
       launchMainApp();
     }
 
@@ -3362,6 +3650,7 @@
           <div class="min-w-0">
             <p class="text-xs font-black text-white truncate">${m.name}</p>
             <p class="text-[9.5px] text-slate-400 truncate">${m.email} • ${m.tier} (${m.status})</p>
+            <p class="text-[9px] text-emerald-400 truncate">${m.billingNote ? m.billingNote : (m.promoUsed ? 'Promo 90% terpakai • Harga Normal' : 'Belum pakai promo 90%')}</p>
             <p class="text-[9.5px] font-mono text-dfx-gold mt-0.5">PIN/Pass: <span id="adm-mem-pass-text-${i}">••••••</span> <button type="button" onclick="toggleRevealText('adm-mem-pass-text-${i}', '${(m.password || '-').replace(/'/g, '')}')" class="ml-1 underline text-dfx-cyan font-sans">Lihat</button></p>
           </div>
           <div class="flex gap-1.5 shrink-0">
