@@ -169,7 +169,7 @@
 
     .bg-trading-grid {
       background-size: 28px 28px;
-      background-image: 
+      background-image:
         linear-gradient(to right, rgba(29, 99, 184, 0.06) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(217, 30, 42, 0.04) 1px, transparent 1px);
     }
@@ -318,62 +318,11 @@
       filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 10px rgba(186, 230, 253, 0.75));
       line-height: 1;
     }
-
-    /* Realistic Snow-Capped Effect on Top of Cards/Columns during Natal & Tahun Baru */
-    body.season-xmas-newyear #view-home > div,
-    body.season-xmas-newyear #view-home > button,
-    body.season-xmas-newyear #view-home .grid > button,
-    body.season-xmas-newyear #view-home .grid > div {
-    /* Cute Santa Claus Doll Accent on Top Corner of Widget Cards during Natal & Tahun Baru */
-    body.season-xmas-newyear #view-home > div,
-    body.season-xmas-newyear #view-home > button,
-    body.season-xmas-newyear #view-home .grid > button,
-    body.season-xmas-newyear #view-home .grid > div {
-      position: relative;
-    }
-    body.season-xmas-newyear #view-home > div::after,
-    body.season-xmas-newyear #view-home > button::after,
-    body.season-xmas-newyear #view-home .grid > button::after,
-    body.season-xmas-newyear #view-home .grid > div::after {
-      content: '🎅';
-      position: absolute;
-      top: -10px;
-      right: 8px;
-      font-size: 16px;
-      line-height: 1;
-      pointer-events: none;
-      z-index: 20;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
-    }
-    /* Keep compact marquee, greeting banner's inner grid, and footer copyright clean */
-    body.season-xmas-newyear .dfx-marquee-wrap::after,
-    body.season-xmas-newyear #view-home > div:last-child::after,
-    body.season-xmas-newyear #view-home .grid > button::before,
-    body.season-xmas-newyear #view-home > div::before,
-    body.season-xmas-newyear #view-home > button::before,
-    body.season-xmas-newyear #view-home .grid > div::before {
-      display: none !important;
-      content: none !important;
-    }
-    body.season-xmas-newyear #view-home > div:last-child > div:first-child {
-      position: relative;
-    }
-    body.season-xmas-newyear #view-home > div:last-child > div:first-child::after {
-      content: '🎅';
-      position: absolute;
-      top: -10px;
-      right: 10px;
-      font-size: 16px;
-      line-height: 1;
-      pointer-events: none;
-      z-index: 20;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
-    }
   </style>
 </head>
 <body class="w-full h-[100dvh] flex items-center justify-center bg-[#030407]">
 
-  <!-- Adaptive Full-Viewport Mobile App Container (Auto-fits 100% of user's phone pixel width & height) -->
+  <!-- Adaptive Full-Viewport Mobile App Container -->
   <div id="app-shell" class="relative w-full h-[100dvh] md:max-w-[460px] md:h-[94dvh] md:rounded-[34px] md:border-[2px] md:border-slate-800/90 md:shadow-[0_0_65px_rgba(14,58,117,0.35)] bg-dfx-black overflow-hidden flex flex-col">
 
     <!-- Subtle Seasonal Snow Overlay (Active during Natal & Tahun Baru) -->
@@ -383,13 +332,11 @@
     <!-- 0. LOADING OPENING SCENE (CINEMATIC INTRO SPLASH)                     -->
     <!-- ===================================================================== -->
     <div id="opening-loader" class="absolute inset-0 z-[60] bg-[#05070B] bg-trading-grid flex flex-col items-center justify-between px-6 py-10 transition-opacity duration-700 ease-out">
-      <!-- Ambient Glow Orbs -->
       <div class="pointer-events-none absolute -top-20 -left-20 w-64 h-64 rounded-full bg-dfx-navy/40 blur-3xl animate-glow"></div>
       <div class="pointer-events-none absolute -bottom-20 -right-20 w-64 h-64 rounded-full bg-dfx-red/30 blur-3xl animate-glow" style="animation-delay: 1s;"></div>
 
       <div class="h-4"></div>
 
-      <!-- Center Logo & Progress Bar -->
       <div class="relative z-10 flex flex-col items-center text-center w-full max-w-[260px]">
         <div class="animate-loader-logo relative">
           <div class="absolute inset-0 rounded-full bg-dfx-blue/20 blur-2xl scale-90"></div>
@@ -431,14 +378,12 @@
 
         <p class="mt-2 text-[10px] font-bold uppercase tracking-[0.22em] text-dfx-gold/90">Trading &amp; Signal Ecosystem</p>
 
-        <!-- Loading Progress Bar -->
         <div class="mt-7 w-full h-1.5 rounded-full bg-slate-800/80 border border-slate-700/60 overflow-hidden">
           <div class="h-full rounded-full bg-gradient-to-r from-dfx-navy via-dfx-cyan to-dfx-red animate-loader-bar"></div>
         </div>
         <p id="opening-loader-status" class="mt-2.5 text-[10.5px] font-mono text-slate-400">Memuat antarmuka DjakartaFX...</p>
       </div>
 
-      <!-- Bottom Partner & Copyright -->
       <div class="relative z-10 text-center space-y-1">
         <p class="text-[9.5px] text-slate-400">Mitra Resmi <span class="text-white font-semibold">PT. Mahadana Asta Berjangka</span> &amp; <span class="text-white font-semibold">PT. Cakra Elite Lumina</span></p>
         <p class="text-[10.5px] font-medium text-white tracking-wide">DjakartaFX - 2026</p>
@@ -449,65 +394,43 @@
     <!-- 1. SPLASH & ONBOARDING SCREEN (EXACT DJAKARTAFX LOGO + DEMO / VIP)    -->
     <!-- ===================================================================== -->
     <div id="splash-screen" class="absolute inset-0 z-40 bg-[#05070B]/75 bg-trading-grid flex flex-col justify-between overflow-y-auto no-scrollbar px-4 sm:px-5 safe-top safe-bottom transition-opacity duration-500">
-      
-      <!-- Ambient Royal Blue & Crimson Orbs -->
       <div class="pointer-events-none absolute -top-16 -left-16 w-60 h-60 rounded-full bg-dfx-navy/35 blur-3xl animate-glow"></div>
       <div class="pointer-events-none absolute top-28 -right-16 w-60 h-60 rounded-full bg-dfx-red/25 blur-3xl animate-glow" style="animation-delay: 1.5s;"></div>
 
-      <!-- Exact Djakartafx Geometric Brand Logo Hero -->
       <div class="relative z-10 flex flex-col items-center text-center mt-1">
         <div class="animate-float relative flex flex-col items-center">
-          <!-- Exact Geometric Logo SVG matching uploaded brand mark -->
           <svg class="w-44 h-36 sm:w-52 sm:h-44 drop-shadow-[0_14px_30px_rgba(0,0,0,0.95)]" viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <!-- Deep Metallic Royal Blue Gradient -->
               <linearGradient id="metalBlue" x1="70" y1="35" x2="180" y2="160" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#2259A8"/>
                 <stop offset="48%" stop-color="#103B7A"/>
                 <stop offset="100%" stop-color="#071F45"/>
               </linearGradient>
-              <!-- Bright Metallic Crimson Red Gradient -->
               <linearGradient id="metalRed" x1="135" y1="10" x2="175" y2="48" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#FF3344"/>
                 <stop offset="55%" stop-color="#DC1826"/>
                 <stop offset="100%" stop-color="#990D17"/>
               </linearGradient>
-              <!-- Warm Gold Bevel Border Gradient -->
               <linearGradient id="goldBevel" x1="65" y1="12" x2="195" y2="180" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#FFE89E"/>
                 <stop offset="45%" stop-color="#C9A24B"/>
                 <stop offset="78%" stop-color="#F6D57E"/>
                 <stop offset="100%" stop-color="#8A6824"/>
               </linearGradient>
-              <!-- Golden Flare Line Gradient -->
               <radialGradient id="goldFlare" cx="0.5" cy="0.5" r="0.5">
                 <stop offset="0%" stop-color="#FFEAA3" stop-opacity="0.98"/>
                 <stop offset="45%" stop-color="#D4AF37" stop-opacity="0.48"/>
                 <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
               </radialGradient>
             </defs>
-
-            <!-- Top-Right Bold Red '+' Cross Symbol with Gold Bevel -->
             <path d="M144 12H157V23H168V36H157V47H144V36H133V23H144V12Z" fill="url(#metalRed)" stroke="url(#goldBevel)" stroke-width="1.6" stroke-linejoin="miter"/>
-
-            <!-- Detached Top-Left Metallic Blue Square -->
             <rect x="85" y="38" width="20" height="20" fill="url(#metalBlue)" stroke="url(#goldBevel)" stroke-width="1.6"/>
-
-            <!-- Detached Bottom-Left Smaller Metallic Blue Square -->
             <rect x="74" y="135" width="17" height="17" fill="url(#metalBlue)" stroke="url(#goldBevel)" stroke-width="1.6"/>
-
-            <!-- Main Left Vertical Pillar extending slightly below bottom loop -->
             <rect x="96" y="64" width="22" height="92" fill="url(#metalBlue)" stroke="url(#goldBevel)" stroke-width="1.6"/>
-
-            <!-- Connected Right-Hand Hook Loop (Top notch step + hollow center + flush bottom) -->
             <path d="M118 49H171V148H118V132H151V65H118V49Z" fill="url(#metalBlue)" stroke="url(#goldBevel)" stroke-width="1.6" stroke-linejoin="miter"/>
-
-            <!-- Wordmark: 'Djakarta' (Metallic Navy Blue + Gold Outline) & 'fx' (Bright Red + Gold Outline) -->
             <text x="130" y="191" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="33" letter-spacing="-0.6">
               <tspan fill="url(#metalBlue)" stroke="url(#goldBevel)" stroke-width="0.95" paint-order="stroke">Djakarta</tspan><tspan fill="url(#metalRed)" stroke="url(#goldBevel)" stroke-width="0.95" paint-order="stroke">fx</tspan>
             </text>
-
-            <!-- Subtle Warm Golden Light Flare Underneath -->
             <ellipse cx="130" cy="202" rx="88" ry="3.2" fill="url(#goldFlare)"/>
           </svg>
         </div>
@@ -520,7 +443,6 @@
 
       <!-- Registration / Free Demo Trial Form Card -->
       <div id="onboarding-card" class="relative z-10 my-3 bg-dfx-surface/95 backdrop-blur-xl border border-slate-800/90 rounded-3xl p-4 shadow-[0_20px_50px_rgba(0,0,0,0.85)] animate-slide-up">
-        <!-- Mode Switcher Tabs -->
         <div class="grid grid-cols-2 gap-1.5 p-1 bg-dfx-black rounded-2xl border border-slate-800/80 mb-3.5">
           <button type="button" id="tab-demo-btn" onclick="switchAuthTab('demo')" class="py-2 px-2 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-dfx-navy to-dfx-blue text-white border border-dfx-gold/30 shadow-md">
             Uji Coba Demo
@@ -572,12 +494,11 @@
         </div>
       </div>
 
-      <!-- Small White Copyright Footer at Bottom of Splash Screen -->
+      <!-- Secret Access: Tap 5x on copyright text to open Master Admin / Educator login -->
       <div class="relative z-10 text-center pt-1">
-        <p class="text-[11px] font-medium text-white tracking-wide">DjakartaFX - 2026</p>
+        <p onclick="handleSecretPortalTap()" class="text-[11px] font-medium text-white tracking-wide select-none cursor-default">DjakartaFX - 2026</p>
       </div>
     </div>
-
 
     <!-- ===================================================================== -->
     <!-- 2. MAIN APPLICATION WORKSPACE                                         -->
@@ -587,7 +508,6 @@
       <!-- Persistent Top App Header with Exact Djakartafx Logo -->
       <header class="px-3.5 sm:px-4 safe-top pb-2.5 bg-dfx-surface/95 backdrop-blur-md border-b border-slate-800/80 flex items-center justify-between shrink-0 z-20">
         <div class="flex items-center gap-2.5">
-          <!-- Exact Mini Emblem SVG matching uploaded logo -->
           <div class="w-10 h-10 rounded-xl bg-[#070A11] border border-dfx-gold/40 flex items-center justify-center shadow-inner shrink-0">
             <svg class="w-8 h-8" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M68 7H77V15H85V24H77V32H68V24H60V15H68V7Z" fill="#DC1826" stroke="#D4AF37" stroke-width="1.4"/>
@@ -649,7 +569,7 @@
             </div>
           </div>
 
-          <!-- Dynamic Seasonal Banner (Shown automatically during active season) -->
+          <!-- Dynamic Seasonal Banner -->
           <div id="home-season-banner" class="hidden rounded-2xl bg-gradient-to-r from-[#2A0B12] via-[#0B172C] to-[#261B0A] border border-dfx-gold/45 px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-lg">
             <div class="flex items-center gap-2.5 min-w-0">
               <span id="season-banner-icon" class="text-lg shrink-0">🎄</span>
@@ -676,10 +596,9 @@
             </div>
           </div>
 
-          <!-- Running Text Ticker: Live Chart Text + Berita Terupdate + Promo DjakartaFX -->
+          <!-- Running Text Ticker -->
           <div class="dfx-marquee-wrap relative overflow-hidden rounded-xl bg-dfx-surface/95 border border-dfx-gold/30 py-2 px-0 shadow-inner">
             <div class="dfx-marquee-track items-center gap-6 px-3 text-[10.5px] font-mono whitespace-nowrap">
-              <!-- Set 1 -->
               <span class="inline-flex items-center gap-1.5">
                 <span class="px-1.5 py-0.5 rounded bg-dfx-gold/20 text-dfx-gold text-[8.5px] font-black font-sans">PROMO DFX</span>
                 <span class="font-sans font-semibold text-white">Gabung VIP Gratis via PT. Mahadana &amp; Diskon Merchandise s/d 20%!</span>
@@ -696,7 +615,6 @@
                 <span id="marquee-news-text-1" class="font-sans text-slate-200">XAUUSD bertahan kokoh di atas zona Demand M15.</span>
               </span>
               <span class="text-slate-600">•</span>
-              <!-- Set 2 (Duplicate for seamless infinite loop) -->
               <span class="inline-flex items-center gap-1.5">
                 <span class="px-1.5 py-0.5 rounded bg-dfx-gold/20 text-dfx-gold text-[8.5px] font-black font-sans">PROMO DFX</span>
                 <span class="font-sans font-semibold text-white">Gabung VIP Gratis via PT. Mahadana &amp; Diskon Merchandise s/d 20%!</span>
@@ -734,9 +652,7 @@
               <svg class="w-4 h-4 text-slate-400 shrink-0 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </div>
 
-            <!-- 2 Compact Columns Inside the Same Unified Card -->
             <div class="w-full pt-2.5 border-t border-slate-800/80 grid grid-cols-2 divide-x divide-slate-800/80">
-              <!-- Column 1: Berita Terupdate -->
               <div class="pr-2.5 min-w-0">
                 <div class="flex items-center justify-between gap-1 mb-1">
                   <span class="text-[9px] font-extrabold uppercase tracking-wide text-dfx-cyan">Berita Terupdate</span>
@@ -746,8 +662,6 @@
                   XAUUSD bertahan kokoh di atas zona Demand M15.
                 </p>
               </div>
-
-              <!-- Column 2: Kalender Ekonomi Mendatang -->
               <div class="pl-2.5 min-w-0">
                 <div class="flex items-center justify-between gap-1 mb-1">
                   <span class="text-[9px] font-extrabold uppercase tracking-wide text-dfx-gold">Kalender WIB</span>
@@ -779,10 +693,7 @@
                 Lihat Semua &rsaquo;
               </button>
             </div>
-
-            <div id="home-running-signals" class="space-y-2">
-              <!-- Populated dynamically by renderSignals() -->
-            </div>
+            <div id="home-running-signals" class="space-y-2"></div>
           </div>
 
           <!-- 3. CHART LIVE XAUUSD -->
@@ -804,13 +715,12 @@
                 Full Chart &rsaquo;
               </button>
             </div>
-
             <div class="w-full h-[260px] rounded-xl overflow-hidden border border-slate-800 bg-dfx-black">
               <div id="tv-home-chart" class="w-full h-full"></div>
             </div>
           </div>
 
-          <!-- WATCHLIST EDUCATOR (Inspired by KOL Watchlist Layout) -->
+          <!-- WATCHLIST EDUCATOR -->
           <div class="rounded-2xl bg-dfx-surface/95 border border-slate-800/90 p-3.5 space-y-3 shadow-lg">
             <div class="flex items-center justify-between">
               <h3 class="text-xs font-extrabold text-white tracking-tight">Watchlist Educator</h3>
@@ -818,8 +728,6 @@
                 Lihat Semua
               </button>
             </div>
-
-            <!-- Disclaimer Banner -->
             <div class="rounded-xl bg-white/[0.04] border border-slate-700/70 px-3 py-2 flex items-start gap-2">
               <svg class="w-4 h-4 text-slate-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -828,14 +736,10 @@
                 Bukan saran investasi. Trading berjangka mengandung risiko. Lakukan riset & manajemen risiko sebelum bertransaksi.
               </p>
             </div>
-
-            <!-- Horizontal Scrollable Educator Cards -->
-            <div id="watchlist-educator-strip" class="h-scroll-track flex gap-3 overflow-x-auto no-scrollbar pb-1">
-              <!-- Populated dynamically by renderWatchlistEducators() -->
-            </div>
+            <div id="watchlist-educator-strip" class="h-scroll-track flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
           </div>
 
-          <!-- JADWAL EVENT: ZOOM, WEBINAR & SEMINAR (Info Terdekat) -->
+          <!-- JADWAL EVENT: ZOOM, WEBINAR & SEMINAR -->
           <button type="button" onclick="openEventsPage()" class="w-full text-left rounded-2xl bg-gradient-to-br from-[#0B162C] via-dfx-surface to-[#1B0D14] border border-dfx-blue/40 hover:border-dfx-gold/60 p-3.5 space-y-2.5 shadow-lg transition-all active:scale-[0.99]">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
@@ -851,60 +755,35 @@
               </div>
               <span class="text-[10.5px] font-bold text-dfx-gold shrink-0">Lihat Semua &rsaquo;</span>
             </div>
-
-            <!-- Nearest Upcoming Event Highlight -->
-            <div id="home-next-event-card" class="rounded-xl bg-dfx-black/80 border border-slate-800/90 p-2.5 flex items-center justify-between gap-2.5">
-              <!-- Populated dynamically by renderHomeNextEvent() -->
-            </div>
+            <div id="home-next-event-card" class="rounded-xl bg-dfx-black/80 border border-slate-800/90 p-2.5 flex items-center justify-between gap-2.5"></div>
           </button>
 
-          <!-- INFO BROKER & PARTNERSHIP (SIDE-BY-SIDE COMPACT 2 COLUMNS) -->
+          <!-- INFO BROKER & PARTNERSHIP -->
           <div class="grid grid-cols-2 gap-2.5 items-stretch">
-            <!-- LEFT: PT. Mahadana Asta Berjangka -->
             <div class="rounded-2xl bg-gradient-to-br from-[#0B1528] via-[#0B0F19] to-[#1D0C12] border border-dfx-blue/35 p-3 shadow-lg flex flex-col justify-between">
               <div>
                 <div class="flex items-start justify-between gap-1.5 mb-2">
-                  <!-- Ornamental Gold & White Tile Logo -->
                   <div class="w-9 h-9 rounded-xl bg-[#080B12] border border-[#B59436]/70 p-1 flex items-center justify-center shrink-0">
                     <svg class="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M52 14C66 4 86 6 100 18C114 6 134 4 148 14C162 4 182 14 186 32C196 46 194 66 182 80C194 94 194 106 182 120C194 134 196 154 186 168C182 186 162 196 148 186C134 196 114 194 100 182C86 194 66 196 52 186C38 196 18 186 14 168C4 154 6 134 18 120C6 106 6 94 18 80C6 66 4 46 14 32C18 14 38 4 52 14Z" fill="#B59436"/>
                       <path d="M54 22C66 13 84 15 96 26L100 30L104 26C116 15 134 13 146 22C158 13 175 21 178 36C187 48 185 66 174 78L170 82L174 86C185 96 185 104 174 114L170 118L174 122C185 134 187 152 178 164C175 179 158 187 146 178C134 187 116 185 104 174L100 170L96 174C84 185 66 187 54 178C42 187 25 179 22 164C13 152 15 134 26 122L30 118L26 114C15 104 15 96 26 86L30 82L26 78C15 66 13 48 22 36C25 21 42 13 54 22Z" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="round"/>
-                      <path d="M98 28C91 37 88 53 96 63C103 71 117 69 121 59C124 51 117 44 109 47" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
-                      <path d="M102 28C109 37 112 53 104 63C97 71 83 69 79 59C76 51 83 44 91 47" stroke="#B59436" stroke-width="11" stroke-linecap="round"/>
-                      <path d="M102 28C109 37 112 53 104 63C97 71 83 69 79 59C76 51 83 44 91 47" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
-                      <path d="M102 172C109 163 112 147 104 137C97 129 83 131 79 141C76 149 83 156 91 153" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
-                      <path d="M98 172C91 163 88 147 96 137C103 129 117 131 121 141C124 149 117 156 109 153" stroke="#B59436" stroke-width="11" stroke-linecap="round"/>
-                      <path d="M98 172C91 163 88 147 96 137C103 129 117 131 121 141C124 149 117 156 109 153" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
-                      <path d="M28 102C37 109 53 112 63 104C71 97 69 83 59 79C51 76 44 83 47 91" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
-                      <path d="M28 98C37 91 53 88 63 96C71 103 69 117 59 121C51 124 44 117 47 109" stroke="#B59436" stroke-width="11" stroke-linecap="round"/>
-                      <path d="M28 98C37 91 53 88 63 96C71 103 69 117 59 121C51 124 44 117 47 109" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
-                      <path d="M172 98C163 91 147 88 137 96C129 103 131 117 141 121C149 124 156 117 153 109" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
-                      <path d="M172 102C163 109 147 112 137 104C129 97 131 83 141 79C149 76 156 83 153 91" stroke="#B59436" stroke-width="11" stroke-linecap="round"/>
-                      <path d="M172 102C163 109 147 112 137 104C129 97 131 83 141 79C149 76 156 83 153 91" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
-                      <path d="M76 86C76 80 80 76 86 76H97V87C91 87 87 91 87 97H76V86Z" fill="#FFFFFF"/>
-                      <path d="M124 86C124 80 120 76 114 76H103V87C109 87 113 91 113 97H124V86Z" fill="#FFFFFF"/>
-                      <path d="M76 114C76 120 80 124 86 124H97V113C91 113 87 109 87 103H76V114Z" fill="#FFFFFF"/>
-                      <path d="M124 114C124 120 120 124 114 124H103V113C109 113 113 109 113 103H124V114Z" fill="#FFFFFF"/>
                       <circle cx="100" cy="100" r="10.5" fill="#FFFFFF"/>
                     </svg>
                   </div>
                   <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[8px] font-bold">BROKER</span>
                 </div>
-
                 <span class="text-[8.5px] font-bold uppercase tracking-wider text-dfx-gold block">Official Partner</span>
                 <h3 class="text-[11px] font-extrabold text-white leading-snug mt-0.5">PT. Mahadana Asta Berjangka</h3>
                 <p class="text-[9.5px] text-slate-400 leading-snug mt-1">
                   Pialang resmi dengan <span class="text-slate-200 font-semibold">Segregated Account</span> &amp; eksekusi cepat.
                 </p>
               </div>
-
               <button type="button" onclick="openBrokerModal()" class="mt-2.5 w-full py-2 px-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-dfx-gold/40 text-[10px] font-bold text-white flex items-center justify-center gap-1 transition-colors">
                 <span>Buka Akun</span>
                 <svg class="w-3 h-3 text-dfx-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/></svg>
               </button>
             </div>
 
-            <!-- RIGHT: PT. Cakra Elite Lumina (Partnership WPA) -->
             <div class="rounded-2xl bg-gradient-to-br from-[#0B1528] via-[#0B0F19] to-[#0D1A2B] border border-dfx-blue/40 p-3 shadow-lg flex flex-col justify-between">
               <div>
                 <div class="flex items-start justify-between gap-1.5 mb-2">
@@ -915,14 +794,12 @@
                   </div>
                   <span class="px-1.5 py-0.5 rounded bg-dfx-blue/20 border border-dfx-blue/40 text-dfx-cyan text-[8px] font-bold">WPA</span>
                 </div>
-
                 <span class="text-[8.5px] font-bold uppercase tracking-wider text-dfx-cyan block">Partnership WPA</span>
                 <h4 class="text-[11px] font-extrabold text-white leading-snug mt-0.5">PT. Cakra Elite Lumina</h4>
                 <p class="text-[9.5px] text-slate-400 leading-snug mt-1">
                   Penasehat berjangka resmi untuk arahan &amp; analisa trading.
                 </p>
               </div>
-
               <a href="https://cakralumina.co.id/" target="_blank" rel="noopener noreferrer" onclick="showToast('Membuka website resmi PT. Cakra Elite Lumina...')" class="mt-2.5 w-full py-2 px-2 rounded-xl bg-dfx-blue/15 hover:bg-dfx-blue/25 border border-dfx-blue/45 text-[10px] font-bold text-white flex items-center justify-center gap-1 transition-colors">
                 <span>Web Cakra</span>
                 <svg class="w-3 h-3 text-dfx-cyan shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
@@ -930,15 +807,11 @@
             </div>
           </div>
 
-          <!-- FOOTER HOME: TERDAFTAR DAN DIAWASI OLEH & TEMUKAN KAMI -->
+          <!-- FOOTER HOME -->
           <div class="pt-1 pb-2 space-y-4">
-            <!-- Supervision Box (Neat Left-Right Layout + OJK, BAPPEBTI, JFX, ICDX) -->
             <div class="rounded-2xl bg-[#1F2C3D]/80 border border-slate-700/60 px-3.5 py-4 text-center shadow-lg space-y-3.5">
               <p class="text-[11px] font-semibold text-slate-200 tracking-wide">Terdaftar dan diawasi oleh</p>
-
-              <!-- Row 1: Partners (Left & Right) -->
               <div class="grid grid-cols-2 items-center gap-2 divide-x divide-slate-600/70 pb-3 border-b border-slate-700/60">
-                <!-- Left: PT. Mahadana Asta Berjangka -->
                 <div class="flex items-center justify-center gap-2 pr-2">
                   <div class="w-8 h-8 rounded-lg bg-[#080B12] border border-[#B59436]/70 p-1 flex items-center justify-center shrink-0">
                     <svg class="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -952,8 +825,6 @@
                     <span class="block text-[8px] font-semibold text-dfx-gold">Asta Berjangka</span>
                   </div>
                 </div>
-
-                <!-- Right: PT. Cakra Elite Lumina -->
                 <div class="flex items-center justify-center gap-2 pl-2">
                   <div class="w-8 h-8 rounded-lg bg-[#080B12] border border-dfx-blue/60 flex items-center justify-center shrink-0">
                     <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -967,9 +838,7 @@
                 </div>
               </div>
 
-              <!-- Row 2: Regulatory & Exchange Logos (OJK, BAPPEBTI, JFX, ICDX) -->
               <div class="grid grid-cols-2 gap-2 items-stretch">
-                <!-- OJK -->
                 <div class="flex items-center justify-center gap-2 bg-white/[0.04] border border-slate-700/70 rounded-xl py-2.5 px-2.5 min-h-[46px]">
                   <svg class="w-5 h-5 text-white shrink-0" viewBox="0 0 24 24" fill="none">
                     <circle cx="9" cy="12" r="5" stroke="currentColor" stroke-width="2.2"/>
@@ -980,8 +849,6 @@
                     <span class="block text-[7.5px] text-slate-300">Otoritas Jasa Keuangan</span>
                   </div>
                 </div>
-
-                <!-- BAPPEBTI -->
                 <div class="flex items-center justify-center gap-2 bg-white/[0.04] border border-slate-700/70 rounded-xl py-2.5 px-2.5 min-h-[46px]">
                   <svg class="w-5 h-5 text-white shrink-0" viewBox="0 0 24 24" fill="none">
                     <path d="M4 12c3-5 13-5 16 0-3 5-13 5-16 0z" stroke="currentColor" stroke-width="1.8"/>
@@ -992,8 +859,6 @@
                     <span class="block text-[7.5px] text-dfx-gold">Kemendag RI</span>
                   </div>
                 </div>
-
-                <!-- JFX -->
                 <div class="flex items-center justify-center gap-2 bg-white/[0.04] border border-slate-700/70 rounded-xl py-2.5 px-2.5 min-h-[46px]">
                   <svg class="w-5 h-5 text-white shrink-0" viewBox="0 0 24 24" fill="none">
                     <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/>
@@ -1004,8 +869,6 @@
                     <span class="block text-[7.5px] text-slate-300">Bursa Berjangka</span>
                   </div>
                 </div>
-
-                <!-- ICDX -->
                 <div class="flex items-center justify-center gap-2 bg-white/[0.04] border border-slate-700/70 rounded-xl py-2.5 px-2.5 min-h-[46px]">
                   <svg class="w-5 h-5 text-white shrink-0" viewBox="0 0 24 24" fill="none">
                     <polygon points="12,3 20,8 20,16 12,21 4,16 4,8" stroke="currentColor" stroke-width="1.8"/>
@@ -1019,7 +882,6 @@
               </div>
             </div>
 
-            <!-- Social Media: Temukan Kami -->
             <div class="text-center space-y-3">
               <p class="text-xs font-semibold text-slate-200">Temukan Kami</p>
               <div class="flex items-center justify-center gap-3.5">
@@ -1041,9 +903,8 @@
               </div>
             </div>
 
-            <!-- Small White Copyright Footer at Bottom of Home Page -->
             <div class="pt-2 pb-1 text-center">
-              <p class="text-[11px] font-medium text-white tracking-wide">DjakartaFX - 2026</p>
+              <p onclick="handleSecretPortalTap()" class="text-[11px] font-medium text-white tracking-wide select-none cursor-default">DjakartaFX - 2026</p>
             </div>
           </div>
         </section>
@@ -1052,7 +913,6 @@
         <!-- SUB-PAGE: CHART REAL-TIME & KALKULATOR LOT                      -->
         <!-- =============================================================== -->
         <section id="view-chart" class="hidden p-3.5 space-y-3">
-          <!-- Back & Header -->
           <div class="flex items-center justify-between gap-2">
             <button type="button" onclick="switchTab('home')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-dfx-surface border border-slate-800 text-xs font-bold text-slate-200 hover:text-white">
               <span>&lsaquo;</span>
@@ -1067,7 +927,6 @@
             </div>
           </div>
 
-          <!-- Horizontal Pair Selector with Arrow Controls -->
           <div class="flex items-center gap-1.5">
             <button type="button" onclick="scrollStripBy('chart-pair-strip', -180)" class="w-7 h-8 rounded-xl bg-dfx-surface border border-slate-800 text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold shrink-0">&lsaquo;</button>
             <div id="chart-pair-strip" class="h-scroll-track flex-1 flex gap-1.5 overflow-x-auto no-scrollbar">
@@ -1083,7 +942,6 @@
             <button type="button" onclick="scrollStripBy('chart-pair-strip', 180)" class="w-7 h-8 rounded-xl bg-dfx-surface border border-slate-800 text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold shrink-0">&rsaquo;</button>
           </div>
 
-          <!-- Timeframe Selector -->
           <div class="flex items-center justify-between bg-dfx-surface border border-slate-800 rounded-xl p-1">
             <button type="button" onclick="selectSyncedTimeframe('5', 'M5', this)" class="chart-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold text-slate-400 hover:text-white">M5</button>
             <button type="button" onclick="selectSyncedTimeframe('15', 'M15', this)" class="chart-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-dfx-red text-white">M15</button>
@@ -1093,12 +951,10 @@
             <button type="button" onclick="selectSyncedTimeframe('D', 'D1', this)" class="chart-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold text-slate-400 hover:text-white">D1</button>
           </div>
 
-          <!-- Real-Time TradingView Chart Container -->
           <div class="w-full h-[360px] rounded-2xl overflow-hidden border border-slate-800 bg-dfx-surface">
             <div id="tv-full-chart" class="w-full h-full"></div>
           </div>
 
-          <!-- Lot & Risk Calculator -->
           <div class="bg-dfx-surface border border-slate-800 rounded-2xl p-3.5 space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="text-xs font-extrabold text-white">Kalkulator Lot &amp; Risiko XAUUSD</h3>
@@ -1125,9 +981,7 @@
           </div>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- SUB-PAGE: RADAR SIGNAL DJAKARTAFX                               -->
-        <!-- =============================================================== -->
+        <!-- SUB-PAGE: RADAR SIGNAL -->
         <section id="view-signal" class="hidden p-4 space-y-3.5">
           <div class="flex items-center justify-between">
             <button type="button" onclick="switchTab('home')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-dfx-surface border border-slate-800 text-xs font-bold text-slate-200 hover:text-white">
@@ -1139,22 +993,16 @@
               <p class="text-[10px] text-emerald-400 font-semibold">Akurasi Historis: 84.5% WR</p>
             </div>
           </div>
-
           <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
             <button type="button" onclick="filterSignals('ALL', this)" class="sig-filter px-3 py-1.5 rounded-xl text-xs font-bold bg-dfx-blue text-white shrink-0">Semua</button>
             <button type="button" onclick="filterSignals('RUNNING', this)" class="sig-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0">Running</button>
             <button type="button" onclick="filterSignals('PENDING', this)" class="sig-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0">Pending</button>
             <button type="button" onclick="filterSignals('HIT TP', this)" class="sig-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0">Hit TP</button>
           </div>
-
-          <div id="signal-list-container" class="space-y-3">
-            <!-- Populated dynamically by renderSignals() -->
-          </div>
+          <div id="signal-list-container" class="space-y-3"></div>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- SUB-PAGE: BREAKING NEWS & KALENDER EKONOMI WIB                  -->
-        <!-- =============================================================== -->
+        <!-- SUB-PAGE: BREAKING NEWS & KALENDER -->
         <section id="view-news" class="hidden p-4 space-y-3.5">
           <div class="flex items-center justify-between">
             <button type="button" onclick="switchTab('home')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-dfx-surface border border-slate-800 text-xs font-bold text-slate-200 hover:text-white">
@@ -1166,11 +1014,7 @@
               <p id="news-live-clock" class="text-[10px] font-mono text-emerald-400">Live Wire</p>
             </div>
           </div>
-
-          <!-- Auto-Updating Live Breaking Wire -->
           <div id="live-news-wire-list" class="space-y-2.5"></div>
-
-          <!-- Kalender Ekonomi Mendatang -->
           <div class="bg-dfx-surface border border-slate-800 rounded-2xl p-3.5 space-y-2">
             <div class="flex items-center justify-between">
               <h3 class="text-xs font-extrabold text-white">Kalender Ekonomi Mendatang (WIB)</h3>
@@ -1193,16 +1037,12 @@
               </div>
             </div>
           </div>
-
-          <!-- TradingView Live News Timeline -->
           <div class="w-full h-[320px] rounded-2xl overflow-hidden border border-slate-800 bg-dfx-surface">
             <div id="tv-news-timeline-container" class="w-full h-full"></div>
           </div>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- SUB-PAGE: DAFTAR SEMUA WATCHLIST EDUCATOR                       -->
-        <!-- =============================================================== -->
+        <!-- SUB-PAGE: SEMUA EDUCATOR -->
         <section id="view-educators" class="hidden p-4 space-y-3.5">
           <div class="flex items-center justify-between">
             <button type="button" onclick="switchTab('home')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-dfx-surface border border-slate-800 text-xs font-bold text-slate-200 hover:text-white">
@@ -1214,24 +1054,18 @@
               <p class="text-[10px] text-dfx-gold font-semibold">Analis &amp; Mentor Resmi DjakartaFX</p>
             </div>
           </div>
-
           <div class="rounded-xl bg-white/[0.04] border border-slate-800 px-3 py-2 flex items-start gap-2">
             <svg class="w-4 h-4 text-dfx-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
             <p class="text-[10px] text-slate-300 leading-snug">
-              Klik salah satu profil Educator untuk melihat biodata lengkap, statistik performa, serta catatan journal transaksi mereka.
+              Klik salah satu profil Educator untuk melihat biodata lengkap, statistik performa, analisa foto, serta catatan journal transaksi mereka.
             </p>
           </div>
-
-          <div id="educators-full-list" class="space-y-2.5">
-            <!-- Populated dynamically by renderAllEducatorsPage() -->
-          </div>
+          <div id="educators-full-list" class="space-y-2.5"></div>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- SUB-PAGE: PROFIL & JOURNAL TRANSAKSI EDUCATOR                   -->
-        <!-- =============================================================== -->
+        <!-- SUB-PAGE: PROFIL EDUCATOR -->
         <section id="view-educator-profile" class="hidden p-4 space-y-3.5">
           <div class="flex items-center justify-between">
             <button type="button" onclick="openAllEducators()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-dfx-surface border border-slate-800 text-xs font-bold text-slate-200 hover:text-white">
@@ -1240,15 +1074,10 @@
             </button>
             <span class="px-2 py-0.5 rounded-full bg-dfx-gold/15 border border-dfx-gold/35 text-dfx-gold text-[9px] font-bold">VERIFIED EDUCATOR</span>
           </div>
-
-          <div id="educator-profile-content" class="space-y-3.5">
-            <!-- Populated dynamically by openEducatorProfile(id) -->
-          </div>
+          <div id="educator-profile-content" class="space-y-3.5"></div>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- SUB-PAGE: JADWAL LENGKAP EVENT (ZOOM, WEBINAR, SEMINAR)         -->
-        <!-- =============================================================== -->
+        <!-- SUB-PAGE: EVENT -->
         <section id="view-events" class="hidden p-4 space-y-3.5">
           <div class="flex items-center justify-between">
             <button type="button" onclick="switchTab('home')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-dfx-surface border border-slate-800 text-xs font-bold text-slate-200 hover:text-white">
@@ -1260,22 +1089,16 @@
               <p class="text-[10px] text-dfx-gold font-semibold">Zoom, Webinar &amp; Seminar Resmi</p>
             </div>
           </div>
-
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             <button type="button" onclick="filterEvents('ALL', this)" class="ev-filter px-3 py-1.5 rounded-xl text-xs font-bold bg-dfx-blue text-white shrink-0">Semua</button>
             <button type="button" onclick="filterEvents('ZOOM', this)" class="ev-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0">Zoom</button>
             <button type="button" onclick="filterEvents('WEBINAR', this)" class="ev-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0">Webinar</button>
             <button type="button" onclick="filterEvents('SEMINAR', this)" class="ev-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0">Seminar</button>
           </div>
-
-          <div id="events-full-list" class="space-y-3">
-            <!-- Populated dynamically by renderEventsList() -->
-          </div>
+          <div id="events-full-list" class="space-y-3"></div>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- TAB 2: JOURNAL (SLOT E-BOOK ACADEMY & CATATAN TRADE MASTER)     -->
-        <!-- =============================================================== -->
+        <!-- TAB 2: JOURNAL -->
         <section id="view-journal" class="hidden p-4 space-y-4">
           <div class="flex items-center justify-between">
             <div>
@@ -1285,7 +1108,6 @@
             <span class="px-2.5 py-1 rounded-full bg-dfx-gold/15 border border-dfx-gold/35 text-dfx-gold text-[10px] font-bold">AUTO SYNC</span>
           </div>
 
-          <!-- SLOT E-BOOK DJAKARTAFX ACADEMY (Horizontal Scrollable) -->
           <div class="space-y-2.5">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-1.5">
@@ -1297,17 +1119,13 @@
                 <button type="button" onclick="scrollStripBy('ebook-shelf-strip', 220)" class="w-6 h-6 rounded-lg bg-dfx-surface border border-slate-800 text-slate-300 hover:text-white flex items-center justify-center text-xs font-bold">&rsaquo;</button>
               </div>
             </div>
-
             <div id="ebook-shelf-strip" class="h-scroll-track flex gap-3 overflow-x-auto no-scrollbar pb-1">
-              <!-- E-Book Slot 1 -->
               <button type="button" onclick="openEbookReader(0)" class="min-w-[235px] max-w-[235px] shrink-0 text-left rounded-2xl bg-gradient-to-br from-[#0E2447] via-[#0B1220] to-[#1A0D13] border border-dfx-gold/40 p-3.5 shadow-lg hover:border-dfx-gold transition-all active:scale-[0.98]">
                 <span class="px-2 py-0.5 rounded bg-dfx-navy/80 border border-dfx-gold/30 text-dfx-gold text-[8.5px] font-extrabold">SLOT 01 • 12 BAB</span>
                 <h4 class="text-xs font-black text-white mt-2 leading-snug">Panduan XAUUSD &amp; Forex Pemula</h4>
                 <p class="text-[10px] text-slate-400 mt-1 line-clamp-2">Dasar sesi pasar, manajemen risiko, candlestick SMC &amp; psikologi.</p>
                 <span class="mt-2.5 inline-flex items-center gap-1 text-[10px] font-bold text-dfx-gold">Baca E-Book &rsaquo;</span>
               </button>
-
-              <!-- E-Book Slot 2 -->
               <button type="button" onclick="openEbookReader(1)" class="min-w-[235px] max-w-[235px] shrink-0 text-left rounded-2xl bg-gradient-to-br from-[#2B0C14] via-[#120D18] to-[#0B1528] border border-dfx-red/40 p-3.5 shadow-lg hover:border-dfx-gold transition-all active:scale-[0.98]">
                 <span class="px-2 py-0.5 rounded bg-dfx-red/25 border border-dfx-red/40 text-dfx-crimson text-[8.5px] font-extrabold">SLOT 02 • LANJUTAN</span>
                 <h4 class="text-xs font-black text-white mt-2 leading-snug">Strategi Pending Order &amp; Likuiditas</h4>
@@ -1317,7 +1135,6 @@
             </div>
           </div>
 
-          <!-- Ringkasan Performa Master -->
           <div class="grid grid-cols-3 gap-2">
             <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-2.5 text-center">
               <span class="text-[9px] text-slate-400 block">Win Rate</span>
@@ -1333,7 +1150,6 @@
             </div>
           </div>
 
-          <!-- Filter Journal Catatan Trade Master -->
           <div class="space-y-2.5">
             <div class="flex items-center justify-between">
               <h3 class="text-xs font-extrabold uppercase tracking-wide text-white">Catatan Trade Master</h3>
@@ -1346,23 +1162,15 @@
             </div>
           </div>
 
-          <!-- Dynamic Master Journal Cards -->
-          <div id="master-journal-list" class="space-y-3">
-            <!-- Populated dynamically by renderMasterJournal() -->
-          </div>
+          <div id="master-journal-list" class="space-y-3"></div>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- TAB 3: TANYA DJAKARTA (AI TRADING ASSISTANT)                    -->
-        <!-- =============================================================== -->
+        <!-- TAB 3: TANYA DJAKARTA AI -->
         <section id="view-tanya" class="hidden flex flex-col h-full p-4 space-y-3">
-          <!-- AI Assistant Header -->
           <div class="flex items-center justify-between bg-dfx-surface border border-slate-800/90 rounded-2xl p-3 shrink-0">
             <div class="flex items-center gap-2.5">
               <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-dfx-navy via-dfx-blue to-dfx-red p-[1.5px] border border-dfx-gold/50 shrink-0">
-                <div class="w-full h-full rounded-full bg-dfx-black flex items-center justify-center text-[10px] font-black text-white">
-                  DFX
-                </div>
+                <div class="w-full h-full rounded-full bg-dfx-black flex items-center justify-center text-[10px] font-black text-white">DFX</div>
               </div>
               <div>
                 <h2 class="text-xs font-black text-white">Tanya Djakarta AI</h2>
@@ -1375,20 +1183,12 @@
             <span class="px-2 py-0.5 rounded-lg bg-dfx-navy/60 border border-dfx-gold/35 text-dfx-gold text-[9px] font-bold">24/7</span>
           </div>
 
-          <!-- Quick Question Chips -->
           <div class="flex gap-2 overflow-x-auto no-scrollbar shrink-0 pb-0.5">
-            <button type="button" onclick="askQuickQuestion('Bagaimana analisa XAUUSD hari ini?')" class="px-3 py-1.5 rounded-full bg-dfx-surface border border-dfx-blue/40 hover:border-dfx-gold/50 text-[10.5px] font-semibold text-slate-200 whitespace-nowrap shrink-0">
-              Analisa XAUUSD hari ini
-            </button>
-            <button type="button" onclick="askQuickQuestion('Jelaskan legalitas broker PT. Mahadana Asta Berjangka')" class="px-3 py-1.5 rounded-full bg-dfx-surface border border-dfx-gold/35 hover:border-dfx-gold text-[10.5px] font-semibold text-slate-200 whitespace-nowrap shrink-0">
-              Legalitas Mahadana
-            </button>
-            <button type="button" onclick="askQuickQuestion('Bagaimana cara hitung lot ideal untuk XAUUSD?')" class="px-3 py-1.5 rounded-full bg-dfx-surface border border-dfx-red/40 hover:border-dfx-gold/50 text-[10.5px] font-semibold text-slate-200 whitespace-nowrap shrink-0">
-              Cara hitung lot
-            </button>
+            <button type="button" onclick="askQuickQuestion('Bagaimana analisa XAUUSD hari ini?')" class="px-3 py-1.5 rounded-full bg-dfx-surface border border-dfx-blue/40 hover:border-dfx-gold/50 text-[10.5px] font-semibold text-slate-200 whitespace-nowrap shrink-0">Analisa XAUUSD hari ini</button>
+            <button type="button" onclick="askQuickQuestion('Jelaskan legalitas broker PT. Mahadana Asta Berjangka')" class="px-3 py-1.5 rounded-full bg-dfx-surface border border-dfx-gold/35 hover:border-dfx-gold text-[10.5px] font-semibold text-slate-200 whitespace-nowrap shrink-0">Legalitas Mahadana</button>
+            <button type="button" onclick="askQuickQuestion('Bagaimana cara hitung lot ideal untuk XAUUSD?')" class="px-3 py-1.5 rounded-full bg-dfx-surface border border-dfx-red/40 hover:border-dfx-gold/50 text-[10.5px] font-semibold text-slate-200 whitespace-nowrap shrink-0">Cara hitung lot</button>
           </div>
 
-          <!-- Chat Messages Area -->
           <div id="chat-messages" class="flex-1 overflow-y-auto no-scrollbar space-y-3 py-1 min-h-[260px]">
             <div class="flex items-start gap-2.5">
               <div class="w-7 h-7 rounded-full bg-dfx-navy border border-dfx-gold/50 flex items-center justify-center text-[10px] font-black shrink-0 text-white">DFX</div>
@@ -1398,18 +1198,13 @@
             </div>
           </div>
 
-          <!-- Chat Input Form -->
           <form onsubmit="handleChatSubmit(event)" class="flex items-center gap-2 pt-2 border-t border-slate-800/80 shrink-0">
             <input id="chat-input" type="text" placeholder="Ketik pertanyaan trading kamu..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-dfx-surface border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-blue" />
-            <button type="submit" class="px-4 py-2.5 rounded-xl dfx-gradient-btn text-white text-xs font-bold shrink-0">
-              Kirim
-            </button>
+            <button type="submit" class="px-4 py-2.5 rounded-xl dfx-gradient-btn text-white text-xs font-bold shrink-0">Kirim</button>
           </form>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- TAB 6B: MERCHANDISE (KOLEKSI MERCHANDISE RESMI DJAKARTAFX)      -->
-        <!-- =============================================================== -->
+        <!-- TAB 4: STORE / MERCHANDISE -->
         <section id="view-store" class="hidden p-4 space-y-4">
           <div class="flex items-center justify-between">
             <div>
@@ -1419,7 +1214,6 @@
             <span class="px-2.5 py-1 rounded-full bg-dfx-gold/15 border border-dfx-gold/35 text-dfx-gold text-[10px] font-bold">OFFICIAL</span>
           </div>
 
-          <!-- Featured Merchandise Banner -->
           <div class="rounded-3xl bg-gradient-to-br from-[#0E2447] via-[#0B0F19] to-[#240D14] border border-dfx-gold/40 p-4 shadow-xl">
             <span class="px-2 py-0.5 rounded bg-dfx-gold/20 text-dfx-gold text-[9px] font-extrabold tracking-wide">LIMITED EDITION • 2026</span>
             <h3 class="text-sm font-black text-white mt-2">Hoodie Djakartafx Signature Navy-Gold</h3>
@@ -1431,15 +1225,11 @@
                 <span class="text-[10px] text-slate-400 line-through block">Rp 350.000</span>
                 <span class="text-sm font-mono font-black text-dfx-gold">Rp 275.000</span>
               </div>
-              <button type="button" onclick="orderStoreItem('Hoodie Djakartafx Signature Navy-Gold')" class="px-4 py-2 rounded-xl dfx-gradient-btn text-white text-xs font-bold">
-                Pesan Sekarang
-              </button>
+              <button type="button" onclick="orderStoreItem('Hoodie Djakartafx Signature Navy-Gold')" class="px-4 py-2 rounded-xl dfx-gradient-btn text-white text-xs font-bold">Pesan Sekarang</button>
             </div>
           </div>
 
-          <!-- Merchandise Product Grid -->
           <div class="grid grid-cols-2 gap-3">
-            <!-- Item 1: Polo Shirt -->
             <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-3 flex flex-col justify-between">
               <div>
                 <div class="h-20 rounded-xl bg-dfx-black border border-dfx-blue/35 flex items-center justify-center mb-2.5 text-dfx-cyan">
@@ -1455,7 +1245,6 @@
               </div>
             </div>
 
-            <!-- Item 2: Kaos Oversize -->
             <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-3 flex flex-col justify-between">
               <div>
                 <div class="h-20 rounded-xl bg-dfx-black border border-dfx-red/35 flex items-center justify-center mb-2.5 text-dfx-crimson">
@@ -1471,7 +1260,6 @@
               </div>
             </div>
 
-            <!-- Item 3: Tumbler -->
             <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-3 flex flex-col justify-between">
               <div>
                 <div class="h-20 rounded-xl bg-dfx-black border border-dfx-gold/35 flex items-center justify-center mb-2.5 text-dfx-gold">
@@ -1487,7 +1275,6 @@
               </div>
             </div>
 
-            <!-- Item 4: Topi Baseball -->
             <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-3 flex flex-col justify-between">
               <div>
                 <div class="h-20 rounded-xl bg-dfx-black border border-emerald-500/30 flex items-center justify-center mb-2.5 text-emerald-400">
@@ -1503,7 +1290,6 @@
               </div>
             </div>
 
-            <!-- Item 5: Desk Mat Trading -->
             <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-3 flex flex-col justify-between">
               <div>
                 <div class="h-20 rounded-xl bg-dfx-black border border-dfx-blue/30 flex items-center justify-center mb-2.5 text-dfx-cyan">
@@ -1519,7 +1305,6 @@
               </div>
             </div>
 
-            <!-- Item 6: Lanyard & ID Card -->
             <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-3 flex flex-col justify-between">
               <div>
                 <div class="h-20 rounded-xl bg-dfx-black border border-dfx-gold/30 flex items-center justify-center mb-2.5 text-dfx-gold">
@@ -1537,11 +1322,8 @@
           </div>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- TAB 7: SETTING (PENGATURAN, AKUN BROKER & COPYRIGHT 2026)       -->
-        <!-- =============================================================== -->
+        <!-- TAB 5: SETTING -->
         <section id="view-setting" class="hidden p-4 space-y-4">
-          <!-- Header with Back Button -->
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <button type="button" onclick="switchTab('home')" class="w-8 h-8 rounded-full bg-white/[0.06] border border-slate-800 flex items-center justify-center text-slate-200 hover:text-white">
@@ -1554,7 +1336,6 @@
             </button>
           </div>
 
-          <!-- Compact Profile Summary Card -->
           <div class="bg-[#111C2D]/90 border border-slate-800/90 rounded-2xl p-3.5 flex items-center justify-between">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-11 h-11 rounded-2xl bg-[#070A11] border border-dfx-gold/45 flex items-center justify-center shrink-0">
@@ -1575,7 +1356,6 @@
             <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[9px] font-bold shrink-0">Terverifikasi</span>
           </div>
 
-          <!-- GROUP 1: AKUN -->
           <div class="space-y-2">
             <span class="text-[11px] font-semibold text-slate-400 px-1">Akun</span>
             <div class="bg-[#111C2D]/90 border border-slate-800/80 rounded-2xl divide-y divide-slate-800/70 overflow-hidden">
@@ -1586,7 +1366,6 @@
                 </div>
                 <svg class="w-4 h-4 text-[#3898EC]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
               </button>
-
               <button type="button" onclick="copyReferralCode()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-white/[0.03] transition-colors">
                 <div class="flex items-center gap-3">
                   <svg class="w-5 h-5 text-[#3898EC]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
@@ -1597,7 +1376,6 @@
                   <svg class="w-4 h-4 text-[#3898EC]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </div>
               </button>
-
               <button type="button" onclick="showToast('Metode Pembayaran terhubung ke PT. Mahadana Asta Berjangka.')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-white/[0.03] transition-colors">
                 <div class="flex items-center gap-3">
                   <svg class="w-5 h-5 text-[#3898EC]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
@@ -1608,7 +1386,6 @@
             </div>
           </div>
 
-          <!-- GROUP 2: KEAMANAN -->
           <div class="space-y-2">
             <span class="text-[11px] font-semibold text-slate-400 px-1">Keamanan</span>
             <div class="bg-[#111C2D]/90 border border-slate-800/80 rounded-2xl divide-y divide-slate-800/70 overflow-hidden">
@@ -1619,7 +1396,6 @@
                 </div>
                 <svg class="w-4 h-4 text-[#3898EC]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
               </button>
-
               <button type="button" onclick="showToast('Fitur Ubah PIN Keamanan 6-Digit dibuka.')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-white/[0.03] transition-colors">
                 <div class="flex items-center gap-3">
                   <span class="w-5 h-5 flex items-center justify-center text-[11px] font-mono font-black text-[#3898EC]">|**</span>
@@ -1627,7 +1403,6 @@
                 </div>
                 <svg class="w-4 h-4 text-[#3898EC]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
               </button>
-
               <div class="w-full px-4 py-3.5 flex items-center justify-between">
                 <div class="flex items-center gap-3">
                   <svg class="w-5 h-5 text-[#3898EC]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -1641,7 +1416,6 @@
             </div>
           </div>
 
-          <!-- GROUP 3: PREFERENSI & BANTUAN -->
           <div class="bg-[#111C2D]/90 border border-slate-800/80 rounded-2xl divide-y divide-slate-800/70 overflow-hidden">
             <div class="w-full px-4 py-3.5 flex items-center justify-between gap-2">
               <div class="flex items-center gap-3">
@@ -1656,7 +1430,6 @@
                 <span class="dfx-toggle-thumb"></span>
               </label>
             </div>
-
             <button type="button" onclick="switchTab('tanya')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-white/[0.03] transition-colors">
               <div class="flex items-center gap-3">
                 <svg class="w-5 h-5 text-[#3898EC]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -1664,7 +1437,6 @@
               </div>
               <svg class="w-4 h-4 text-[#3898EC]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </button>
-
             <button type="button" id="btn-install-pwa" onclick="triggerPwaInstall()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-white/[0.03] transition-colors">
               <div class="flex items-center gap-3">
                 <svg class="w-5 h-5 text-dfx-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
@@ -1678,7 +1450,7 @@
           </div>
 
           <div class="pt-2 pb-1 text-center">
-            <p class="text-[11px] font-medium text-white tracking-wide">DjakartaFX - 2026</p>
+            <p onclick="handleSecretPortalTap()" class="text-[11px] font-medium text-white tracking-wide select-none cursor-default">DjakartaFX - 2026</p>
           </div>
         </section>
       </main>
@@ -1714,6 +1486,398 @@
           </button>
         </div>
       </nav>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. MASTER ADMIN APP MODE (DIFFERENTIATED THEME & BOTTOM NAV)          -->
+    <!-- ===================================================================== -->
+    <div id="master-admin-app" class="hidden relative z-10 flex-1 flex flex-col h-full overflow-hidden bg-[#0A080C]">
+      <header class="px-3.5 safe-top pb-2.5 bg-gradient-to-r from-[#211508] via-[#130D0B] to-[#240B12] border-b border-dfx-gold/40 flex items-center justify-between shrink-0 z-20">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-dfx-gold/15 border border-dfx-gold/60 flex items-center justify-center text-base shrink-0">🛡️</div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-black text-sm text-white">Master <span class="text-dfx-gold">Admin</span></span>
+              <span class="px-1.5 py-0.5 text-[8px] font-black uppercase rounded bg-dfx-gold text-black">CTRL</span>
+            </div>
+            <p class="text-[9.5px] text-dfx-gold/80">Kelola Data Aplikasi DjakartaFX</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="previewMainAppFromRole()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-slate-700 text-[10px] font-bold text-white">Lihat App</button>
+          <button type="button" onclick="exitRoleMode()" class="px-2.5 py-1.5 rounded-xl bg-dfx-red/20 border border-dfx-red/50 text-[10px] font-bold text-dfx-crimson">Keluar</button>
+        </div>
+      </header>
+
+      <main class="flex-1 overflow-y-auto no-scrollbar pb-24 p-3.5 space-y-3.5">
+        <!-- ADMIN TAB: SIGNALS -->
+        <section id="admin-view-signals" class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-black text-white">Edit Signal Harian</h2>
+              <p class="text-[10px] text-slate-400">Perubahan langsung tampil di Home &amp; Radar Signal</p>
+            </div>
+            <button type="button" onclick="resetAdminSignalForm()" class="px-2.5 py-1 rounded-lg bg-white/10 text-[10px] font-semibold text-slate-200">+ Baru</button>
+          </div>
+          <form id="admin-signal-form" onsubmit="saveAdminSignal(event)" class="bg-[#141016] border border-dfx-gold/35 rounded-2xl p-3 space-y-2.5">
+            <input type="hidden" id="adm-sig-idx" value="-1" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="adm-sig-pair" type="text" required placeholder="Pair (XAUUSD)" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white focus:outline-none focus:border-dfx-gold" />
+              <select id="adm-sig-action" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white focus:outline-none focus:border-dfx-gold">
+                <option value="BUY NOW">BUY NOW</option>
+                <option value="SELL NOW">SELL NOW</option>
+                <option value="BUY LIMIT">BUY LIMIT</option>
+                <option value="SELL LIMIT">SELL LIMIT</option>
+                <option value="BUY">BUY</option>
+                <option value="SELL">SELL</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5">
+              <input id="adm-sig-entry" type="text" required placeholder="Entry" class="px-2 py-2 rounded-xl bg-dfx-black border border-slate-800 text-[11px] font-mono text-white focus:outline-none focus:border-dfx-gold" />
+              <input id="adm-sig-sl" type="text" required placeholder="SL" class="px-2 py-2 rounded-xl bg-dfx-black border border-slate-800 text-[11px] font-mono text-white focus:outline-none focus:border-dfx-gold" />
+              <input id="adm-sig-tp1" type="text" required placeholder="TP1" class="px-2 py-2 rounded-xl bg-dfx-black border border-slate-800 text-[11px] font-mono text-white focus:outline-none focus:border-dfx-gold" />
+              <input id="adm-sig-tp2" type="text" required placeholder="TP2" class="px-2 py-2 rounded-xl bg-dfx-black border border-slate-800 text-[11px] font-mono text-white focus:outline-none focus:border-dfx-gold" />
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <select id="adm-sig-status" class="px-2 py-2 rounded-xl bg-dfx-black border border-slate-800 text-[11px] text-white focus:outline-none focus:border-dfx-gold">
+                <option value="RUNNING">RUNNING</option>
+                <option value="PENDING">PENDING</option>
+                <option value="HIT TP">HIT TP</option>
+                <option value="SL">SL</option>
+              </select>
+              <input id="adm-sig-pips" type="text" placeholder="Hasil (+45 Pips)" class="px-2 py-2 rounded-xl bg-dfx-black border border-slate-800 text-[11px] font-mono text-white focus:outline-none focus:border-dfx-gold" />
+              <input id="adm-sig-conf" type="text" placeholder="WR (92%)" class="px-2 py-2 rounded-xl bg-dfx-black border border-slate-800 text-[11px] font-mono text-white focus:outline-none focus:border-dfx-gold" />
+            </div>
+            <button type="submit" id="adm-sig-submit-btn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-dfx-gold to-amber-600 text-black font-black text-xs uppercase tracking-wide">Simpan Signal</button>
+          </form>
+          <div id="admin-signals-list" class="space-y-2"></div>
+        </section>
+
+        <!-- ADMIN TAB: JOURNAL -->
+        <section id="admin-view-journal" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-black text-white">Edit Journal Master</h2>
+              <p class="text-[10px] text-slate-400">Tampil otomatis di tab Journal aplikasi utama</p>
+            </div>
+            <button type="button" onclick="resetAdminJournalForm()" class="px-2.5 py-1 rounded-lg bg-white/10 text-[10px] font-semibold text-slate-200">+ Baru</button>
+          </div>
+          <form id="admin-journal-form" onsubmit="saveAdminJournal(event)" class="bg-[#141016] border border-dfx-gold/35 rounded-2xl p-3 space-y-2.5">
+            <input type="hidden" id="adm-jrn-idx" value="-1" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="adm-jrn-pair" type="text" required placeholder="Pair (XAUUSD)" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white" />
+              <select id="adm-jrn-dir" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white">
+                <option value="BUY">BUY</option>
+                <option value="SELL">SELL</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="adm-jrn-group" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white">
+                <option value="TODAY">Hari Ini</option>
+                <option value="YESTERDAY">Kemarin</option>
+                <option value="WEEK">Minggu Ini</option>
+              </select>
+              <input id="adm-jrn-tag" type="text" placeholder="Setup (Demand M15)" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white" />
+            </div>
+            <div class="grid grid-cols-4 gap-1.5">
+              <input id="adm-jrn-entry" type="text" required placeholder="Zona" class="px-2 py-2 rounded-xl bg-dfx-black border border-slate-800 text-[11px] font-mono text-white" />
+              <input id="adm-jrn-sl" type="text" required placeholder="SL" class="px-2 py-2 rounded-xl bg-dfx-black border border-slate-800 text-[11px] font-mono text-white" />
+              <input id="adm-jrn-tp1" type="text" required placeholder="TP1" class="px-2 py-2 rounded-xl bg-dfx-black border border-slate-800 text-[11px] font-mono text-white" />
+              <input id="adm-jrn-tp2" type="text" required placeholder="TP2" class="px-2 py-2 rounded-xl bg-dfx-black border border-slate-800 text-[11px] font-mono text-white" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="adm-jrn-res-type" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white">
+                <option value="RUNNING">RUNNING</option>
+                <option value="WIN">WIN / HIT TP</option>
+                <option value="LOSS">LOSS / SL</option>
+              </select>
+              <input id="adm-jrn-res-text" type="text" required placeholder="Hasil (+55 Pips)" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs font-mono text-white" />
+            </div>
+            <textarea id="adm-jrn-note" rows="2" placeholder="Catatan evaluasi Master DjakartaFX..." class="w-full px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white"></textarea>
+            <button type="submit" id="adm-jrn-submit-btn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-dfx-gold to-amber-600 text-black font-black text-xs uppercase tracking-wide">Simpan Journal</button>
+          </form>
+          <div id="admin-journals-list" class="space-y-2"></div>
+        </section>
+
+        <!-- ADMIN TAB: MEMBERS -->
+        <section id="admin-view-members" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-black text-white">Kelola Members</h2>
+              <p class="text-[10px] text-slate-400">Tambah, ubah tier, lihat password/PIN, atau hapus akun</p>
+            </div>
+            <button type="button" onclick="resetAdminMemberForm()" class="px-2.5 py-1 rounded-lg bg-white/10 text-[10px] font-semibold text-slate-200">+ Baru</button>
+          </div>
+          <form id="admin-member-form" onsubmit="saveAdminMember(event)" class="bg-[#141016] border border-dfx-gold/35 rounded-2xl p-3 space-y-2.5">
+            <input type="hidden" id="adm-mem-idx" value="-1" />
+            <input id="adm-mem-name" type="text" required placeholder="Nama Lengkap Member" class="w-full px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="adm-mem-email" type="email" required placeholder="Email" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white" />
+              <input id="adm-mem-wa" type="text" required placeholder="No. WhatsApp" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white" />
+            </div>
+            <input id="adm-mem-pass" type="text" required placeholder="Password / PIN Member" class="w-full px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs font-mono text-white" />
+            <div class="grid grid-cols-2 gap-2">
+              <select id="adm-mem-tier" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white">
+                <option value="VIP MEMBER">VIP MEMBER</option>
+                <option value="DEMO">DEMO</option>
+                <option value="GUEST">GUEST</option>
+              </select>
+              <select id="adm-mem-status" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white">
+                <option value="Aktif">Aktif</option>
+                <option value="Pending">Pending</option>
+                <option value="Nonaktif">Nonaktif</option>
+              </select>
+            </div>
+            <button type="submit" id="adm-mem-submit-btn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-dfx-gold to-amber-600 text-black font-black text-xs uppercase tracking-wide">Simpan Member</button>
+          </form>
+          <div id="admin-members-list" class="space-y-2"></div>
+        </section>
+
+        <!-- ADMIN TAB: EDUCATORS -->
+        <section id="admin-view-educators" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-black text-white">Kelola Akun Educator</h2>
+              <p class="text-[10px] text-slate-400">Buat akun baru, lihat password, edit, atau kick educator</p>
+            </div>
+            <button type="button" onclick="resetAdminEducatorForm()" class="px-2.5 py-1 rounded-lg bg-white/10 text-[10px] font-semibold text-slate-200">+ Baru</button>
+          </div>
+          <form id="admin-educator-form" onsubmit="saveAdminEducator(event)" class="bg-[#141016] border border-dfx-gold/35 rounded-2xl p-3 space-y-2.5">
+            <input type="hidden" id="adm-ed-idx" value="-1" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="adm-ed-name" type="text" required placeholder="Nama Educator" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white" />
+              <input id="adm-ed-username" type="text" required placeholder="Username Login" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs font-mono text-white" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="adm-ed-pass" type="text" required placeholder="Password Educator" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs font-mono text-white" />
+              <input id="adm-ed-pairs" type="text" required placeholder="Pair (XAUUSD, NAS100)" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="adm-ed-wr" type="text" placeholder="Win Rate (85%)" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs font-mono text-white" />
+              <input id="adm-ed-pips" type="text" placeholder="Net Pips (+500)" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs font-mono text-white" />
+            </div>
+            <button type="submit" id="adm-ed-submit-btn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-dfx-gold to-amber-600 text-black font-black text-xs uppercase tracking-wide">Buat / Simpan Educator</button>
+          </form>
+          <div id="admin-educators-list" class="space-y-2"></div>
+        </section>
+
+        <!-- ADMIN TAB: EVENTS -->
+        <section id="admin-view-events" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-black text-white">Kelola Event &amp; Webinar</h2>
+              <p class="text-[10px] text-slate-400">Otomatis sinkron dengan Home &amp; halaman Event</p>
+            </div>
+            <button type="button" onclick="resetAdminEventForm()" class="px-2.5 py-1 rounded-lg bg-white/10 text-[10px] font-semibold text-slate-200">+ Baru</button>
+          </div>
+          <form id="admin-event-form" onsubmit="saveAdminEvent(event)" class="bg-[#141016] border border-dfx-gold/35 rounded-2xl p-3 space-y-2.5">
+            <input type="hidden" id="adm-ev-idx" value="-1" />
+            <div class="grid grid-cols-2 gap-2">
+              <select id="adm-ev-cat" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white">
+                <option value="ZOOM">ZOOM</option>
+                <option value="WEBINAR">WEBINAR</option>
+                <option value="SEMINAR">SEMINAR</option>
+              </select>
+              <input id="adm-ev-host" type="text" required placeholder="Pembicara / Host" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white" />
+            </div>
+            <input id="adm-ev-title" type="text" required placeholder="Judul Event / Webinar" class="w-full px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="adm-ev-date" type="text" required placeholder="Tanggal & Jam WIB" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white" />
+              <input id="adm-ev-loc" type="text" required placeholder="Lokasi / Link Info" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white" />
+            </div>
+            <button type="submit" id="adm-ev-submit-btn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-dfx-gold to-amber-600 text-black font-black text-xs uppercase tracking-wide">Simpan Event</button>
+          </form>
+          <div id="admin-events-list" class="space-y-2"></div>
+        </section>
+      </main>
+
+      <nav class="relative shrink-0 bg-[#140E12]/95 backdrop-blur-xl border-t border-dfx-gold/35 px-2 pt-1.5 safe-bottom z-30">
+        <div class="grid grid-cols-5 items-center">
+          <button type="button" data-admin-nav="signals" onclick="switchAdminTab('signals')" class="admin-nav-btn flex flex-col items-center gap-0.5 py-1.5 text-dfx-gold">
+            <span class="text-base leading-none">⚡</span>
+            <span class="text-[9.5px] font-bold">Signal</span>
+          </button>
+          <button type="button" data-admin-nav="journal" onclick="switchAdminTab('journal')" class="admin-nav-btn flex flex-col items-center gap-0.5 py-1.5 text-slate-400">
+            <span class="text-base leading-none">📒</span>
+            <span class="text-[9.5px] font-semibold">Journal</span>
+          </button>
+          <button type="button" data-admin-nav="educators" onclick="switchAdminTab('educators')" class="admin-nav-btn flex flex-col items-center gap-0.5 py-1.5 text-slate-400">
+            <span class="text-base leading-none">🎓</span>
+            <span class="text-[9.5px] font-semibold">Educator</span>
+          </button>
+          <button type="button" data-admin-nav="members" onclick="switchAdminTab('members')" class="admin-nav-btn flex flex-col items-center gap-0.5 py-1.5 text-slate-400">
+            <span class="text-base leading-none">👥</span>
+            <span class="text-[9.5px] font-semibold">Members</span>
+          </button>
+          <button type="button" data-admin-nav="events" onclick="switchAdminTab('events')" class="admin-nav-btn flex flex-col items-center gap-0.5 py-1.5 text-slate-400">
+            <span class="text-base leading-none">📅</span>
+            <span class="text-[9.5px] font-semibold">Event</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 4. EDUCATOR PANEL APP MODE (EDIT PANEL & POSTING ANALISA FOTO)        -->
+    <!-- ===================================================================== -->
+    <div id="educator-panel-app" class="hidden relative z-10 flex-1 flex flex-col h-full overflow-hidden bg-[#060E10]">
+      <header class="px-3.5 safe-top pb-2.5 bg-gradient-to-r from-[#072226] via-[#0B1620] to-[#0E2447] border-b border-emerald-500/40 flex items-center justify-between shrink-0 z-20">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/50 flex items-center justify-center text-base shrink-0">📊</div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="font-black text-sm text-white truncate">Panel <span class="text-emerald-400">Educator</span></span>
+            </div>
+            <p id="ed-panel-header-name" class="text-[9.5px] text-emerald-300 truncate">Raka Pratama</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="previewMainAppFromRole()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-slate-700 text-[10px] font-bold text-white">Lihat App</button>
+          <button type="button" onclick="exitRoleMode()" class="px-2.5 py-1.5 rounded-xl bg-dfx-red/20 border border-dfx-red/50 text-[10px] font-bold text-dfx-crimson">Keluar</button>
+        </div>
+      </header>
+
+      <main class="flex-1 overflow-y-auto no-scrollbar pb-24 p-3.5 space-y-3.5">
+        <section id="ed-view-analisa" class="space-y-3">
+          <div>
+            <h2 class="text-sm font-black text-white">Posting Analisa Baru</h2>
+            <p class="text-[10px] text-slate-400">Berisi judul, deskripsi &amp; foto analisa. Tampil di profil Educator.</p>
+          </div>
+          <form id="ed-analysis-form" onsubmit="saveEducatorAnalysis(event)" class="bg-[#0B171A] border border-emerald-500/35 rounded-2xl p-3 space-y-2.5">
+            <input type="hidden" id="ed-an-idx" value="-1" />
+            <input id="ed-an-title" type="text" required placeholder="Judul Analisa (Contoh: XAUUSD Siap Rally ke 2675)" class="w-full px-3 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-400" />
+            <textarea id="ed-an-desc" rows="3" required placeholder="Tulis deskripsi analisa, area entry, invalidasi & alasan teknikal..." class="w-full px-3 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-400"></textarea>
+            <div class="space-y-1.5">
+              <label class="block text-[10px] font-semibold text-emerald-300">Foto Analisa (Upload Gambar Chart)</label>
+              <input id="ed-an-photo-file" type="file" accept="image/*" onchange="handleAnalysisPhotoUpload(event)" class="w-full text-[10.5px] text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-emerald-500/20 file:text-emerald-300 hover:file:bg-emerald-500/30" />
+              <div id="ed-an-photo-preview-wrap" class="hidden relative rounded-xl overflow-hidden border border-slate-700">
+                <img id="ed-an-photo-preview" src="" alt="Preview Foto Analisa" class="w-full h-36 object-cover" />
+                <button type="button" onclick="clearAnalysisPhoto()" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/75 text-white text-xs font-bold flex items-center justify-center">&times;</button>
+              </div>
+            </div>
+            <button type="submit" id="ed-an-submit-btn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-black font-black text-xs uppercase tracking-wide">Publikasikan Analisa</button>
+          </form>
+          <div class="space-y-2">
+            <h3 class="text-xs font-extrabold text-white">Analisa Tersimpan</h3>
+            <div id="ed-analyses-list" class="space-y-2.5"></div>
+          </div>
+        </section>
+
+        <section id="ed-view-profile" class="hidden space-y-3">
+          <div>
+            <h2 class="text-sm font-black text-white">Edit Panel Profil Educator</h2>
+            <p class="text-[10px] text-slate-400">Ubah informasi biodata &amp; statistik yang tampil ke member</p>
+          </div>
+          <form onsubmit="saveEducatorProfile(event)" class="bg-[#0B171A] border border-emerald-500/35 rounded-2xl p-3 space-y-2.5">
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Nama Tampilan</label>
+              <input id="ed-prof-name" type="text" required class="w-full px-3 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Pair Fokus</label>
+              <input id="ed-prof-pairs" type="text" required class="w-full px-3 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Win Rate</label>
+                <input id="ed-prof-wr" type="text" required class="w-full px-3 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs font-mono text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Net Pips</label>
+                <input id="ed-prof-pips" type="text" required class="w-full px-3 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs font-mono text-white" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Bio Singkat</label>
+              <textarea id="ed-prof-bio" rows="3" class="w-full px-3 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white"></textarea>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-black font-black text-xs uppercase tracking-wide">Simpan Profil Educator</button>
+          </form>
+        </section>
+
+        <section id="ed-view-trades" class="hidden space-y-3">
+          <div>
+            <h2 class="text-sm font-black text-white">Kelola Journal Trade</h2>
+            <p class="text-[10px] text-slate-400">Otomatis tampil di halaman profil Educator</p>
+          </div>
+          <form onsubmit="saveEducatorTrade(event)" class="bg-[#0B171A] border border-emerald-500/35 rounded-2xl p-3 space-y-2.5">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="ed-tr-pair" type="text" required placeholder="Pair (XAUUSD)" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white" />
+              <select id="ed-tr-action" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white">
+                <option value="BUY">BUY</option>
+                <option value="SELL">SELL</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <input id="ed-tr-entry" type="text" required placeholder="Entry" class="px-2 py-2 rounded-xl bg-dfx-black border border-slate-800 text-[11px] font-mono text-white" />
+              <input id="ed-tr-sl" type="text" required placeholder="SL" class="px-2 py-2 rounded-xl bg-dfx-black border border-slate-800 text-[11px] font-mono text-white" />
+              <input id="ed-tr-tp" type="text" required placeholder="TP" class="px-2 py-2 rounded-xl bg-dfx-black border border-slate-800 text-[11px] font-mono text-white" />
+            </div>
+            <input id="ed-tr-res" type="text" required placeholder="Hasil (+120 Pips)" class="w-full px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs font-mono text-white" />
+            <input id="ed-tr-note" type="text" placeholder="Catatan singkat setup..." class="w-full px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-black font-black text-xs uppercase tracking-wide">Tambah Riwayat Trade</button>
+          </form>
+          <div id="ed-trades-list" class="space-y-2"></div>
+        </section>
+      </main>
+
+      <nav class="relative shrink-0 bg-[#0A181B]/95 backdrop-blur-xl border-t border-emerald-500/35 px-2 pt-1.5 safe-bottom z-30">
+        <div class="grid grid-cols-3 items-center">
+          <button type="button" data-ed-nav="analisa" onclick="switchEducatorTab('analisa')" class="ed-nav-btn flex flex-col items-center gap-0.5 py-1.5 text-emerald-400">
+            <span class="text-base leading-none">📈</span>
+            <span class="text-[10px] font-bold">Analisa</span>
+          </button>
+          <button type="button" data-ed-nav="profile" onclick="switchEducatorTab('profile')" class="ed-nav-btn flex flex-col items-center gap-0.5 py-1.5 text-slate-400">
+            <span class="text-base leading-none">👤</span>
+            <span class="text-[10px] font-semibold">Edit Profil</span>
+          </button>
+          <button type="button" data-ed-nav="trades" onclick="switchEducatorTab('trades')" class="ed-nav-btn flex flex-col items-center gap-0.5 py-1.5 text-slate-400">
+            <span class="text-base leading-none">🧾</span>
+            <span class="text-[10px] font-semibold">Journal Trade</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Hidden Portal Login Modal (Triggered by 5x tap on "DjakartaFX - 2026" or ?portal=dfx) -->
+    <div id="role-login-modal" class="hidden absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+      <div class="w-full max-w-sm bg-dfx-surface border border-dfx-gold/45 rounded-3xl p-5 space-y-3 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <h3 id="role-login-title" class="text-sm font-black text-white">Masuk Akun Master Admin</h3>
+          <button type="button" onclick="closeRoleLoginModal()" class="text-slate-400 hover:text-white text-lg leading-none">&times;</button>
+        </div>
+        <!-- Compact Switcher inside Secret Modal -->
+        <div class="grid grid-cols-2 gap-1.5 p-1 bg-dfx-black rounded-2xl border border-slate-800/80">
+          <button type="button" id="role-tab-admin" onclick="selectRoleLoginTab('admin')" class="py-1.5 px-2 rounded-xl text-[11px] font-bold bg-dfx-gold/20 text-dfx-gold border border-dfx-gold/40">Master Admin</button>
+          <button type="button" id="role-tab-educator" onclick="selectRoleLoginTab('educator')" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold text-slate-400 hover:text-white">Educator</button>
+        </div>
+        <form onsubmit="submitRoleLogin(event)" class="space-y-2.5">
+          <div>
+            <label class="block text-[10px] text-slate-300 mb-1">Nama</label>
+            <input id="role-login-name" type="text" required autocomplete="off" placeholder="Masukkan nama akun" class="w-full px-3 py-2.5 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white focus:outline-none focus:border-dfx-gold" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-300 mb-1">Password</label>
+            <div class="relative">
+              <input id="role-login-password" type="password" required autocomplete="off" placeholder="Masukkan password" class="w-full pl-3 pr-10 py-2.5 rounded-xl bg-dfx-black border border-slate-800 text-xs font-mono text-white focus:outline-none focus:border-dfx-gold" />
+              <button type="button" onclick="toggleRolePasswordVisibility()" aria-label="Tampilkan atau sembunyikan password" class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-dfx-gold transition-colors">
+                <svg id="role-eye-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                <svg id="role-eye-off-icon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none pt-0.5">
+            <input id="role-login-remember" type="checkbox" class="w-3.5 h-3.5 rounded bg-dfx-black border-slate-700 accent-amber-500 cursor-pointer" />
+            <span class="text-[11px] text-slate-300">Ingat saya</span>
+          </label>
+          <button type="submit" id="role-login-btn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-dfx-gold to-amber-600 text-black font-black text-xs uppercase">Masuk Panel</button>
+        </form>
+      </div>
     </div>
 
     <!-- Broker Registration Modal -->
@@ -1760,12 +1924,8 @@
           </p>
         </div>
         <div class="flex flex-col gap-2 pt-1">
-          <button type="button" onclick="openUpgradeToVip()" class="w-full py-2.5 rounded-xl dfx-gradient-btn text-white text-xs font-bold">
-            Daftar Akun / VIP Member
-          </button>
-          <button type="button" onclick="closeLockModal()" class="w-full py-2 rounded-xl bg-white/[0.06] border border-slate-700 text-slate-300 text-xs font-semibold hover:text-white">
-            Tutup
-          </button>
+          <button type="button" onclick="openUpgradeToVip()" class="w-full py-2.5 rounded-xl dfx-gradient-btn text-white text-xs font-bold">Daftar Akun / VIP Member</button>
+          <button type="button" onclick="closeLockModal()" class="w-full py-2 rounded-xl bg-white/[0.06] border border-slate-700 text-slate-300 text-xs font-semibold hover:text-white">Tutup</button>
         </div>
       </div>
     </div>
@@ -1822,9 +1982,9 @@
     ];
 
     const educatorsData = [
-      { id: 'raka', rank: '#1', name: 'Raka Pratama', pairs: 'XAUUSD, NAS100', visits: '325,5k', wr: '88%', pips: '+1.240', bio: 'Mentor SMC & Gold Specialist DjakartaFX dengan pengalaman 7+ tahun.', trades: [{ pair: 'XAUUSD', action: 'BUY', entry: '2654', sl: '2648', tp: '2668', result: '+140 Pips', note: 'Reaksi bersih dari Order Block H1.' }] },
-      { id: 'nadia', rank: '#2', name: 'Nadia Kusuma', pairs: 'EURUSD, GBPUSD', visits: '208,6k', wr: '85%', pips: '+980', bio: 'Analis makroekonomi & major pairs fokus pada jadwal rilis berita.', trades: [{ pair: 'EURUSD', action: 'SELL', entry: '1.0590', sl: '1.0620', tp: '1.0525', result: '+65 Pips', note: 'Menunggu konfirmasi DXY menguat.' }] },
-      { id: 'dimas', rank: '#3', name: 'Dimas Arya', pairs: 'XAUUSD, USDJPY', visits: '190,1k', wr: '82%', pips: '+760', bio: 'Spesialis intraday & manajemen risiko disiplin sesi London–NY.', trades: [{ pair: 'USDJPY', action: 'BUY', entry: '153.10', sl: '152.70', tp: '153.85', result: '+75 Pips', note: 'Follow trend H4.' }] }
+      { id: 'raka', rank: '#1', name: 'Raka Pratama', username: 'raka', password: 'raka2026', pairs: 'XAUUSD, NAS100', visits: '325,5k', wr: '88%', pips: '+1.240', bio: 'Mentor SMC & Gold Specialist DjakartaFX dengan pengalaman 7+ tahun.', trades: [{ pair: 'XAUUSD', action: 'BUY', entry: '2654', sl: '2648', tp: '2668', result: '+140 Pips', note: 'Reaksi bersih dari Order Block H1.' }] },
+      { id: 'nadia', rank: '#2', name: 'Nadia Kusuma', username: 'nadia', password: 'nadia2026', pairs: 'EURUSD, GBPUSD', visits: '208,6k', wr: '85%', pips: '+980', bio: 'Analis makroekonomi & major pairs fokus pada jadwal rilis berita.', trades: [{ pair: 'EURUSD', action: 'SELL', entry: '1.0590', sl: '1.0620', tp: '1.0525', result: '+65 Pips', note: 'Menunggu konfirmasi DXY menguat.' }] },
+      { id: 'dimas', rank: '#3', name: 'Dimas Arya', username: 'dimas', password: 'dimas2026', pairs: 'XAUUSD, USDJPY', visits: '190,1k', wr: '82%', pips: '+760', bio: 'Spesialis intraday & manajemen risiko disiplin sesi London–NY.', trades: [{ pair: 'USDJPY', action: 'BUY', entry: '153.10', sl: '152.70', tp: '153.85', result: '+75 Pips', note: 'Follow trend H4.' }] }
     ];
 
     const eventsData = [
@@ -1832,6 +1992,56 @@
       { category: 'WEBINAR', title: 'Outlook Harga Emas & Forex Q1 2027', date: 'Rabu, 30 Des 2026 • 20:00 WIB', host: 'Tim Analis DjakartaFX', location: 'YouTube Live & Zoom' },
       { category: 'SEMINAR', title: 'Workshop Exclusive Trading Bareng Mahadana', date: 'Sabtu, 09 Jan 2027 • 13:00 WIB', host: 'PT. Mahadana x DFX', location: 'Jakarta Selatan' }
     ];
+
+    let membersData = [
+      { name: 'Budi Santoso', email: 'budi@email.com', wa: '0812-3456-7890', password: 'budi123', tier: 'VIP MEMBER', status: 'Aktif' },
+      { name: 'Siti Rahma', email: 'siti@email.com', wa: '0813-9876-5432', password: 'siti123', tier: 'DEMO', status: 'Aktif' },
+      { name: 'Andi Wijaya', email: 'andi@email.com', wa: '0856-1122-3344', password: 'andi123', tier: 'GUEST', status: 'Pending' }
+    ];
+
+    let analysesData = [
+      {
+        educatorId: 'raka',
+        educatorName: 'Raka Pratama',
+        title: 'XAUUSD Bertahan di Zona Demand M15',
+        description: 'Struktur harga emas masih membentuk Higher Low setelah sweep likuiditas sesi Asia. Pantau peluang Buy di area 2654–2658 dengan target bertahap ke 2666 dan 2674.',
+        photo: 'https://placehold.co/640x320/0B1528/D4AF37?text=Chart+Analisa+XAUUSD+M15',
+        date: '29 Des 2026 • 09:40 WIB'
+      }
+    ];
+
+    const STORAGE_KEY_PREFIX = 'dfx_cms_v1_';
+    function saveCmsState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PREFIX + 'signals', JSON.stringify(signalsData));
+        localStorage.setItem(STORAGE_KEY_PREFIX + 'journals', JSON.stringify(masterJournalData));
+        localStorage.setItem(STORAGE_KEY_PREFIX + 'events', JSON.stringify(eventsData));
+        localStorage.setItem(STORAGE_KEY_PREFIX + 'educators', JSON.stringify(educatorsData));
+        localStorage.setItem(STORAGE_KEY_PREFIX + 'members', JSON.stringify(membersData));
+        localStorage.setItem(STORAGE_KEY_PREFIX + 'analyses', JSON.stringify(analysesData));
+      } catch (err) {
+        console.warn('Gagal menyimpan data lokal:', err);
+      }
+    }
+
+    function loadCmsState() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEY_PREFIX + 'signals') || 'null');
+        if (Array.isArray(s)) { signalsData.length = 0; signalsData.push(...s); }
+        const j = JSON.parse(localStorage.getItem(STORAGE_KEY_PREFIX + 'journals') || 'null');
+        if (Array.isArray(j)) { masterJournalData.length = 0; masterJournalData.push(...j); }
+        const e = JSON.parse(localStorage.getItem(STORAGE_KEY_PREFIX + 'events') || 'null');
+        if (Array.isArray(e)) { eventsData.length = 0; eventsData.push(...e); }
+        const ed = JSON.parse(localStorage.getItem(STORAGE_KEY_PREFIX + 'educators') || 'null');
+        if (Array.isArray(ed)) { educatorsData.length = 0; educatorsData.push(...ed); }
+        const m = JSON.parse(localStorage.getItem(STORAGE_KEY_PREFIX + 'members') || 'null');
+        if (Array.isArray(m)) { membersData = m; }
+        const a = JSON.parse(localStorage.getItem(STORAGE_KEY_PREFIX + 'analyses') || 'null');
+        if (Array.isArray(a)) { analysesData = a; }
+      } catch (err) {
+        console.warn('Gagal memuat data lokal:', err);
+      }
+    }
 
     function renderWatchlistEducators() {
       const strip = document.getElementById('watchlist-educator-strip');
@@ -1881,6 +2091,7 @@
       const ed = educatorsData.find(e => e.id === id);
       const box = document.getElementById('educator-profile-content');
       if (!ed || !box) return;
+      const edAnalyses = analysesData.filter(a => a.educatorId === ed.id);
       box.innerHTML = `
         <div class="bg-dfx-surface border border-slate-800 rounded-2xl p-4 space-y-2.5">
           <div class="flex items-center gap-3">
@@ -1896,6 +2107,22 @@
             <div class="bg-dfx-black rounded-xl p-2 border border-slate-800"><span class="text-[9px] text-slate-400 block">Net Pips</span><span class="text-xs font-mono font-black text-dfx-gold">${ed.pips}</span></div>
             <div class="bg-dfx-black rounded-xl p-2 border border-slate-800"><span class="text-[9px] text-slate-400 block">Kunjungan</span><span class="text-xs font-mono font-black text-white">${ed.visits}</span></div>
           </div>
+        </div>
+        <div class="space-y-2">
+          <h4 class="text-xs font-extrabold text-white">Analisa &amp; Foto Chart</h4>
+          ${edAnalyses.length ? edAnalyses.map(an => `
+            <div class="bg-dfx-surface border border-emerald-500/30 rounded-2xl overflow-hidden">
+              ${an.photo ? `<img src="${an.photo}" alt="${an.title}" class="w-full h-36 object-cover border-b border-slate-800" />` : ''}
+              <div class="p-3 space-y-1">
+                <div class="flex items-center justify-between text-[9.5px]">
+                  <span class="font-bold text-emerald-400">ANALISA</span>
+                  <span class="font-mono text-slate-400">${an.date}</span>
+                </div>
+                <h5 class="text-xs font-extrabold text-white">${an.title}</h5>
+                <p class="text-[10.5px] text-slate-300 leading-relaxed">${an.description}</p>
+              </div>
+            </div>
+          `).join('') : `<p class="text-[10.5px] text-slate-400 bg-dfx-surface border border-slate-800 rounded-2xl p-3">Belum ada analisa foto yang diposting educator ini.</p>`}
         </div>
         <div class="space-y-2">
           <h4 class="text-xs font-extrabold text-white">Riwayat Journal Transaksi</h4>
@@ -1955,9 +2182,7 @@
           </div>
           <h4 class="text-xs font-extrabold text-white leading-snug">${ev.title}</h4>
           <p class="text-[10.5px] text-slate-400">${ev.date} • ${ev.location}</p>
-          <button type="button" onclick="registerEvent('${ev.title}')" class="w-full py-2 rounded-xl dfx-gradient-btn text-white text-xs font-bold">
-            Daftar Event
-          </button>
+          <button type="button" onclick="registerEvent('${ev.title}')" class="w-full py-2 rounded-xl dfx-gradient-btn text-white text-xs font-bold">Daftar Event</button>
         </div>
       `).join('');
     }
@@ -1966,14 +2191,10 @@
       showToast(`Pendaftaran "${title}" berhasil tercatat!`);
     }
 
-    // =========================================================================
-    // 1. REAL-TIME TRADINGVIEW WIDGET INITIALIZATION & SYNCHRONIZATION
-    // =========================================================================
     function renderHomeLiveChart() {
       const container = document.getElementById('tv-home-chart');
       if (!container || typeof TradingView === 'undefined') return;
       container.innerHTML = '';
-
       new TradingView.widget({
         autosize: true,
         symbol: 'OANDA:XAUUSD',
@@ -1998,7 +2219,6 @@
       const container = document.getElementById('tv-full-chart');
       if (!container || typeof TradingView === 'undefined') return;
       container.innerHTML = '';
-
       new TradingView.widget({
         autosize: true,
         symbol: syncedSymbol,
@@ -2017,8 +2237,6 @@
         backgroundColor: '#0B0F19',
         gridColor: 'rgba(30, 41, 59, 0.35)'
       });
-
-      // Update Synchronized Market Strip Labels Safely
       const symLabelEl = document.getElementById('sync-symbol-label');
       const tfBadgeEl = document.getElementById('sync-tf-badge');
       const feedDescEl = document.getElementById('sync-feed-desc');
@@ -2031,14 +2249,10 @@
       syncedSymbol = symbol;
       syncedDisplayPair = displayPair;
       syncedDescription = description;
-
       document.querySelectorAll('.pair-btn').forEach(b => {
         b.className = 'pair-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0';
       });
-      if (btnEl) {
-        btnEl.className = 'pair-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-dfx-blue text-white border border-dfx-gold/40 shrink-0';
-      }
-
+      if (btnEl) btnEl.className = 'pair-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-dfx-blue text-white border border-dfx-gold/40 shrink-0';
       renderFullTradingViewWidget();
       showToast(`Chart tersinkronisasi: ${symbol}`);
     }
@@ -2046,14 +2260,10 @@
     function selectSyncedTimeframe(intervalCode, tfLabel, btnEl) {
       syncedInterval = intervalCode;
       syncedTfLabel = tfLabel;
-
       document.querySelectorAll('.chart-tf-btn').forEach(b => {
         b.className = 'chart-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold text-slate-400 hover:text-white';
       });
-      if (btnEl) {
-        btnEl.className = 'chart-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-dfx-red text-white';
-      }
-
+      if (btnEl) btnEl.className = 'chart-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-dfx-red text-white';
       renderFullTradingViewWidget();
     }
 
@@ -2064,9 +2274,6 @@
       switchTab('chart');
     }
 
-    // =========================================================================
-    // 2. SPLASH & AUTHENTICATION LOGIC
-    // =========================================================================
     function switchAuthTab(mode) {
       authMode = mode;
       const demoBtn = document.getElementById('tab-demo-btn');
@@ -2074,23 +2281,16 @@
       const subtitle = document.getElementById('auth-subtitle');
       const brokerField = document.getElementById('broker-field');
       const submitBtn = document.getElementById('auth-submit-btn');
-
       if (mode === 'demo') {
         demoBtn.className = 'py-2 px-2 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-dfx-navy to-dfx-blue text-white border border-dfx-gold/30 shadow-md';
         realBtn.className = 'py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all';
-        subtitle.innerHTML = `
-          <h2 class="text-sm font-bold text-white">Akses Journal Gratis DjakartaFX &amp; Chart Real-Time</h2>
-          <p class="text-[11px] text-slate-400 mt-0.5">Coba fitur lengkap DjakartaFX dengan fitur VIP Member</p>
-        `;
+        subtitle.innerHTML = `<h2 class="text-sm font-bold text-white">Akses Journal Gratis DjakartaFX &amp; Chart Real-Time</h2><p class="text-[11px] text-slate-400 mt-0.5">Coba fitur lengkap DjakartaFX dengan fitur VIP Member</p>`;
         brokerField.classList.add('hidden');
         submitBtn.querySelector('span').textContent = 'Mulai Uji Coba Demo';
       } else {
         realBtn.className = 'py-2 px-2 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-dfx-red to-dfx-crimson text-white border border-dfx-gold/30 shadow-md';
         demoBtn.className = 'py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all';
-        subtitle.innerHTML = `
-          <h2 class="text-sm font-bold text-white">Pendaftaran Member VIP DjakartaFX</h2>
-          <p class="text-[11px] text-slate-400 mt-0.5">Terhubung langsung dengan layanan PT. Mahadana Asta Berjangka.</p>
-        `;
+        subtitle.innerHTML = `<h2 class="text-sm font-bold text-white">Pendaftaran Member VIP DjakartaFX</h2><p class="text-[11px] text-slate-400 mt-0.5">Terhubung langsung dengan layanan PT. Mahadana Asta Berjangka.</p>`;
         brokerField.classList.remove('hidden');
         submitBtn.querySelector('span').textContent = 'Daftar & Masuk Aplikasi';
       }
@@ -2098,26 +2298,17 @@
 
     function handleAuthSubmit(e) {
       e.preventDefault();
-      const nameVal = document.getElementById('input-name').value.trim() || 'Trader DjakartaFX';
-      const waVal = document.getElementById('input-wa').value.trim() || '0812-0000-0000';
-      const emailVal = document.getElementById('input-email').value.trim() || 'member@djakartafx.co.id';
-
       currentUser = {
-        name: nameVal,
-        wa: waVal,
-        email: emailVal,
+        name: document.getElementById('input-name').value.trim() || 'Trader DjakartaFX',
+        wa: document.getElementById('input-wa').value.trim() || '0812-0000-0000',
+        email: document.getElementById('input-email').value.trim() || 'member@djakartafx.co.id',
         type: authMode === 'demo' ? 'DEMO' : 'VIP MEMBER'
       };
       launchMainApp();
     }
 
     function enterInstantDemo() {
-      currentUser = {
-        name: 'Tamu Demo DFX',
-        wa: '0812-2026-8888',
-        email: 'demo@djakartafx.co.id',
-        type: 'GUEST'
-      };
+      currentUser = { name: 'Tamu Demo DFX', wa: '0812-2026-8888', email: 'demo@djakartafx.co.id', type: 'GUEST' };
       launchMainApp();
     }
 
@@ -2126,22 +2317,17 @@
       const badgeLabel = currentUser.type === 'GUEST' ? 'TAMU DEMO' : (currentUser.type === 'DEMO' ? 'DEMO' : 'VIP MEMBER');
       document.getElementById('header-badge').textContent = badgeLabel;
       document.getElementById('home-account-type').textContent =
-        currentUser.type === 'VIP MEMBER'
-          ? 'Akun Terdaftar Mahadana'
-          : (currentUser.type === 'DEMO' ? 'Uji Coba Demo (Terbatas)' : 'Tamu Demo (Terkunci)');
+        currentUser.type === 'VIP MEMBER' ? 'Akun Terdaftar Mahadana' : (currentUser.type === 'DEMO' ? 'Uji Coba Demo (Terbatas)' : 'Tamu Demo (Terkunci)');
       document.getElementById('setting-user-name').textContent = currentUser.name;
       document.getElementById('setting-user-email').textContent = currentUser.email;
       document.getElementById('setting-user-wa').textContent = currentUser.wa;
-
       applyAccessLocks();
-
       const splash = document.getElementById('splash-screen');
       const mainApp = document.getElementById('main-app');
       splash.classList.add('opacity-0', 'pointer-events-none');
       setTimeout(() => {
         splash.classList.add('hidden');
         mainApp.classList.remove('hidden');
-        // Arahkan ke halaman utama sesuai hak akses
         if (currentUser.type === 'GUEST') {
           switchTab('setting');
           showToast('Mode Tamu Demo: Semua fitur dikunci kecuali Settings.');
@@ -2156,10 +2342,7 @@
 
     function isTabLocked(tabName) {
       if (currentUser.type === 'VIP MEMBER') return false;
-      if (currentUser.type === 'DEMO') {
-        return tabName !== 'journal' && tabName !== 'setting';
-      }
-      // GUEST (Masuk Tamu Demo): semua terkunci kecuali setting
+      if (currentUser.type === 'DEMO') return tabName !== 'journal' && tabName !== 'setting';
       return tabName !== 'setting';
     }
 
@@ -2169,8 +2352,6 @@
       const homeLockTitle = document.getElementById('home-lock-title');
       const homeLockDesc = document.getElementById('home-lock-desc');
       const homeSecBtn = document.getElementById('home-lock-secondary-btn');
-
-      // Kunci & samarkan isi Home untuk DEMO dan GUEST
       if (homeView && homeOverlay) {
         if (currentUser.type === 'VIP MEMBER') {
           homeView.classList.remove('dfx-locked-view');
@@ -2181,28 +2362,19 @@
           if (currentUser.type === 'DEMO') {
             if (homeLockTitle) homeLockTitle.textContent = 'Home Terkunci • Mode Uji Coba Demo';
             if (homeLockDesc) homeLockDesc.innerHTML = 'Mode Demo hanya membuka <b class="text-white">Journal</b> &amp; <b class="text-white">Settings</b>. Daftar <b class="text-dfx-gold">VIP Member</b> untuk akses penuh Chart, Signal, News &amp; Event.';
-            if (homeSecBtn) {
-              homeSecBtn.textContent = 'Buka Journal';
-              homeSecBtn.onclick = () => switchTab('journal');
-            }
+            if (homeSecBtn) { homeSecBtn.textContent = 'Buka Journal'; homeSecBtn.onclick = () => switchTab('journal'); }
           } else {
             if (homeLockTitle) homeLockTitle.textContent = 'Home Terkunci • Mode Tamu Demo';
             if (homeLockDesc) homeLockDesc.innerHTML = 'Mode Tamu hanya membuka <b class="text-white">Settings</b>. Daftar <b class="text-dfx-gold">VIP Member</b> untuk membuka seluruh fitur DjakartaFX.';
-            if (homeSecBtn) {
-              homeSecBtn.textContent = 'Buka Settings';
-              homeSecBtn.onclick = () => switchTab('setting');
-            }
+            if (homeSecBtn) { homeSecBtn.textContent = 'Buka Settings'; homeSecBtn.onclick = () => switchTab('setting'); }
           }
         }
       }
-
-      // Pasang / hapus ikon gembok di tombol navigasi bawah
       document.querySelectorAll('.nav-item').forEach(btn => {
         const target = btn.getAttribute('data-nav');
         const oldBadge = btn.querySelector('.dfx-nav-lock-badge');
         if (oldBadge) oldBadge.remove();
         btn.classList.remove('dfx-nav-locked');
-
         if (isTabLocked(target)) {
           btn.classList.add('dfx-nav-locked');
           const badge = document.createElement('span');
@@ -2220,11 +2392,9 @@
       const desc = document.getElementById('lock-modal-desc');
       if (title) title.textContent = `${featureLabel} Terkunci`;
       if (desc) {
-        if (currentUser.type === 'DEMO') {
-          desc.innerHTML = `Akun <b>Uji Coba Demo</b> hanya dapat mengakses <b>Journal</b> dan <b>Settings</b>. Upgrade ke <b>VIP Member</b> untuk membuka seluruh fitur DjakartaFX.`;
-        } else {
-          desc.innerHTML = `Akun <b>Tamu Demo</b> hanya dapat mengakses <b>Settings</b>. Daftar sebagai <b>VIP Member</b> untuk membuka seluruh fitur DjakartaFX.`;
-        }
+        desc.innerHTML = currentUser.type === 'DEMO'
+          ? `Akun <b>Uji Coba Demo</b> hanya dapat mengakses <b>Journal</b> dan <b>Settings</b>. Upgrade ke <b>VIP Member</b> untuk membuka seluruh fitur DjakartaFX.`
+          : `Akun <b>Tamu Demo</b> hanya dapat mengakses <b>Settings</b>. Daftar sebagai <b>VIP Member</b> untuk membuka seluruh fitur DjakartaFX.`;
       }
       if (modal) modal.classList.remove('hidden');
     }
@@ -2241,69 +2411,36 @@
     }
 
     function logoutToSplash() {
+      document.getElementById('main-app').classList.add('hidden');
       const splash = document.getElementById('splash-screen');
-      const mainApp = document.getElementById('main-app');
-      mainApp.classList.add('hidden');
       splash.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
     }
 
-    // =========================================================================
-    // 3. NAVIGATION TAB SWITCHING
-    // =========================================================================
     function switchTab(tabName) {
-      // Home tetap bisa dilihat dalam kondisi samar/terkunci oleh DEMO & GUEST
       if (tabName !== 'home' && isTabLocked(tabName)) {
-        const labels = {
-          journal: 'Journal & E-Book',
-          tanya: 'Tanya Djakarta AI',
-          store: 'Merchandise Store',
-          chart: 'Chart Real-Time',
-          signal: 'Radar Signal',
-          news: 'Breaking News & Kalender',
-          educators: 'Watchlist Educator',
-          'educator-profile': 'Profil Educator',
-          events: 'Jadwal Event'
-        };
+        const labels = { journal: 'Journal & E-Book', tanya: 'Tanya Djakarta AI', store: 'Merchandise Store', chart: 'Chart Real-Time', signal: 'Radar Signal', news: 'Breaking News & Kalender', educators: 'Watchlist Educator', 'educator-profile': 'Profil Educator', events: 'Jadwal Event' };
         openLockModal(labels[tabName] || 'Fitur ini');
         return;
       }
-
       const views = ['home', 'chart', 'signal', 'tanya', 'journal', 'news', 'store', 'setting', 'educators', 'educator-profile', 'events'];
       views.forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) el.classList.add('hidden');
       });
-
       const activeView = document.getElementById(`view-${tabName}`);
       if (activeView) activeView.classList.remove('hidden');
-
-      // Highlight bottom navigation (sub-pages keep Home active)
       const navTarget = (tabName === 'chart' || tabName === 'signal' || tabName === 'news' || tabName === 'educators' || tabName === 'educator-profile' || tabName === 'events') ? 'home' : tabName;
       document.querySelectorAll('.nav-item').forEach(btn => {
         const target = btn.getAttribute('data-nav');
         if (target === 'tanya') return;
-        if (target === navTarget) {
-          btn.classList.remove('text-slate-400');
-          btn.classList.add('text-dfx-gold');
-        } else {
-          btn.classList.remove('text-dfx-gold');
-          btn.classList.add('text-slate-400');
-        }
+        if (target === navTarget) { btn.classList.remove('text-slate-400'); btn.classList.add('text-dfx-gold'); }
+        else { btn.classList.remove('text-dfx-gold'); btn.classList.add('text-slate-400'); }
       });
-
-      if (tabName === 'chart') {
-        setTimeout(() => renderFullTradingViewWidget(), 40);
-      }
-      if (tabName === 'news') {
-        setTimeout(() => initTradingViewNewsWidget(), 40);
-      }
+      if (tabName === 'chart') setTimeout(() => renderFullTradingViewWidget(), 40);
+      if (tabName === 'news') setTimeout(() => initTradingViewNewsWidget(), 40);
     }
 
-    // Rotating Header Partner Name (PT. Mahadana Asta Berjangka <-> PT. Cakra Elite Lumina)
-    const headerPartners = [
-      'PT. Mahadana Asta Berjangka',
-      'PT. Cakra Elite Lumina'
-    ];
+    const headerPartners = ['PT. Mahadana Asta Berjangka', 'PT. Cakra Elite Lumina'];
     let partnerIdx = 0;
     function rotateHeaderPartner() {
       const el = document.getElementById('header-partner-text');
@@ -2321,77 +2458,39 @@
       showToast(`Pesanan Merchandise "${itemName}" masuk ke tim DjakartaFX!`);
     }
 
-    // =========================================================================
-    // HORIZONTAL DRAG-TO-SCROLL, WHEEL-TO-HORIZONTAL & BUTTON SCROLL HELPER
-    // =========================================================================
     function enableHorizontalScroll(elementId) {
       const slider = document.getElementById(elementId);
       if (!slider) return;
-
-      let isDown = false;
-      let startX = 0;
-      let scrollLeft = 0;
-      let hasDragged = false;
-
-      // Mouse wheel vertical-to-horizontal conversion
+      let isDown = false, startX = 0, scrollLeft = 0, hasDragged = false;
       slider.addEventListener('wheel', (e) => {
-        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-          e.preventDefault();
-          slider.scrollLeft += e.deltaY;
-        }
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); slider.scrollLeft += e.deltaY; }
       }, { passive: false });
-
-      // Mouse click-and-drag scrolling
       slider.addEventListener('mousedown', (e) => {
-        isDown = true;
-        hasDragged = false;
-        slider.classList.add('is-dragging');
-        startX = e.pageX - slider.offsetLeft;
-        scrollLeft = slider.scrollLeft;
+        isDown = true; hasDragged = false; slider.classList.add('is-dragging');
+        startX = e.pageX - slider.offsetLeft; scrollLeft = slider.scrollLeft;
       });
-
-      slider.addEventListener('mouseleave', () => {
-        isDown = false;
-        slider.classList.remove('is-dragging');
-      });
-
-      slider.addEventListener('mouseup', () => {
-        isDown = false;
-        slider.classList.remove('is-dragging');
-      });
-
+      slider.addEventListener('mouseleave', () => { isDown = false; slider.classList.remove('is-dragging'); });
+      slider.addEventListener('mouseup', () => { isDown = false; slider.classList.remove('is-dragging'); });
       slider.addEventListener('mousemove', (e) => {
         if (!isDown) return;
         e.preventDefault();
-        const x = e.pageX - slider.offsetLeft;
-        const walk = (x - startX) * 1.4;
-        if (Math.abs(walk) > 6) {
-          hasDragged = true;
-        }
+        const walk = ((e.pageX - slider.offsetLeft) - startX) * 1.4;
+        if (Math.abs(walk) > 6) hasDragged = true;
         slider.scrollLeft = scrollLeft - walk;
       });
-
-      // Prevent accidental button click right after dragging
       slider.addEventListener('click', (e) => {
-        if (hasDragged) {
-          e.preventDefault();
-          e.stopPropagation();
-          hasDragged = false;
-        }
+        if (hasDragged) { e.preventDefault(); e.stopPropagation(); hasDragged = false; }
       }, true);
     }
 
     function scrollStripBy(elementId, deltaX) {
       const el = document.getElementById(elementId);
-      if (!el) return;
-      el.scrollBy({ left: deltaX, behavior: 'smooth' });
+      if (el) el.scrollBy({ left: deltaX, behavior: 'smooth' });
     }
 
-    // Live WIB Clock
     function updateWibClock() {
       const now = new Date();
-      const options = { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
-      const timeStr = new Intl.DateTimeFormat('id-ID', options).format(now).replace(/\./g, ':');
+      const timeStr = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(now).replace(/\./g, ':');
       const clockEl = document.getElementById('wib-clock');
       if (clockEl) clockEl.textContent = `${timeStr} WIB`;
       const newsClockEl = document.getElementById('news-live-clock');
@@ -2400,40 +2499,25 @@
     setInterval(updateWibClock, 1000);
     updateWibClock();
 
-    // =========================================================================
-    // REAL-TIME AUTO-UPDATING BREAKING NEWS WIRE & TRADINGVIEW TIMELINE
-    // =========================================================================
     let tvNewsInitialized = false;
     function initTradingViewNewsWidget() {
       if (tvNewsInitialized) return;
       const container = document.getElementById('tv-news-timeline-container');
       if (!container) return;
-
       container.innerHTML = '';
       const widgetWrapper = document.createElement('div');
       widgetWrapper.className = 'tradingview-widget-container';
       widgetWrapper.style.width = '100%';
       widgetWrapper.style.height = '100%';
-
       const widgetDiv = document.createElement('div');
       widgetDiv.className = 'tradingview-widget-container__widget';
       widgetDiv.style.width = '100%';
       widgetDiv.style.height = '100%';
-
       const script = document.createElement('script');
       script.type = 'text/javascript';
       script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-timeline.js';
       script.async = true;
-      script.innerHTML = JSON.stringify({
-        feedMode: 'all_symbols',
-        isTransparent: true,
-        displayMode: 'regular',
-        width: '100%',
-        height: '100%',
-        colorTheme: 'dark',
-        locale: 'id'
-      });
-
+      script.innerHTML = JSON.stringify({ feedMode: 'all_symbols', isTransparent: true, displayMode: 'regular', width: '100%', height: '100%', colorTheme: 'dark', locale: 'id' });
       widgetWrapper.appendChild(widgetDiv);
       widgetWrapper.appendChild(script);
       container.appendChild(widgetWrapper);
@@ -2441,55 +2525,14 @@
     }
 
     const incomingBreakingPool = [
-      {
-        tag: 'XAU/USD FLASH',
-        tagStyle: 'bg-dfx-gold/20 text-dfx-gold border-dfx-gold/40',
-        title: 'Permintaan Safe-Haven Meningkat, XAUUSD Menguji Area Likuiditas Intraday',
-        summary: 'Volume beli institusional terpantau aktif di sesi Asia-Eropa menjelang rilis data klaim pengangguran AS.'
-      },
-      {
-        tag: 'USD INDEX (DXY)',
-        tagStyle: 'bg-dfx-blue/25 text-dfx-cyan border-dfx-blue/40',
-        title: 'Indeks Dolar AS (DXY) Bergerak Konsolidasi Menanti Komentar Pejabat The Fed',
-        summary: 'Imbal hasil obligasi Treasury AS tenor 10 tahun tertahan, memberi ruang penguatan pada pasangan XAUUSD dan EURUSD.'
-      },
-      {
-        tag: 'MAHADANA DESK',
-        tagStyle: 'bg-dfx-red/20 text-dfx-crimson border-dfx-red/40',
-        title: 'Update Likuiditas Kontrak Emas Berjangka — PT. Mahadana Asta Berjangka',
-        summary: 'Spread XAUUSD terpantau stabil dan ketat; trader disarankan memperhatikan manajemen margin sebelum pukul 19:30 WIB.'
-      },
-      {
-        tag: 'COMMODITY WIRE',
-        tagStyle: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40',
-        title: 'Emas & Perak Kompak Menguat Seiring Ekspektasi Pelonggaran Kebijakan Moneter Global',
-        summary: 'XAGUSD mengikuti jejak XAUUSD menembus resistensi minor sesi pagi dengan momentum positif.'
-      },
-      {
-        tag: 'US MACRO ALERT',
-        tagStyle: 'bg-dfx-red/20 text-dfx-crimson border-dfx-red/40',
-        title: 'Konsensus Pasar Memproyeksikan Volatilitas Tinggi pada Rilis US Retail Sales Malam Ini',
-        summary: 'Analis DjakartaFX merekomendasikan pemasangan Stop Loss disiplin pada seluruh posisi aktif sebelum berita dirilis.'
-      }
+      { tag: 'XAU/USD FLASH', tagStyle: 'bg-dfx-gold/20 text-dfx-gold border-dfx-gold/40', title: 'Permintaan Safe-Haven Meningkat, XAUUSD Menguji Area Likuiditas Intraday', summary: 'Volume beli institusional terpantau aktif di sesi Asia-Eropa menjelang rilis data klaim pengangguran AS.' },
+      { tag: 'USD INDEX (DXY)', tagStyle: 'bg-dfx-blue/25 text-dfx-cyan border-dfx-blue/40', title: 'Indeks Dolar AS (DXY) Bergerak Konsolidasi Menanti Komentar Pejabat The Fed', summary: 'Imbal hasil obligasi Treasury AS tenor 10 tahun tertahan, memberi ruang penguatan pada pasangan XAUUSD dan EURUSD.' },
+      { tag: 'MAHADANA DESK', tagStyle: 'bg-dfx-red/20 text-dfx-crimson border-dfx-red/40', title: 'Update Likuiditas Kontrak Emas Berjangka — PT. Mahadana Asta Berjangka', summary: 'Spread XAUUSD terpantau stabil dan ketat; trader disarankan memperhatikan manajemen margin sebelum pukul 19:30 WIB.' }
     ];
 
     let liveNewsFeed = [
-      {
-        tag: 'XAU/USD LIVE',
-        tagStyle: 'bg-dfx-gold/20 text-dfx-gold border-dfx-gold/40',
-        title: 'XAUUSD Bertahan Kokoh di Atas Zona Demand M15 dengan Dukungan Arus Beli Global',
-        summary: 'Struktur harga jangka pendek masih membentuk Higher Low; pantau konfirmasi sesi London.',
-        createdAt: Date.now() - 8000,
-        isNew: true
-      },
-      {
-        tag: 'INFO BROKER',
-        tagStyle: 'bg-dfx-blue/25 text-dfx-cyan border-dfx-blue/40',
-        title: 'PT. Mahadana Asta Berjangka: Layanan Eksekusi & Edukasi Pasar Berjalan Normal 24/5',
-        summary: 'Seluruh transaksi nasabah terlindungi melalui rekening terpisah (Segregated Account) di bawah pengawasan Bappebti.',
-        createdAt: Date.now() - 34000,
-        isNew: false
-      }
+      { tag: 'XAU/USD LIVE', tagStyle: 'bg-dfx-gold/20 text-dfx-gold border-dfx-gold/40', title: 'XAUUSD Bertahan Kokoh di Atas Zona Demand M15 dengan Dukungan Arus Beli Global', summary: 'Struktur harga jangka pendek masih membentuk Higher Low; pantau konfirmasi sesi London.', createdAt: Date.now() - 8000, isNew: true },
+      { tag: 'INFO BROKER', tagStyle: 'bg-dfx-blue/25 text-dfx-cyan border-dfx-blue/40', title: 'PT. Mahadana Asta Berjangka: Layanan Eksekusi & Edukasi Pasar Berjalan Normal 24/5', summary: 'Seluruh transaksi nasabah terlindungi melalui rekening terpisah (Segregated Account) di bawah pengawasan Bappebti.', createdAt: Date.now() - 34000, isNew: false }
     ];
     let poolCursor = 0;
 
@@ -2497,15 +2540,13 @@
       const diffSec = Math.max(1, Math.floor((Date.now() - timestampMs) / 1000));
       if (diffSec < 5) return 'Baru saja';
       if (diffSec < 60) return `${diffSec} dtk lalu`;
-      const mins = Math.floor(diffSec / 60);
-      return `${mins} mnt lalu`;
+      return `${Math.floor(diffSec / 60)} mnt lalu`;
     }
 
     function renderLiveNewsWire() {
       const container = document.getElementById('live-news-wire-list');
       const homeSnippet = document.getElementById('home-news-snippet');
       const homeTime = document.getElementById('home-news-time');
-
       if (liveNewsFeed.length > 0) {
         const latest = liveNewsFeed[0];
         if (homeSnippet) homeSnippet.textContent = latest.title;
@@ -2515,9 +2556,7 @@
         if (m1) m1.textContent = latest.title;
         if (m2) m2.textContent = latest.title;
       }
-
       if (!container) return;
-
       container.innerHTML = liveNewsFeed.slice(0, 4).map((item, idx) => `
         <article class="bg-dfx-surface border ${idx === 0 && item.isNew ? 'border-dfx-gold/55 shadow-[0_0_16px_rgba(212,175,55,0.15)]' : 'border-slate-800'} rounded-2xl p-3 transition-all">
           <div class="flex items-center justify-between gap-2 mb-1">
@@ -2533,31 +2572,19 @@
       `).join('');
     }
 
-    // Stream a fresh breaking headline every 7 seconds & refresh relative timestamps every second
     setInterval(() => {
       const nextItem = incomingBreakingPool[poolCursor % incomingBreakingPool.length];
       poolCursor++;
       liveNewsFeed.forEach(n => n.isNew = false);
-      liveNewsFeed.unshift({
-        ...nextItem,
-        createdAt: Date.now(),
-        isNew: true
-      });
+      liveNewsFeed.unshift({ ...nextItem, createdAt: Date.now(), isNew: true });
       if (liveNewsFeed.length > 8) liveNewsFeed.pop();
       renderLiveNewsWire();
     }, 7000);
+    setInterval(renderLiveNewsWire, 1000);
 
-    setInterval(() => {
-      renderLiveNewsWire();
-    }, 1000);
-
-    // =========================================================================
-    // 4. SIGNALS RENDERING & COPY ACTION
-    // =========================================================================
     function renderSignals(filter = 'ALL') {
       const homeContainer = document.getElementById('home-running-signals');
       const fullContainer = document.getElementById('signal-list-container');
-
       const activeAndLimit = signalsData.filter(s => s.status === 'RUNNING' || s.status === 'PENDING');
       if (homeContainer) {
         homeContainer.innerHTML = activeAndLimit.map(sig => {
@@ -2585,7 +2612,6 @@
           `;
         }).join('');
       }
-
       if (fullContainer) {
         const filtered = filter === 'ALL' ? signalsData : signalsData.filter(s => s.status === filter);
         fullContainer.innerHTML = filtered.map(sig => {
@@ -2595,38 +2621,19 @@
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
                   <span class="px-2.5 py-1 rounded-lg text-xs font-black ${isBuy ? 'bg-dfx-blue text-white' : 'bg-dfx-red text-white'}">${sig.action}</span>
-                  <div>
-                    <h3 class="text-sm font-black text-white">${sig.pair}</h3>
-                    <span class="text-[10px] text-slate-400">${sig.time}</span>
-                  </div>
+                  <div><h3 class="text-sm font-black text-white">${sig.pair}</h3><span class="text-[10px] text-slate-400">${sig.time}</span></div>
                 </div>
                 <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${sig.status === 'RUNNING' ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-white/10 text-slate-300'}">${sig.status}</span>
               </div>
-
               <div class="grid grid-cols-4 gap-1.5 bg-dfx-black rounded-2xl p-2.5 border border-slate-800/80 text-center font-mono">
-                <div>
-                  <span class="text-[9px] text-slate-400 block">ENTRY</span>
-                  <span class="text-xs font-bold text-white">${sig.entry}</span>
-                </div>
-                <div>
-                  <span class="text-[9px] text-dfx-crimson block">STOP LOSS</span>
-                  <span class="text-xs font-bold text-dfx-crimson">${sig.sl}</span>
-                </div>
-                <div>
-                  <span class="text-[9px] text-emerald-400 block">TP 1</span>
-                  <span class="text-xs font-bold text-emerald-400">${sig.tp1}</span>
-                </div>
-                <div>
-                  <span class="text-[9px] text-emerald-400 block">TP 2</span>
-                  <span class="text-xs font-bold text-emerald-400">${sig.tp2}</span>
-                </div>
+                <div><span class="text-[9px] text-slate-400 block">ENTRY</span><span class="text-xs font-bold text-white">${sig.entry}</span></div>
+                <div><span class="text-[9px] text-dfx-crimson block">STOP LOSS</span><span class="text-xs font-bold text-dfx-crimson">${sig.sl}</span></div>
+                <div><span class="text-[9px] text-emerald-400 block">TP 1</span><span class="text-xs font-bold text-emerald-400">${sig.tp1}</span></div>
+                <div><span class="text-[9px] text-emerald-400 block">TP 2</span><span class="text-xs font-bold text-emerald-400">${sig.tp2}</span></div>
               </div>
-
               <div class="flex items-center justify-between">
                 <span class="text-[11px] text-slate-400">Probabilitas DFX: <strong class="text-dfx-gold">${sig.confidence}</strong></span>
-                <button onclick="copySignalText('${sig.pair} ${sig.action} @ ${sig.entry} | SL: ${sig.sl} | TP1: ${sig.tp1} | TP2: ${sig.tp2}')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-dfx-blue text-white text-[11px] font-bold transition-colors">
-                  Salin Setup
-                </button>
+                <button onclick="copySignalText('${sig.pair} ${sig.action} @ ${sig.entry} | SL: ${sig.sl} | TP1: ${sig.tp1} | TP2: ${sig.tp2}')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-dfx-blue text-white text-[11px] font-bold transition-colors">Salin Setup</button>
               </div>
             </div>
           `;
@@ -2635,9 +2642,7 @@
     }
 
     function filterSignals(status, btnEl) {
-      document.querySelectorAll('.sig-filter').forEach(b => {
-        b.className = 'sig-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300';
-      });
+      document.querySelectorAll('.sig-filter').forEach(b => { b.className = 'sig-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300'; });
       btnEl.className = 'sig-filter px-3 py-1.5 rounded-xl text-xs font-bold bg-dfx-blue text-white';
       renderSignals(status);
     }
@@ -2652,13 +2657,9 @@
       showToast('Setup signal berhasil disalin!');
     }
 
-    // =========================================================================
-    // 5. JOURNAL TAB: E-BOOK READER & AUTOMATED MASTER DAILY JOURNAL
-    // =========================================================================
     function openEbookReader(index) {
       const book = ebooksData[index];
       if (!book) return;
-
       document.getElementById('ebook-modal-badge').textContent = book.badge;
       document.getElementById('ebook-modal-title').textContent = book.title;
       document.getElementById('ebook-modal-content').innerHTML = book.chapters.map(ch => `
@@ -2667,7 +2668,6 @@
           <p class="text-[11px] text-slate-300 leading-relaxed">${ch.body}</p>
         </div>
       `).join('');
-
       document.getElementById('ebook-modal').classList.remove('hidden');
     }
 
@@ -2678,62 +2678,31 @@
     function renderMasterJournal(filterGroup = 'TODAY') {
       const container = document.getElementById('master-journal-list');
       if (!container) return;
-
-      const filtered = filterGroup === 'WEEK'
-        ? masterJournalData
-        : masterJournalData.filter(item => item.dayGroup === filterGroup);
-
+      const filtered = filterGroup === 'WEEK' ? masterJournalData : masterJournalData.filter(item => item.dayGroup === filterGroup);
       container.innerHTML = filtered.map(entry => {
         const isBuy = entry.direction.includes('BUY');
         let resultBadgeClass = 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
-        if (entry.resultType === 'LOSS') {
-          resultBadgeClass = 'bg-dfx-red/20 text-dfx-crimson border-dfx-red/40';
-        } else if (entry.resultType === 'RUNNING') {
-          resultBadgeClass = 'bg-dfx-blue/25 text-dfx-cyan border-dfx-blue/40';
-        }
-
+        if (entry.resultType === 'LOSS') resultBadgeClass = 'bg-dfx-red/20 text-dfx-crimson border-dfx-red/40';
+        else if (entry.resultType === 'RUNNING') resultBadgeClass = 'bg-dfx-blue/25 text-dfx-cyan border-dfx-blue/40';
         return `
           <div class="bg-dfx-surface border border-slate-800/95 rounded-3xl p-3.5 space-y-2.5 shadow-md">
-            <!-- Top Row: Date WIB & Actual Result -->
             <div class="flex items-center justify-between gap-2">
               <span class="text-[10px] font-mono text-slate-400">${entry.dateWib}</span>
-              <span class="px-2 py-0.5 rounded-full border text-[10px] font-mono font-extrabold ${resultBadgeClass}">
-                ${entry.resultText}
-              </span>
+              <span class="px-2 py-0.5 rounded-full border text-[10px] font-mono font-extrabold ${resultBadgeClass}">${entry.resultText}</span>
             </div>
-
-            <!-- Pair, Direction & Setup Tag -->
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="px-2 py-0.5 rounded text-[10px] font-black ${isBuy ? 'bg-dfx-blue text-white' : 'bg-dfx-red text-white'}">${entry.direction}</span>
                 <span class="text-sm font-black text-white">${entry.pair}</span>
               </div>
-              <span class="px-2 py-0.5 rounded-md bg-dfx-navy/60 border border-dfx-gold/30 text-dfx-gold text-[10px] font-bold">
-                ${entry.setupTag}
-              </span>
+              <span class="px-2 py-0.5 rounded-md bg-dfx-navy/60 border border-dfx-gold/30 text-dfx-gold text-[10px] font-bold">${entry.setupTag}</span>
             </div>
-
-            <!-- Entry Zone, SL, TP1, TP2 -->
             <div class="grid grid-cols-4 gap-1.5 bg-dfx-black rounded-2xl p-2 border border-slate-800/80 text-center font-mono">
-              <div>
-                <span class="text-[9px] text-slate-400 block">ZONA ENTRY</span>
-                <span class="text-[10px] font-bold text-white">${entry.entryZone}</span>
-              </div>
-              <div>
-                <span class="text-[9px] text-dfx-crimson block">SL</span>
-                <span class="text-[10px] font-bold text-dfx-crimson">${entry.sl}</span>
-              </div>
-              <div>
-                <span class="text-[9px] text-emerald-400 block">TP 1</span>
-                <span class="text-[10px] font-bold text-emerald-400">${entry.tp1}</span>
-              </div>
-              <div>
-                <span class="text-[9px] text-emerald-400 block">TP 2</span>
-                <span class="text-[10px] font-bold text-emerald-400">${entry.tp2}</span>
-              </div>
+              <div><span class="text-[9px] text-slate-400 block">ZONA ENTRY</span><span class="text-[10px] font-bold text-white">${entry.entryZone}</span></div>
+              <div><span class="text-[9px] text-dfx-crimson block">SL</span><span class="text-[10px] font-bold text-dfx-crimson">${entry.sl}</span></div>
+              <div><span class="text-[9px] text-emerald-400 block">TP 1</span><span class="text-[10px] font-bold text-emerald-400">${entry.tp1}</span></div>
+              <div><span class="text-[9px] text-emerald-400 block">TP 2</span><span class="text-[10px] font-bold text-emerald-400">${entry.tp2}</span></div>
             </div>
-
-            <!-- Master DjakartaFX Daily Evaluation Note -->
             <div class="bg-[#080B12] border-l-2 border-dfx-gold rounded-r-xl p-2.5">
               <span class="text-[9px] font-extrabold uppercase tracking-wider text-dfx-gold block mb-0.5">Catatan Evaluasi Master DjakartaFX:</span>
               <p class="text-[11px] text-slate-300 leading-relaxed">${entry.masterNote}</p>
@@ -2744,163 +2713,43 @@
     }
 
     function filterMasterJournal(group, btnEl) {
-      document.querySelectorAll('.mj-filter').forEach(b => {
-        b.className = 'mj-filter px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-dfx-surface border border-slate-800 text-slate-300';
-      });
+      document.querySelectorAll('.mj-filter').forEach(b => { b.className = 'mj-filter px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-dfx-surface border border-slate-800 text-slate-300'; });
       btnEl.className = 'mj-filter px-3 py-1.5 rounded-xl text-[11px] font-bold bg-dfx-blue text-white';
       renderMasterJournal(group);
     }
 
-    // =========================================================================
-    // 6. TANYA DJAKARTA AI ASSISTANT
-    // =========================================================================
     function askQuickQuestion(questionText) {
       switchTab('tanya');
-      const input = document.getElementById('chat-input');
-      input.value = questionText;
+      document.getElementById('chat-input').value = questionText;
       handleChatSubmit(new Event('submit'));
     }
 
     function handleChatSubmit(e) {
       e.preventDefault();
       const input = document.getElementById('chat-input');
-      const msg = input.value.trim();
-      if (!msg) return;
-
-      const chatBox = document.getElementById('chat-messages');
-
-      chatBox.innerHTML += `
-        <div class="flex justify-end">
-          <div class="bg-dfx-blue text-white rounded-2xl rounded-tr-none p-3 text-xs leading-relaxed max-w-[82%] shadow-md">
-            ${msg}
-          </div>
-        </div>
-      `;
+      const text = input.value.trim();
+      if (!text) return;
+      const box = document.getElementById('chat-messages');
+      box.insertAdjacentHTML('beforeend', `<div class="flex justify-end"><div class="bg-gradient-to-r from-dfx-navy to-dfx-blue border border-dfx-gold/30 text-white rounded-2xl rounded-tr-none px-3.5 py-2.5 text-xs max-w-[82%]">${text}</div></div>`);
       input.value = '';
-      chatBox.scrollTop = chatBox.scrollHeight;
-
-      const lower = msg.toLowerCase();
-      let reply = `Terima kasih telah bertanya kepada <b>Tanya Djakarta</b>. Anda dapat memantau pergerakan harga <b>OANDA:XAUUSD</b> secara real-time di tab <b>Beranda</b> dan <b>Chart</b>, serta mempelajari modul strategi lengkap di <b>Slot E-Book</b> pada tab <b>Journal</b>.`;
-
-      if (lower.includes('mahadana') || lower.includes('legalitas') || lower.includes('broker')) {
-        reply = `<b>PT. Mahadana Asta Berjangka</b> adalah pialang berjangka resmi di Indonesia yang memiliki izin dan diawasi oleh <b>Bappebti</b>, serta anggota resmi <b>Bursa Berjangka Jakarta (JFX/BBJ)</b> dan <b>PT. Kliring Berjangka Indonesia (KBI)</b>. Dana nasabah ditempatkan pada rekening terpisah (Segregated Account).`;
-      } else if (lower.includes('xau') || lower.includes('emas') || lower.includes('analisa') || lower.includes('gold')) {
-        reply = `<b>Outlook XAUUSD Hari Ini:</b><br>• Pantau reaksi harga di zona likuiditas M15 pada grafik real-time <b>OANDA:XAUUSD</b>.<br>• Strategi Master DjakartaFX: Fokus peluang <b>BUY LIMIT</b> di area Demand M15 dengan manajemen risiko terukur.`;
-      } else if (lower.includes('lot') || lower.includes('risiko')) {
-        reply = `Untuk transaksi <b>XAUUSD</b> dengan modal <b>$1,000</b> dan risiko 2% ($20), jika jarak Stop Loss adalah 50 pips, ukuran lot ideal adalah <b>0.04 Lot</b>. Anda dapat menghitungnya langsung di kalkulator tab <b>Chart</b>.`;
+      box.scrollTop = box.scrollHeight;
+      let reply = 'Terima kasih atas pertanyaannya. Untuk analisa harian dan bimbingan eksklusif, tim DjakartaFX bersama PT. Mahadana Asta Berjangka siap mendampingi kamu.';
+      const lower = text.toLowerCase();
+      if (lower.includes('xau') || lower.includes('emas') || lower.includes('gold')) {
+        reply = 'Berdasarkan sinkronisasi M15, <b>XAUUSD</b> saat ini sedang menguji area Demand kuat di 2654–2658. Pantau sinyal aktif di tab <b>Signal</b> untuk target TP1 (2666.0) dan TP2 (2674.0) dengan tetap menjaga risiko 1–2% per transaksi.';
+      } else if (lower.includes('mahadana') || lower.includes('broker') || lower.includes('legal')) {
+        reply = '<b>PT. Mahadana Asta Berjangka</b> adalah pialang berjangka resmi yang menyediakan sistem <b>Segregated Account</b> (rekening terpisah) demi keamanan dana nasabah serta diawasi oleh regulator resmi di Indonesia.';
+      } else if (lower.includes('lot') || lower.includes('risiko') || lower.includes('sl')) {
+        reply = 'Gunakan <b>Kalkulator Lot &amp; Risiko</b> di halaman Chart. Rumus dasarnya: <i>Lot = (Modal × %Risiko) ÷ (Stop Loss dalam pips × 10)</i>. Contoh modal $1.000 dengan risiko 2% ($20) dan SL 50 pips = <b>0.04 Lot</b>.';
       }
-
       setTimeout(() => {
-        chatBox.innerHTML += `
-          <div class="flex items-start gap-2.5">
-            <div class="w-7 h-7 rounded-full bg-dfx-navy border border-dfx-gold/50 flex items-center justify-center text-[10px] font-black shrink-0 text-white">DFX</div>
-            <div class="bg-dfx-surface border border-slate-800 rounded-2xl rounded-tl-none p-3 text-xs text-slate-200 leading-relaxed max-w-[85%]">
-              ${reply}
-            </div>
-          </div>
-        `;
-        chatBox.scrollTop = chatBox.scrollHeight;
-      }, 420);
+        box.insertAdjacentHTML('beforeend', `<div class="flex items-start gap-2.5"><div class="w-7 h-7 rounded-full bg-dfx-navy border border-dfx-gold/50 flex items-center justify-center text-[10px] font-black shrink-0 text-white">DFX</div><div class="bg-dfx-surface border border-slate-800 rounded-2xl rounded-tl-none p-3 text-xs text-slate-200 leading-relaxed max-w-[85%]">${reply}</div></div>`);
+        box.scrollTop = box.scrollHeight;
+      }, 450);
     }
 
-    // =========================================================================
-    // 7. CALCULATOR, THEME SWITCHER, MODALS & TOAST
-    // =========================================================================
-    function calculateLot() {
-      const balEl = document.getElementById('calc-balance');
-      const riskEl = document.getElementById('calc-risk');
-      const slEl = document.getElementById('calc-sl');
-      const resultLotEl = document.getElementById('calc-result-lot');
-      const resultUsdEl = document.getElementById('calc-result-usd');
-
-      if (!balEl || !riskEl || !slEl || !resultLotEl || !resultUsdEl) return;
-
-      const bal = parseFloat(balEl.value) || 1000;
-      const riskPct = parseFloat(riskEl.value) || 2;
-      const slPips = parseFloat(slEl.value) || 50;
-
-      const riskUsd = bal * (riskPct / 100);
-      const lot = Math.max(0.01, riskUsd / (slPips * 10));
-
-      resultLotEl.textContent = `${lot.toFixed(2)} Lot`;
-      resultUsdEl.textContent = `Max Risk: $${riskUsd.toFixed(2)}`;
-    }
-
-    function setThemeMode(mode) {
-      document.body.classList.remove('theme-crimson', 'theme-cyber', 'season-xmas-newyear');
-      const labelEl = document.getElementById('current-theme-label');
-      const snowLayer = document.getElementById('seasonal-snow-layer');
-      const banner = document.getElementById('home-season-banner');
-
-      if (mode === 'auto') {
-        applySeasonalTheme();
-        showToast('Tema otomatis mengikuti musim berjalan (Natal & Tahun Baru)!');
-        return;
-      }
-
-      if (snowLayer) snowLayer.classList.add('hidden');
-      if (banner) banner.classList.add('hidden');
-
-      if (mode === 'crimson') {
-        document.body.classList.add('theme-crimson');
-        if (labelEl) labelEl.textContent = 'Crimson Hitam';
-      } else if (mode === 'cyber') {
-        document.body.classList.add('theme-cyber');
-        if (labelEl) labelEl.textContent = 'Royal Navy';
-      } else {
-        if (labelEl) labelEl.textContent = 'Biru-Merah (Default)';
-      }
-      showToast('Mode warna DjakartaFX diperbarui!');
-    }
-
-    function applySeasonalTheme() {
-      const now = new Date();
-      const month = now.getMonth() + 1; // 1 - 12
-      const day = now.getDate();
-      const snowLayer = document.getElementById('seasonal-snow-layer');
-      const banner = document.getElementById('home-season-banner');
-      const bIcon = document.getElementById('season-banner-icon');
-      const bTitle = document.getElementById('season-banner-title');
-      const bSub = document.getElementById('season-banner-sub');
-      const bBadge = document.getElementById('season-banner-badge');
-
-      // Reset any manual theme classes so theme is purely automatic
-      document.body.classList.remove('theme-crimson', 'theme-cyber', 'season-xmas-newyear');
-
-      // Natal & Tahun Baru Season (December 1 - January 7)
-      const isXmasNewYear = (month === 12) || (month === 1 && day <= 7);
-
-      if (isXmasNewYear) {
-        document.body.classList.add('season-xmas-newyear');
-        if (banner) banner.classList.remove('hidden');
-        if (bIcon) bIcon.textContent = '🎄';
-        if (bTitle) bTitle.textContent = "Season's Greetings • Natal & Tahun Baru";
-        if (bSub) bSub.textContent = 'Selamat Hari Natal 2026 & Menyambut Tahun Baru 2027';
-        if (bBadge) bBadge.textContent = '2026/27';
-
-        if (snowLayer) {
-          snowLayer.classList.remove('hidden');
-          if (snowLayer.children.length === 0) {
-            const flakes = ['❄', '❅', '❆', '✧', '✦'];
-            for (let i = 0; i < 28; i++) {
-              const span = document.createElement('span');
-              span.className = 'dfx-snowflake';
-              span.textContent = flakes[i % flakes.length];
-              span.style.left = `${(i * 3.6 + Math.random() * 2.5) % 97}%`;
-              span.style.fontSize = `${10 + Math.random() * 9}px`;
-              span.style.animationName = i % 2 === 0 ? 'snowFall' : 'snowSway';
-              span.style.animationDuration = `${6.5 + Math.random() * 6}s`;
-              span.style.animationDelay = `${Math.random() * 6}s`;
-              span.style.opacity = `${0.75 + Math.random() * 0.25}`;
-              snowLayer.appendChild(span);
-            }
-          }
-        }
-      } else {
-        // Normal default DjakartaFX theme (biru-merah-hitam)
-        if (snowLayer) snowLayer.classList.add('hidden');
-        if (banner) banner.classList.add('hidden');
-      }
+    function openSocial(platform) {
+      showToast(`Membuka kanal resmi ${platform} DjakartaFX...`);
     }
 
     function copyReferralCode() {
@@ -2910,24 +2759,24 @@
       temp.select();
       document.execCommand('copy');
       document.body.removeChild(temp);
-      showToast('Kode referral P41106 disalin!');
+      showToast('Kode Referral P41106 berhasil disalin!');
     }
 
-    function openSocial(platform) {
-      showToast(`Membuka kanal resmi ${platform} DjakartaFX...`);
+    function calculateLot() {
+      const balance = parseFloat(document.getElementById('calc-balance').value) || 0;
+      const riskPct = parseFloat(document.getElementById('calc-risk').value) || 0;
+      const slPips = parseFloat(document.getElementById('calc-sl').value) || 1;
+      const riskUsd = balance * (riskPct / 100);
+      const lot = riskUsd / (slPips * 10);
+      document.getElementById('calc-result-usd').textContent = `Max Risk: $${riskUsd.toFixed(2)}`;
+      document.getElementById('calc-result-lot').textContent = `${Math.max(0.01, lot).toFixed(2)} Lot`;
     }
 
-    function openBrokerModal() {
-      document.getElementById('broker-modal').classList.remove('hidden');
-    }
-
-    function closeBrokerModal() {
-      document.getElementById('broker-modal').classList.add('hidden');
-    }
-
+    function openBrokerModal() { document.getElementById('broker-modal').classList.remove('hidden'); }
+    function closeBrokerModal() { document.getElementById('broker-modal').classList.add('hidden'); }
     function confirmBrokerRequest() {
       closeBrokerModal();
-      showToast('Membuka portal pendaftaran PT. Mahadana Asta Berjangka...');
+      showToast('Membuka pendaftaran resmi PT. Mahadana Asta Berjangka (Ref: P41106)...');
     }
 
     function showToast(message) {
@@ -2935,96 +2784,793 @@
       const txt = document.getElementById('toast-text');
       txt.textContent = message;
       box.classList.remove('opacity-0');
-      setTimeout(() => {
-        box.classList.add('opacity-0');
-      }, 2600);
+      setTimeout(() => { box.classList.add('opacity-0'); }, 2600);
     }
 
-    // Initialize Initial Renders
+    // =========================================================================
+    // SECRET PORTAL ACCESS (5x TAP ON "DjakartaFX - 2026" OR ?portal=dfx)
+    // =========================================================================
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+    function handleSecretPortalTap() {
+      secretTapCount++;
+      clearTimeout(secretTapTimer);
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        openRoleLoginModal('admin');
+        return;
+      }
+      secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1600);
+    }
+
+    let pendingRoleLogin = 'admin';
+    let activeEducatorId = 'raka';
+    let pendingAnalysisPhotoData = '';
+    const REMEMBER_KEY_PREFIX = 'dfx_remember_login_';
+
+    // Toggle password visibility inside the Master Admin / Educator login modal
+    function toggleRolePasswordVisibility() {
+      const passInput = document.getElementById('role-login-password');
+      const eyeIcon = document.getElementById('role-eye-icon');
+      const eyeOffIcon = document.getElementById('role-eye-off-icon');
+      if (!passInput || !eyeIcon || !eyeOffIcon) return;
+      const isHidden = passInput.type === 'password';
+      passInput.type = isHidden ? 'text' : 'password';
+      eyeIcon.classList.toggle('hidden', isHidden);
+      eyeOffIcon.classList.toggle('hidden', !isHidden);
+    }
+
+    function selectRoleLoginTab(role) {
+      pendingRoleLogin = role;
+      const tabAdmin = document.getElementById('role-tab-admin');
+      const tabEd = document.getElementById('role-tab-educator');
+      const title = document.getElementById('role-login-title');
+      const btn = document.getElementById('role-login-btn');
+      const nameInput = document.getElementById('role-login-name');
+      const passInput = document.getElementById('role-login-password');
+      const rememberCheck = document.getElementById('role-login-remember');
+      const eyeIcon = document.getElementById('role-eye-icon');
+      const eyeOffIcon = document.getElementById('role-eye-off-icon');
+
+      // Reset password visibility state when switching tabs
+      if (passInput) passInput.type = 'password';
+      if (eyeIcon) eyeIcon.classList.remove('hidden');
+      if (eyeOffIcon) eyeOffIcon.classList.add('hidden');
+
+      // Load remembered credentials for the selected role if saved
+      let saved = null;
+      try {
+        saved = JSON.parse(localStorage.getItem(REMEMBER_KEY_PREFIX + role) || 'null');
+      } catch (err) {
+        saved = null;
+      }
+      if (nameInput) nameInput.value = saved?.name || '';
+      if (passInput) passInput.value = saved?.password || '';
+      if (rememberCheck) rememberCheck.checked = Boolean(saved && saved.name);
+
+      if (role === 'admin') {
+        tabAdmin.className = 'py-1.5 px-2 rounded-xl text-[11px] font-bold bg-dfx-gold/20 text-dfx-gold border border-dfx-gold/40';
+        tabEd.className = 'py-1.5 px-2 rounded-xl text-[11px] font-semibold text-slate-400 hover:text-white';
+        title.textContent = 'Masuk Akun Master Admin';
+        btn.className = 'w-full py-2.5 rounded-xl bg-gradient-to-r from-dfx-gold to-amber-600 text-black font-black text-xs uppercase';
+      } else {
+        tabEd.className = 'py-1.5 px-2 rounded-xl text-[11px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40';
+        tabAdmin.className = 'py-1.5 px-2 rounded-xl text-[11px] font-semibold text-slate-400 hover:text-white';
+        title.textContent = 'Masuk Panel Educator';
+        btn.className = 'w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-black font-black text-xs uppercase';
+      }
+    }
+
+    function openRoleLoginModal(role = 'admin') {
+      selectRoleLoginTab(role);
+      document.getElementById('role-login-modal').classList.remove('hidden');
+    }
+
+    function closeRoleLoginModal() {
+      document.getElementById('role-login-modal').classList.add('hidden');
+    }
+
+    function submitRoleLogin(e) {
+      e.preventDefault();
+      const rawName = document.getElementById('role-login-name').value.trim();
+      const inputName = rawName.toLowerCase();
+      const inputPass = document.getElementById('role-login-password').value.trim();
+      const shouldRemember = document.getElementById('role-login-remember')?.checked;
+
+      if (pendingRoleLogin === 'admin') {
+        if (inputName !== 'admin' || inputPass !== 'djakartafx27@') {
+          showToast('Nama atau password Master Admin salah.');
+          return;
+        }
+        try {
+          if (shouldRemember) {
+            localStorage.setItem(REMEMBER_KEY_PREFIX + 'admin', JSON.stringify({ name: rawName, password: inputPass }));
+          } else {
+            localStorage.removeItem(REMEMBER_KEY_PREFIX + 'admin');
+          }
+        } catch (err) {}
+        closeRoleLoginModal();
+        openMasterAdminApp();
+      } else {
+        const matched = educatorsData.find(ed => {
+          const uname = (ed.username || ed.name).toLowerCase();
+          return (uname === inputName || ed.name.toLowerCase() === inputName) && (ed.password || '') === inputPass;
+        });
+        if (!matched) {
+          showToast('Nama atau password Educator tidak valid.');
+          return;
+        }
+        try {
+          if (shouldRemember) {
+            localStorage.setItem(REMEMBER_KEY_PREFIX + 'educator', JSON.stringify({ name: rawName, password: inputPass }));
+          } else {
+            localStorage.removeItem(REMEMBER_KEY_PREFIX + 'educator');
+          }
+        } catch (err) {}
+        activeEducatorId = matched.id;
+        closeRoleLoginModal();
+        openEducatorPanelApp();
+      }
+    }
+
+    function openMasterAdminApp() {
+      document.getElementById('splash-screen').classList.add('hidden');
+      document.getElementById('main-app').classList.add('hidden');
+      document.getElementById('educator-panel-app').classList.add('hidden');
+      document.getElementById('master-admin-app').classList.remove('hidden');
+      renderAdminAll();
+      switchAdminTab('signals');
+      showToast('Mode Master Admin aktif.');
+    }
+
+    function openEducatorPanelApp() {
+      const ed = educatorsData.find(x => x.id === activeEducatorId) || educatorsData[0];
+      activeEducatorId = ed.id;
+      document.getElementById('ed-panel-header-name').textContent = ed.name;
+      document.getElementById('splash-screen').classList.add('hidden');
+      document.getElementById('main-app').classList.add('hidden');
+      document.getElementById('master-admin-app').classList.add('hidden');
+      document.getElementById('educator-panel-app').classList.remove('hidden');
+      loadEducatorPanelFields();
+      switchEducatorTab('analisa');
+      showToast(`Panel Educator (${ed.name}) aktif.`);
+    }
+
+    function previewMainAppFromRole() {
+      currentUser.type = 'VIP MEMBER';
+      document.getElementById('master-admin-app').classList.add('hidden');
+      document.getElementById('educator-panel-app').classList.add('hidden');
+      document.getElementById('splash-screen').classList.add('hidden');
+      document.getElementById('main-app').classList.remove('hidden');
+      applyAccessLocks();
+      renderSignals();
+      renderMasterJournal('TODAY');
+      renderWatchlistEducators();
+      renderHomeNextEvent();
+      switchTab('home');
+      showToast('Pratinjau aplikasi utama dengan data terbaru.');
+    }
+
+    function exitRoleMode() {
+      document.getElementById('master-admin-app').classList.add('hidden');
+      document.getElementById('educator-panel-app').classList.add('hidden');
+      document.getElementById('main-app').classList.add('hidden');
+      const splash = document.getElementById('splash-screen');
+      splash.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+    }
+
+    function switchAdminTab(tab) {
+      ['signals', 'journal', 'educators', 'members', 'events'].forEach(t => {
+        const el = document.getElementById(`admin-view-${t}`);
+        if (el) el.classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+        const active = btn.getAttribute('data-admin-nav') === tab;
+        btn.classList.toggle('text-dfx-gold', active);
+        btn.classList.toggle('text-slate-400', !active);
+      });
+    }
+
+    function renderAdminAll() {
+      renderAdminSignals();
+      renderAdminJournals();
+      renderAdminEducators();
+      renderAdminMembers();
+      renderAdminEvents();
+    }
+
+    function renderAdminSignals() {
+      const box = document.getElementById('admin-signals-list');
+      if (!box) return;
+      box.innerHTML = signalsData.map((s, i) => `
+        <div class="bg-[#16121A] border border-slate-800 rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-black text-white">${s.action} ${s.pair} <span class="text-[10px] font-mono text-dfx-gold">@ ${s.entry}</span></p>
+            <p class="text-[9.5px] font-mono text-slate-400">SL ${s.sl} • TP1 ${s.tp1} • TP2 ${s.tp2} • ${s.status}</p>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <button type="button" onclick="editAdminSignal(${i})" class="px-2 py-1 rounded-lg bg-dfx-blue/25 text-dfx-cyan text-[10px] font-bold">Edit</button>
+            <button type="button" onclick="deleteAdminSignal(${i})" class="px-2 py-1 rounded-lg bg-dfx-red/20 text-dfx-crimson text-[10px] font-bold">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function resetAdminSignalForm() {
+      document.getElementById('adm-sig-idx').value = '-1';
+      document.getElementById('admin-signal-form').reset();
+      document.getElementById('adm-sig-submit-btn').textContent = 'Simpan Signal';
+    }
+    function editAdminSignal(i) {
+      const s = signalsData[i];
+      if (!s) return;
+      document.getElementById('adm-sig-idx').value = String(i);
+      document.getElementById('adm-sig-pair').value = s.pair;
+      document.getElementById('adm-sig-action').value = s.action;
+      document.getElementById('adm-sig-entry').value = s.entry;
+      document.getElementById('adm-sig-sl').value = s.sl;
+      document.getElementById('adm-sig-tp1').value = s.tp1;
+      document.getElementById('adm-sig-tp2').value = s.tp2;
+      document.getElementById('adm-sig-status').value = s.status;
+      document.getElementById('adm-sig-pips').value = s.pipsLabel;
+      document.getElementById('adm-sig-conf').value = s.confidence;
+      document.getElementById('adm-sig-submit-btn').textContent = 'Update Signal';
+    }
+    function saveAdminSignal(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('adm-sig-idx').value, 10);
+      const item = {
+        pair: document.getElementById('adm-sig-pair').value.trim().toUpperCase(),
+        action: document.getElementById('adm-sig-action').value,
+        entry: document.getElementById('adm-sig-entry').value.trim(),
+        sl: document.getElementById('adm-sig-sl').value.trim(),
+        tp1: document.getElementById('adm-sig-tp1').value.trim(),
+        tp2: document.getElementById('adm-sig-tp2').value.trim(),
+        status: document.getElementById('adm-sig-status').value,
+        pipsLabel: document.getElementById('adm-sig-pips').value.trim() || 'RUNNING',
+        confidence: document.getElementById('adm-sig-conf').value.trim() || '90%',
+        time: 'Baru saja'
+      };
+      if (idx >= 0) signalsData[idx] = item; else signalsData.unshift(item);
+      saveCmsState();
+      renderAdminSignals();
+      renderSignals();
+      resetAdminSignalForm();
+      showToast('Signal berhasil disimpan & disinkronisasi.');
+    }
+    function deleteAdminSignal(i) {
+      signalsData.splice(i, 1);
+      saveCmsState();
+      renderAdminSignals();
+      renderSignals();
+      showToast('Signal dihapus.');
+    }
+
+    function renderAdminJournals() {
+      const box = document.getElementById('admin-journals-list');
+      if (!box) return;
+      box.innerHTML = masterJournalData.map((j, i) => `
+        <div class="bg-[#16121A] border border-slate-800 rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-black text-white">${j.direction} ${j.pair} <span class="text-[10px] font-mono text-emerald-400">${j.resultText}</span></p>
+            <p class="text-[9.5px] text-slate-400 truncate">${j.setupTag} • ${j.dayGroup}</p>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <button type="button" onclick="editAdminJournal(${i})" class="px-2 py-1 rounded-lg bg-dfx-blue/25 text-dfx-cyan text-[10px] font-bold">Edit</button>
+            <button type="button" onclick="deleteAdminJournal(${i})" class="px-2 py-1 rounded-lg bg-dfx-red/20 text-dfx-crimson text-[10px] font-bold">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function resetAdminJournalForm() {
+      document.getElementById('adm-jrn-idx').value = '-1';
+      document.getElementById('admin-journal-form').reset();
+      document.getElementById('adm-jrn-submit-btn').textContent = 'Simpan Journal';
+    }
+    function editAdminJournal(i) {
+      const j = masterJournalData[i];
+      if (!j) return;
+      document.getElementById('adm-jrn-idx').value = String(i);
+      document.getElementById('adm-jrn-pair').value = j.pair;
+      document.getElementById('adm-jrn-dir').value = j.direction;
+      document.getElementById('adm-jrn-group').value = j.dayGroup;
+      document.getElementById('adm-jrn-tag').value = j.setupTag;
+      document.getElementById('adm-jrn-entry').value = j.entryZone;
+      document.getElementById('adm-jrn-sl').value = j.sl;
+      document.getElementById('adm-jrn-tp1').value = j.tp1;
+      document.getElementById('adm-jrn-tp2').value = j.tp2;
+      document.getElementById('adm-jrn-res-type').value = j.resultType;
+      document.getElementById('adm-jrn-res-text').value = j.resultText;
+      document.getElementById('adm-jrn-note').value = j.masterNote;
+      document.getElementById('adm-jrn-submit-btn').textContent = 'Update Journal';
+    }
+    function saveAdminJournal(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('adm-jrn-idx').value, 10);
+      const item = {
+        dayGroup: document.getElementById('adm-jrn-group').value,
+        dateWib: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) + ' WIB',
+        pair: document.getElementById('adm-jrn-pair').value.trim().toUpperCase(),
+        direction: document.getElementById('adm-jrn-dir').value,
+        setupTag: document.getElementById('adm-jrn-tag').value.trim() || 'Price Action',
+        entryZone: document.getElementById('adm-jrn-entry').value.trim(),
+        sl: document.getElementById('adm-jrn-sl').value.trim(),
+        tp1: document.getElementById('adm-jrn-tp1').value.trim(),
+        tp2: document.getElementById('adm-jrn-tp2').value.trim(),
+        resultType: document.getElementById('adm-jrn-res-type').value,
+        resultText: document.getElementById('adm-jrn-res-text').value.trim(),
+        masterNote: document.getElementById('adm-jrn-note').value.trim() || '-'
+      };
+      if (idx >= 0) masterJournalData[idx] = item; else masterJournalData.unshift(item);
+      saveCmsState();
+      renderAdminJournals();
+      renderMasterJournal('WEEK');
+      resetAdminJournalForm();
+      showToast('Journal berhasil disimpan.');
+    }
+    function deleteAdminJournal(i) {
+      masterJournalData.splice(i, 1);
+      saveCmsState();
+      renderAdminJournals();
+      renderMasterJournal('WEEK');
+      showToast('Journal dihapus.');
+    }
+
+    function renderAdminMembers() {
+      const box = document.getElementById('admin-members-list');
+      if (!box) return;
+      box.innerHTML = membersData.map((m, i) => `
+        <div class="bg-[#16121A] border border-slate-800 rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-black text-white truncate">${m.name}</p>
+            <p class="text-[9.5px] text-slate-400 truncate">${m.email} • ${m.tier} (${m.status})</p>
+            <p class="text-[9.5px] font-mono text-dfx-gold mt-0.5">PIN/Pass: <span id="adm-mem-pass-text-${i}">••••••</span> <button type="button" onclick="toggleRevealText('adm-mem-pass-text-${i}', '${(m.password || '-').replace(/'/g, '')}')" class="ml-1 underline text-dfx-cyan font-sans">Lihat</button></p>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <button type="button" onclick="editAdminMember(${i})" class="px-2 py-1 rounded-lg bg-dfx-blue/25 text-dfx-cyan text-[10px] font-bold">Edit</button>
+            <button type="button" onclick="deleteAdminMember(${i})" class="px-2 py-1 rounded-lg bg-dfx-red/20 text-dfx-crimson text-[10px] font-bold">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function resetAdminMemberForm() {
+      document.getElementById('adm-mem-idx').value = '-1';
+      document.getElementById('admin-member-form').reset();
+      document.getElementById('adm-mem-submit-btn').textContent = 'Simpan Member';
+    }
+    function editAdminMember(i) {
+      const m = membersData[i];
+      if (!m) return;
+      document.getElementById('adm-mem-idx').value = String(i);
+      document.getElementById('adm-mem-name').value = m.name;
+      document.getElementById('adm-mem-email').value = m.email;
+      document.getElementById('adm-mem-wa').value = m.wa;
+      document.getElementById('adm-mem-pass').value = m.password || '';
+      document.getElementById('adm-mem-tier').value = m.tier;
+      document.getElementById('adm-mem-status').value = m.status;
+      document.getElementById('adm-mem-submit-btn').textContent = 'Update Member';
+    }
+    function saveAdminMember(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('adm-mem-idx').value, 10);
+      const item = {
+        name: document.getElementById('adm-mem-name').value.trim(),
+        email: document.getElementById('adm-mem-email').value.trim(),
+        wa: document.getElementById('adm-mem-wa').value.trim(),
+        password: document.getElementById('adm-mem-pass').value.trim(),
+        tier: document.getElementById('adm-mem-tier').value,
+        status: document.getElementById('adm-mem-status').value
+      };
+      if (idx >= 0) membersData[idx] = item; else membersData.unshift(item);
+      saveCmsState();
+      renderAdminMembers();
+      resetAdminMemberForm();
+      showToast('Data member & password diperbarui.');
+    }
+    function deleteAdminMember(i) {
+      membersData.splice(i, 1);
+      saveCmsState();
+      renderAdminMembers();
+      showToast('Member dihapus.');
+    }
+
+    function toggleRevealText(elId, actualValue) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = el.textContent === '••••••' ? actualValue : '••••••';
+    }
+
+    function renderAdminEducators() {
+      const box = document.getElementById('admin-educators-list');
+      if (!box) return;
+      box.innerHTML = educatorsData.map((ed, i) => `
+        <div class="bg-[#16121A] border border-slate-800 rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-black text-white truncate">${ed.name} <span class="text-[9.5px] font-mono text-emerald-400">@${ed.username || ed.id}</span></p>
+            <p class="text-[9.5px] text-slate-400 truncate">${ed.pairs} • ${ed.wr} WR (${ed.pips})</p>
+            <p class="text-[9.5px] font-mono text-dfx-gold mt-0.5">Pass: <span id="adm-ed-pass-text-${i}">••••••</span> <button type="button" onclick="toggleRevealText('adm-ed-pass-text-${i}', '${(ed.password || '-').replace(/'/g, '')}')" class="ml-1 underline text-dfx-cyan font-sans">Lihat</button></p>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <button type="button" onclick="editAdminEducator(${i})" class="px-2 py-1 rounded-lg bg-dfx-blue/25 text-dfx-cyan text-[10px] font-bold">Edit</button>
+            <button type="button" onclick="kickAdminEducator(${i})" class="px-2 py-1 rounded-lg bg-dfx-red/20 text-dfx-crimson text-[10px] font-bold">Kick</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function resetAdminEducatorForm() {
+      document.getElementById('adm-ed-idx').value = '-1';
+      document.getElementById('admin-educator-form').reset();
+      document.getElementById('adm-ed-submit-btn').textContent = 'Buat / Simpan Educator';
+    }
+    function editAdminEducator(i) {
+      const ed = educatorsData[i];
+      if (!ed) return;
+      document.getElementById('adm-ed-idx').value = String(i);
+      document.getElementById('adm-ed-name').value = ed.name;
+      document.getElementById('adm-ed-username').value = ed.username || ed.id;
+      document.getElementById('adm-ed-pass').value = ed.password || '';
+      document.getElementById('adm-ed-pairs').value = ed.pairs;
+      document.getElementById('adm-ed-wr').value = ed.wr;
+      document.getElementById('adm-ed-pips').value = ed.pips;
+      document.getElementById('adm-ed-submit-btn').textContent = 'Update Educator';
+    }
+    function saveAdminEducator(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('adm-ed-idx').value, 10);
+      const name = document.getElementById('adm-ed-name').value.trim();
+      const username = document.getElementById('adm-ed-username').value.trim().toLowerCase();
+      const password = document.getElementById('adm-ed-pass').value.trim();
+      const pairs = document.getElementById('adm-ed-pairs').value.trim();
+      const wr = document.getElementById('adm-ed-wr').value.trim() || '80%';
+      const pips = document.getElementById('adm-ed-pips').value.trim() || '+0';
+      if (idx >= 0 && educatorsData[idx]) {
+        educatorsData[idx].name = name;
+        educatorsData[idx].username = username;
+        educatorsData[idx].password = password;
+        educatorsData[idx].pairs = pairs;
+        educatorsData[idx].wr = wr;
+        educatorsData[idx].pips = pips;
+      } else {
+        educatorsData.push({
+          id: username.replace(/[^a-z0-9]/g, '') || ('ed' + Date.now()),
+          rank: '#' + (educatorsData.length + 1),
+          name,
+          username,
+          password,
+          pairs,
+          visits: '0',
+          wr,
+          pips,
+          bio: 'Educator resmi DjakartaFX.',
+          trades: []
+        });
+      }
+      saveCmsState();
+      renderAdminEducators();
+      renderWatchlistEducators();
+      resetAdminEducatorForm();
+      showToast('Akun Educator berhasil disimpan.');
+    }
+    function kickAdminEducator(i) {
+      const removed = educatorsData.splice(i, 1);
+      saveCmsState();
+      renderAdminEducators();
+      renderWatchlistEducators();
+      showToast(`Educator ${removed[0]?.name || ''} berhasil di-kick.`);
+    }
+
+    function renderAdminEvents() {
+      const box = document.getElementById('admin-events-list');
+      if (!box) return;
+      box.innerHTML = eventsData.map((ev, i) => `
+        <div class="bg-[#16121A] border border-slate-800 rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-black text-white truncate">${ev.title}</p>
+            <p class="text-[9.5px] text-slate-400 truncate">${ev.category} • ${ev.date}</p>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <button type="button" onclick="editAdminEvent(${i})" class="px-2 py-1 rounded-lg bg-dfx-blue/25 text-dfx-cyan text-[10px] font-bold">Edit</button>
+            <button type="button" onclick="deleteAdminEvent(${i})" class="px-2 py-1 rounded-lg bg-dfx-red/20 text-dfx-crimson text-[10px] font-bold">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function resetAdminEventForm() {
+      document.getElementById('adm-ev-idx').value = '-1';
+      document.getElementById('admin-event-form').reset();
+      document.getElementById('adm-ev-submit-btn').textContent = 'Simpan Event';
+    }
+    function editAdminEvent(i) {
+      const ev = eventsData[i];
+      if (!ev) return;
+      document.getElementById('adm-ev-idx').value = String(i);
+      document.getElementById('adm-ev-cat').value = ev.category;
+      document.getElementById('adm-ev-host').value = ev.host;
+      document.getElementById('adm-ev-title').value = ev.title;
+      document.getElementById('adm-ev-date').value = ev.date;
+      document.getElementById('adm-ev-loc').value = ev.location;
+      document.getElementById('adm-ev-submit-btn').textContent = 'Update Event';
+    }
+    function saveAdminEvent(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('adm-ev-idx').value, 10);
+      const item = {
+        category: document.getElementById('adm-ev-cat').value,
+        host: document.getElementById('adm-ev-host').value.trim(),
+        title: document.getElementById('adm-ev-title').value.trim(),
+        date: document.getElementById('adm-ev-date').value.trim(),
+        location: document.getElementById('adm-ev-loc').value.trim()
+      };
+      if (idx >= 0) eventsData[idx] = item; else eventsData.unshift(item);
+      saveCmsState();
+      renderAdminEvents();
+      renderHomeNextEvent();
+      renderEventsList('ALL');
+      resetAdminEventForm();
+      showToast('Event berhasil disimpan.');
+    }
+    function deleteAdminEvent(i) {
+      eventsData.splice(i, 1);
+      saveCmsState();
+      renderAdminEvents();
+      renderHomeNextEvent();
+      renderEventsList('ALL');
+      showToast('Event dihapus.');
+    }
+
+    function switchEducatorTab(tab) {
+      ['analisa', 'profile', 'trades'].forEach(t => {
+        document.getElementById(`ed-view-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.ed-nav-btn').forEach(btn => {
+        const active = btn.getAttribute('data-ed-nav') === tab;
+        btn.classList.toggle('text-emerald-400', active);
+        btn.classList.toggle('text-slate-400', !active);
+      });
+    }
+
+    function loadEducatorPanelFields() {
+      const ed = educatorsData.find(x => x.id === activeEducatorId);
+      if (!ed) return;
+      document.getElementById('ed-prof-name').value = ed.name;
+      document.getElementById('ed-prof-pairs').value = ed.pairs;
+      document.getElementById('ed-prof-wr').value = ed.wr;
+      document.getElementById('ed-prof-pips').value = ed.pips;
+      document.getElementById('ed-prof-bio').value = ed.bio;
+      renderEducatorPanelAnalyses();
+      renderEducatorPanelTrades();
+    }
+
+    function saveEducatorProfile(e) {
+      e.preventDefault();
+      const ed = educatorsData.find(x => x.id === activeEducatorId);
+      if (!ed) return;
+      ed.name = document.getElementById('ed-prof-name').value.trim();
+      ed.pairs = document.getElementById('ed-prof-pairs').value.trim();
+      ed.wr = document.getElementById('ed-prof-wr').value.trim();
+      ed.pips = document.getElementById('ed-prof-pips').value.trim();
+      ed.bio = document.getElementById('ed-prof-bio').value.trim();
+      document.getElementById('ed-panel-header-name').textContent = ed.name;
+      saveCmsState();
+      renderWatchlistEducators();
+      showToast('Profil Educator diperbarui!');
+    }
+
+    function handleAnalysisPhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        pendingAnalysisPhotoData = ev.target.result;
+        document.getElementById('ed-an-photo-preview').src = pendingAnalysisPhotoData;
+        document.getElementById('ed-an-photo-preview-wrap').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearAnalysisPhoto() {
+      pendingAnalysisPhotoData = '';
+      document.getElementById('ed-an-photo-file').value = '';
+      document.getElementById('ed-an-photo-preview').src = '';
+      document.getElementById('ed-an-photo-preview-wrap').classList.add('hidden');
+    }
+
+    function saveEducatorAnalysis(e) {
+      e.preventDefault();
+      const ed = educatorsData.find(x => x.id === activeEducatorId);
+      if (!ed) return;
+      const title = document.getElementById('ed-an-title').value.trim();
+      const description = document.getElementById('ed-an-desc').value.trim();
+      const nowStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) + ' WIB';
+      analysesData.unshift({
+        educatorId: ed.id,
+        educatorName: ed.name,
+        title,
+        description,
+        photo: pendingAnalysisPhotoData || '',
+        date: nowStr
+      });
+      saveCmsState();
+      document.getElementById('ed-analysis-form').reset();
+      clearAnalysisPhoto();
+      renderEducatorPanelAnalyses();
+      showToast('Analisa berhasil dipublikasikan ke profil Educator!');
+    }
+
+    function renderEducatorPanelAnalyses() {
+      const box = document.getElementById('ed-analyses-list');
+      if (!box) return;
+      box.innerHTML = analysesData.map((an, i) => `
+        <div class="bg-[#0B171A] border border-slate-800 rounded-2xl overflow-hidden">
+          ${an.photo ? `<img src="${an.photo}" alt="${an.title}" class="w-full h-28 object-cover border-b border-slate-800" />` : ''}
+          <div class="p-2.5 flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-[11px] font-extrabold text-white truncate">${an.title}</p>
+              <p class="text-[9.5px] text-emerald-400">${an.educatorName} • ${an.date}</p>
+            </div>
+            <button type="button" onclick="deleteEducatorAnalysis(${i})" class="px-2 py-1 rounded-lg bg-dfx-red/20 text-dfx-crimson text-[10px] font-bold shrink-0">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function deleteEducatorAnalysis(i) {
+      analysesData.splice(i, 1);
+      saveCmsState();
+      renderEducatorPanelAnalyses();
+      showToast('Analisa dihapus.');
+    }
+
+    function saveEducatorTrade(e) {
+      e.preventDefault();
+      const ed = educatorsData.find(x => x.id === activeEducatorId);
+      if (!ed) return;
+      ed.trades.unshift({
+        pair: document.getElementById('ed-tr-pair').value.trim().toUpperCase(),
+        action: document.getElementById('ed-tr-action').value,
+        entry: document.getElementById('ed-tr-entry').value.trim(),
+        sl: document.getElementById('ed-tr-sl').value.trim(),
+        tp: document.getElementById('ed-tr-tp').value.trim(),
+        result: document.getElementById('ed-tr-res').value.trim(),
+        note: document.getElementById('ed-tr-note').value.trim() || '-'
+      });
+      saveCmsState();
+      e.target.reset();
+      renderEducatorPanelTrades();
+      showToast('Riwayat trade ditambahkan ke profil.');
+    }
+
+    function renderEducatorPanelTrades() {
+      const ed = educatorsData.find(x => x.id === activeEducatorId);
+      const box = document.getElementById('ed-trades-list');
+      if (!ed || !box) return;
+      box.innerHTML = ed.trades.map((t, i) => `
+        <div class="bg-[#0B171A] border border-slate-800 rounded-2xl p-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-black text-white">${t.action} ${t.pair} <span class="text-[10px] font-mono text-emerald-400">${t.result}</span></p>
+            <p class="text-[9.5px] font-mono text-slate-400">Entry ${t.entry} • SL ${t.sl} • TP ${t.tp}</p>
+          </div>
+          <button type="button" onclick="deleteEducatorTrade(${i})" class="px-2 py-1 rounded-lg bg-dfx-red/20 text-dfx-crimson text-[10px] font-bold shrink-0">Hapus</button>
+        </div>
+      `).join('');
+    }
+
+    function deleteEducatorTrade(i) {
+      const ed = educatorsData.find(x => x.id === activeEducatorId);
+      if (!ed) return;
+      ed.trades.splice(i, 1);
+      saveCmsState();
+      renderEducatorPanelTrades();
+      showToast('Riwayat trade dihapus.');
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
-      // Jalankan animasi Loading Opening Scene saat aplikasi pertama kali dibuka
-      const openingLoader = document.getElementById('opening-loader');
+      loadCmsState();
+      const loaderEl = document.getElementById('opening-loader');
       const loaderStatus = document.getElementById('opening-loader-status');
-      if (openingLoader) {
+      if (loaderEl) {
+        setTimeout(() => { if (loaderStatus) loaderStatus.textContent = 'Menghubungkan data pasar real-time...'; }, 850);
+        setTimeout(() => { if (loaderStatus) loaderStatus.textContent = 'Menyiapkan ruang kerja DjakartaFX...'; }, 1650);
         setTimeout(() => {
-          if (loaderStatus) loaderStatus.textContent = 'Menghubungkan feed real-time...';
-        }, 750);
-        setTimeout(() => {
-          if (loaderStatus) loaderStatus.textContent = 'Siap digunakan.';
-        }, 1650);
-        setTimeout(() => {
-          openingLoader.classList.add('opacity-0', 'pointer-events-none');
-          setTimeout(() => openingLoader.classList.add('hidden'), 700);
+          loaderEl.classList.add('opacity-0', 'pointer-events-none');
+          setTimeout(() => { loaderEl.classList.add('hidden'); }, 700);
         }, 2350);
       }
 
       renderSignals();
-      renderHomeLiveChart();
+      calculateLot();
       renderMasterJournal('TODAY');
+      enableHorizontalScroll('ebook-shelf-strip');
+      enableHorizontalScroll('chart-pair-strip');
+      enableHorizontalScroll('watchlist-educator-strip');
+      renderHomeLiveChart();
       renderLiveNewsWire();
       renderWatchlistEducators();
       renderHomeNextEvent();
       applySeasonalTheme();
-      calculateLot();
-      enableHorizontalScroll('chart-pair-strip');
-      enableHorizontalScroll('ebook-shelf-strip');
-      enableHorizontalScroll('watchlist-educator-strip');
+      initPwaServiceWorker();
 
-      // Registrasi Service Worker PWA (Harga real-time TradingView tetap Network-Only)
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch((err) => {
-          console.warn('Registrasi SW dilewati:', err);
-        });
+      // Optional hidden URL shortcut: ?portal=dfx
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('portal') === 'dfx') {
+        setTimeout(() => openRoleLoginModal('admin'), 400);
       }
     });
 
-    // Tangani prompt install PWA otomatis di Android/Chrome
-    let deferredInstallPrompt = null;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      const subEl = document.getElementById('install-pwa-sub');
-      if (subEl) subEl.textContent = 'Siap di-install! Ketuk untuk memasang';
-      showToast('DjakartaFX siap di-install ke layar utama HP!');
-    });
+    function initSeasonalTheme() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth() + 1;
+      const day = now.getDate();
+      if (month === 12 || (month === 1 && day <= 10)) {
+        return { id: 'xmas-newyear', bodyClass: 'season-xmas-newyear', icon: '🎄', title: "Season's Greetings • Natal & Tahun Baru", sub: month === 12 ? `Selamat Hari Natal ${year} & Menyambut Tahun Baru ${year + 1}` : `Selamat Tahun Baru ${year} • Semoga Sukses & Profit Konsisten`, badge: month === 12 ? `${year}/${String(year + 1).slice(-2)}` : String(year), snow: true };
+      }
+      return null;
+    }
 
-    window.addEventListener('appinstalled', () => {
-      deferredInstallPrompt = null;
-      const subEl = document.getElementById('install-pwa-sub');
-      if (subEl) subEl.textContent = 'Aplikasi sudah terpasang di HP ini';
-      showToast('DjakartaFX berhasil di-install!');
-    });
-
-    // Fungsi tombol Install Aplikasi (Android & iOS)
-    function triggerPwaInstall() {
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      if (isStandalone) {
-        showToast('Aplikasi DjakartaFX sudah terpasang di HP ini.');
+    function applySeasonalTheme() {
+      const season = initSeasonalTheme();
+      const banner = document.getElementById('home-season-banner');
+      const snowLayer = document.getElementById('seasonal-snow-layer');
+      if (!season) {
+        if (banner) banner.classList.add('hidden');
+        if (snowLayer) { snowLayer.classList.add('hidden'); snowLayer.innerHTML = ''; }
         return;
       }
-
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        deferredInstallPrompt.userChoice.then((choice) => {
-          if (choice.outcome === 'accepted') {
-            showToast('Sedang meng-install DjakartaFX...');
-          }
-          deferredInstallPrompt = null;
-        });
-        return;
+      document.body.classList.add(season.bodyClass);
+      if (banner) {
+        banner.classList.remove('hidden');
+        document.getElementById('season-banner-icon').textContent = season.icon;
+        document.getElementById('season-banner-title').textContent = season.title;
+        document.getElementById('season-banner-sub').textContent = season.sub;
+        document.getElementById('season-banner-badge').textContent = season.badge;
       }
-
-      const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
-      if (isIOS) {
-        showToast('Di iPhone: Tekan Share (kotak panah) → Add to Home Screen.');
-      } else {
-        showToast('Ketuk titik tiga (⋮) di kanan atas browser → Install app.');
+      if (snowLayer && season.snow) {
+        snowLayer.classList.remove('hidden');
+        const flakes = ['❄', '❅', '•', '✦', '❄', '•'];
+        let html = '';
+        for (let i = 0; i < 42; i++) {
+          const left = ((i * 7.3 + 2) % 98).toFixed(1);
+          const dur = (7 + (i % 7) * 1.4).toFixed(1);
+          const delay = (-(i * 0.65)).toFixed(1);
+          const size = (11 + (i % 5) * 3.5).toFixed(0);
+          const opacity = (0.55 + (i % 4) * 0.13).toFixed(2);
+          const anim = i % 2 === 0 ? 'snowFall' : 'snowSway';
+          const symbol = flakes[i % flakes.length];
+          html += `<span class="dfx-snowflake" style="left:${left}%;font-size:${size}px;opacity:${opacity};animation-name:${anim};animation-duration:${dur}s;animation-delay:${delay}s;">${symbol}</span>`;
+        }
+        snowLayer.innerHTML = html;
       }
     }
 
-    window.addEventListener('online', () => {
-      showToast('Koneksi kembali! Harga real-time disinkronisasi ulang.');
-    });
+    let deferredPwaPrompt = null;
+    function initPwaServiceWorker() {
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPwaPrompt = e;
+        const sub = document.getElementById('install-pwa-sub');
+        if (sub) sub.textContent = 'Siap dipasang di layar utama HP (1 klik)';
+      });
+      window.addEventListener('appinstalled', () => {
+        deferredPwaPrompt = null;
+        showToast('DjakartaFX berhasil dipasang di layar utama!');
+        const sub = document.getElementById('install-pwa-sub');
+        if (sub) sub.textContent = 'Sudah terpasang sebagai aplikasi';
+      });
+    }
+
+    function triggerPwaInstall() {
+      if (deferredPwaPrompt) {
+        deferredPwaPrompt.prompt();
+        deferredPwaPrompt.userChoice.finally(() => { deferredPwaPrompt = null; });
+        return;
+      }
+      const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      if (isIos) showToast('iOS: Tekan tombol Share di Safari → Add to Home Screen.');
+      else showToast('Buka menu browser (⋮) → Pilih "Install app" / "Tambahkan ke layar utama".');
+    }
   </script>
 </body>
 </html>
