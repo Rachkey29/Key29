@@ -456,26 +456,163 @@
           <p class="text-[11px] text-slate-400 mt-0.5">Coba fitur lengkap DjakartaFX dengan fitur VIP Member</p>
         </div>
 
-        <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-2.5">
-          <div>
-            <label class="block text-[11px] font-medium text-slate-300 mb-1">Nama Lengkap</label>
-            <input id="input-name" type="text" required placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-blue transition-colors" />
+        <!-- Step 1 VIP: Pilihan Paket (Ditampilkan saat tab Daftar Akun / VIP aktif) -->
+        <div id="vip-packages-container" class="hidden space-y-2.5 max-h-[54dvh] overflow-y-auto no-scrollbar pr-0.5">
+          <!-- Starter Pack -->
+          <div class="rounded-2xl bg-white text-slate-900 p-3.5 border border-slate-200 shadow-lg space-y-2.5">
+            <div>
+              <span class="text-[9px] font-extrabold uppercase tracking-wider text-dfx-blue block">Untuk Pemula &amp; Harian</span>
+              <h3 class="text-sm font-black text-slate-900 mt-0.5">Starter Pack</h3>
+              <div class="flex items-center gap-2 mt-1">
+                <span class="text-xl font-black text-slate-900">$50</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-600 text-[8px] font-black uppercase">Diskon 90% Bln 1</span>
+              </div>
+              <p class="text-[10px] font-bold text-emerald-600 mt-0.5">Akun baru: $5 untuk 1 bulan pertama</p>
+            </div>
+            <ul class="pt-2 border-t border-slate-200 space-y-1 text-[10.5px] text-slate-700 font-medium">
+              <li class="flex items-center gap-1.5"><span class="text-dfx-blue font-bold">✓</span> Akses pair Forex &amp; Gold</li>
+              <li class="flex items-center gap-1.5"><span class="text-dfx-blue font-bold">✓</span> Edukasi dasar Djakartafx Academy</li>
+              <li class="flex items-center gap-1.5"><span class="text-dfx-blue font-bold">✓</span> Diskusi harian komunitas trader</li>
+              <li class="flex items-center gap-1.5"><span class="text-dfx-blue font-bold">✓</span> Dukungan tim responsif</li>
+            </ul>
+            <button type="button" onclick="selectVipPack('starter')" class="w-full py-2 rounded-full border border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white text-[11px] font-extrabold transition-colors">
+              Pilih Starter Pack &rarr;
+            </button>
+          </div>
+
+          <!-- Recovery Pack (Most Popular) -->
+          <div class="relative rounded-2xl bg-[#070B14] text-white p-3.5 border border-dfx-red/80 shadow-[0_10px_28px_rgba(217,30,42,0.22)] space-y-2.5 mt-3">
+            <span class="absolute -top-2.5 right-3 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-dfx-blue to-dfx-red text-white text-[8px] font-black uppercase tracking-wider shadow">Most Popular</span>
+            <div>
+              <span class="text-[9px] font-extrabold uppercase tracking-wider text-dfx-crimson block">Untuk Day Trader &amp; Pemulihan</span>
+              <h3 class="text-sm font-black text-white mt-0.5">Recovery Pack</h3>
+              <div class="flex items-center gap-2 mt-1">
+                <span class="text-xl font-black text-white">$150</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-dfx-red/25 border border-dfx-red/40 text-rose-300 text-[8px] font-black uppercase">Diskon 90% Bln 1</span>
+              </div>
+              <p class="text-[10px] font-bold text-emerald-400 mt-0.5">Akun baru: $15 untuk 1 bulan pertama</p>
+            </div>
+            <ul class="pt-2 border-t border-slate-800 space-y-1 text-[10.5px] text-slate-200 font-medium">
+              <li class="flex items-center gap-1.5"><span class="text-dfx-crimson font-bold">✓</span> Eksekusi cepat &amp; spread rendah</li>
+              <li class="flex items-center gap-1.5"><span class="text-dfx-crimson font-bold">✓</span> Rencana pemulihan equity terukur</li>
+              <li class="flex items-center gap-1.5"><span class="text-dfx-crimson font-bold">✓</span> Pendampingan strategi &amp; risiko</li>
+              <li class="flex items-center gap-1.5"><span class="text-dfx-crimson font-bold">✓</span> Konsultasi bersama tim WPA</li>
+            </ul>
+            <button type="button" onclick="selectVipPack('recovery')" class="w-full py-2 rounded-full bg-gradient-to-r from-dfx-blue to-dfx-red text-white text-[11px] font-extrabold shadow-md active:scale-[0.98] transition-transform">
+              Pilih Recovery Pack &rarr;
+            </button>
+          </div>
+
+          <!-- Compounding Pack -->
+          <div class="rounded-2xl bg-white text-slate-900 p-3.5 border border-slate-200 shadow-lg space-y-2.5">
+            <div>
+              <span class="text-[9px] font-extrabold uppercase tracking-wider text-dfx-blue block">Untuk Pertumbuhan Konsisten</span>
+              <h3 class="text-sm font-black text-slate-900 mt-0.5">Compounding Pack</h3>
+              <div class="flex items-center gap-2 mt-1">
+                <span class="text-xl font-black text-slate-900">$500</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-600 text-[8px] font-black uppercase">Diskon 90% Bln 1</span>
+              </div>
+              <p class="text-[10px] font-bold text-emerald-600 mt-0.5">Akun baru: $50 untuk 1 bulan pertama</p>
+            </div>
+            <ul class="pt-2 border-t border-slate-200 space-y-1 text-[10.5px] text-slate-700 font-medium">
+              <li class="flex items-center gap-1.5"><span class="text-dfx-blue font-bold">✓</span> Rencana compounding terstruktur</li>
+              <li class="flex items-center gap-1.5"><span class="text-dfx-blue font-bold">✓</span> Prioritas Account Manager 1-on-1</li>
+              <li class="flex items-center gap-1.5"><span class="text-dfx-blue font-bold">✓</span> Riset pasar mingguan eksklusif</li>
+              <li class="flex items-center gap-1.5"><span class="text-dfx-blue font-bold">✓</span> Evaluasi jurnal &amp; performa rutin</li>
+            </ul>
+            <button type="button" onclick="selectVipPack('compounding')" class="w-full py-2 rounded-full border border-dfx-blue text-dfx-blue hover:bg-dfx-blue hover:text-white text-[11px] font-extrabold transition-colors">
+              Pilih Compounding Pack &rarr;
+            </button>
+          </div>
+        </div>
+
+        <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-2.5 max-h-[54dvh] overflow-y-auto no-scrollbar pr-0.5">
+          <input type="hidden" id="selected-vip-pack" value="" />
+
+          <!-- Header Bar Paket Terpilih (Hanya tampil saat form VIP aktif) -->
+          <div id="vip-selected-header" class="hidden flex items-center justify-between gap-2 pb-1">
+            <button type="button" onclick="backToVipPackages()" class="text-[10.5px] font-bold text-dfx-gold hover:text-white transition-colors">
+              &larr; Ganti Paket
+            </button>
+            <span id="vip-selected-badge" class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-dfx-blue/20 text-dfx-cyan border border-dfx-blue/40">STARTER PACK</span>
+          </div>
+
+          <!-- DETAIL RECOVERY PACK (Gambar 4) -->
+          <div id="vip-recovery-fields" class="hidden rounded-2xl bg-[#2A0B12]/45 border border-dfx-red/45 p-3 space-y-2">
+            <span class="text-[9.5px] font-black uppercase tracking-wider text-dfx-crimson block">Detail Recovery Pack</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-200 mb-1">Equity yang Ingin Direcovery <span class="text-dfx-crimson">*</span></label>
+                <input id="input-recovery-equity" type="text" placeholder="Contoh: $1,000 / Rp15jt" class="w-full px-3 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-red transition-colors" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-200 mb-1">Modal Awal Recovery <span class="text-dfx-crimson">*</span></label>
+                <input id="input-recovery-capital" type="text" placeholder="Contoh: $300 / Rp5jt" class="w-full px-3 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-red transition-colors" />
+              </div>
+            </div>
+          </div>
+
+          <!-- DETAIL COMPOUNDING PACK (Gambar 5) -->
+          <div id="vip-compounding-fields" class="hidden rounded-2xl bg-[#0B172C]/70 border border-dfx-blue/45 p-3 space-y-2">
+            <span class="text-[9.5px] font-black uppercase tracking-wider text-dfx-cyan block">Detail Compounding Pack</span>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-200 mb-1">Kesiapan Modal Awal <span class="text-dfx-crimson">*</span></label>
+              <input id="input-compounding-capital" type="text" placeholder="Contoh: $500 / Rp8jt" class="w-full px-3 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-blue transition-colors" />
+            </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label class="block text-[11px] font-medium text-slate-300 mb-1">No. WhatsApp</label>
-              <input id="input-wa" type="tel" required placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-blue transition-colors" />
+              <label class="block text-[11px] font-medium text-slate-300 mb-1">Nama Lengkap <span class="text-dfx-crimson">*</span></label>
+              <input id="input-name" type="text" required placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-blue transition-colors" />
             </div>
             <div>
-              <label class="block text-[11px] font-medium text-slate-300 mb-1">Email Aktif</label>
-              <input id="input-email" type="email" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-blue transition-colors" />
+              <label class="block text-[11px] font-medium text-slate-300 mb-1">No. WhatsApp / HP <span class="text-dfx-crimson">*</span></label>
+              <input id="input-wa" type="tel" required placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-blue transition-colors" />
             </div>
           </div>
 
-          <div id="broker-field" class="hidden">
-            <label class="block text-[11px] font-medium text-slate-300 mb-1">ID Akun Mahadana (Opsional)</label>
-            <input id="input-broker-id" type="text" placeholder="Contoh: MAB-882910 (Kosongkan jika baru)" class="w-full px-3.5 py-2.5 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-red transition-colors" />
+          <!-- Field Tambahan Detail VIP (Gambar 3, 4, 5) -->
+          <div id="vip-extra-fields" class="hidden space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-medium text-slate-300 mb-1">Kota / Domisili <span class="text-dfx-crimson">*</span></label>
+                <input id="input-city" type="text" placeholder="Contoh: Jakarta Selatan" class="w-full px-3.5 py-2.5 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-blue transition-colors" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-slate-300 mb-1">Pengalaman Trading</label>
+                <select id="input-experience" class="w-full px-3 py-2.5 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white focus:outline-none focus:border-dfx-blue transition-colors">
+                  <option value="Pemula (< 6 bulan)">Pemula (&lt; 6 bulan)</option>
+                  <option value="Menengah (6–24 bulan)">Menengah (6–24 bulan)</option>
+                  <option value="Berpengalaman (> 2 tahun)">Berpengalaman (&gt; 2 tahun)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-300 mb-1">Target / Kebutuhan Trading (Opsional)</label>
+              <textarea id="input-target" rows="2" placeholder="Contoh: Ingin belajar XAU/USD, konsultasi manajemen risiko, atau info broker..." class="w-full px-3.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-blue transition-colors resize-none"></textarea>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">Alamat Email <span class="text-dfx-crimson">*</span></label>
+            <input id="input-email" type="email" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dfx-blue transition-colors" />
+          </div>
+
+          <div id="vip-password-field" class="hidden">
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">Password <span class="text-dfx-crimson">*</span></label>
+            <div class="relative">
+              <input id="input-vip-password" type="password" placeholder="Buat password akun VIP" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-dfx-black border border-slate-800 text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-dfx-blue transition-colors" />
+              <button type="button" onclick="toggleVipPasswordVisibility()" aria-label="Tampilkan atau sembunyikan password" class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-dfx-gold transition-colors">
+                <svg id="vip-eye-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                <svg id="vip-eye-off-icon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
+                </svg>
+              </button>
+            </div>
           </div>
 
           <button type="submit" id="auth-submit-btn" class="w-full mt-2 py-3 rounded-xl dfx-gradient-btn text-white font-bold text-xs tracking-wide uppercase flex items-center justify-center gap-2 transition-all">
@@ -1950,6 +2087,94 @@
     let syncedDisplayPair = 'XAUUSD';
     let syncedDescription = 'Gold Spot vs US Dollar';
 
+    function renderHomeLiveChart() {
+      const container = document.getElementById('tv-home-chart');
+      if (!container) return;
+      container.innerHTML = '';
+      if (typeof TradingView === 'undefined' || !TradingView.widget) {
+        container.innerHTML = '<div class="w-full h-full flex items-center justify-center text-[11px] text-slate-400">Memuat chart TradingView...</div>';
+        return;
+      }
+      new TradingView.widget({
+        autosize: true,
+        symbol: 'OANDA:XAUUSD',
+        interval: '15',
+        timezone: 'Asia/Jakarta',
+        theme: 'dark',
+        style: '1',
+        locale: 'id',
+        toolbar_bg: '#0B0F19',
+        enable_publishing: false,
+        hide_top_toolbar: true,
+        hide_legend: false,
+        save_image: false,
+        container_id: 'tv-home-chart'
+      });
+    }
+
+    function renderFullTradingViewWidget() {
+      const container = document.getElementById('tv-full-chart');
+      if (!container) return;
+      const symLabel = document.getElementById('sync-symbol-label');
+      const tfBadge = document.getElementById('sync-tf-badge');
+      const feedDesc = document.getElementById('sync-feed-desc');
+      if (symLabel) symLabel.textContent = syncedSymbol;
+      if (tfBadge) tfBadge.textContent = syncedTfLabel;
+      if (feedDesc) feedDesc.textContent = `${syncedDescription} • Real-Time Sync`;
+
+      container.innerHTML = '';
+      if (typeof TradingView === 'undefined' || !TradingView.widget) {
+        container.innerHTML = '<div class="w-full h-full flex items-center justify-center text-[11px] text-slate-400">Memuat chart TradingView...</div>';
+        return;
+      }
+      new TradingView.widget({
+        autosize: true,
+        symbol: syncedSymbol,
+        interval: syncedInterval,
+        timezone: 'Asia/Jakarta',
+        theme: 'dark',
+        style: '1',
+        locale: 'id',
+        toolbar_bg: '#0B0F19',
+        enable_publishing: false,
+        allow_symbol_change: true,
+        save_image: false,
+        container_id: 'tv-full-chart'
+      });
+    }
+
+    function openFullChartForPair(symbol, displayPair, description = 'Gold Spot vs US Dollar') {
+      syncedSymbol = symbol || 'OANDA:XAUUSD';
+      syncedDisplayPair = displayPair || 'XAUUSD';
+      syncedDescription = description;
+      switchTab('chart');
+    }
+
+    function selectSyncedPair(symbol, displayPair, description, btnEl) {
+      syncedSymbol = symbol;
+      syncedDisplayPair = displayPair;
+      syncedDescription = description;
+      document.querySelectorAll('.pair-btn').forEach(b => {
+        b.className = 'pair-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0';
+      });
+      if (btnEl) {
+        btnEl.className = 'pair-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-dfx-blue text-white border border-dfx-gold/40 shrink-0';
+      }
+      renderFullTradingViewWidget();
+    }
+
+    function selectSyncedTimeframe(interval, tfLabel, btnEl) {
+      syncedInterval = interval;
+      syncedTfLabel = tfLabel;
+      document.querySelectorAll('.chart-tf-btn').forEach(b => {
+        b.className = 'chart-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold text-slate-400 hover:text-white';
+      });
+      if (btnEl) {
+        btnEl.className = 'chart-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-dfx-red text-white';
+      }
+      renderFullTradingViewWidget();
+    }
+
     const signalsData = [
       { pair: 'XAUUSD', action: 'BUY NOW', entry: '2658.5', sl: '2651.0', tp1: '2666.0', tp2: '2674.0', pipsLabel: '+48.5 Pips', status: 'RUNNING', confidence: '94%', time: '10 mnt lalu' },
       { pair: 'EURUSD', action: 'SELL LIMIT', entry: '1.0580', sl: '1.0610', tp1: '1.0530', tp2: '1.0495', pipsLabel: 'WAITING', status: 'PENDING', confidence: '86%', time: '25 mnt lalu' },
@@ -2175,102 +2400,85 @@
       const filtered = filterCat === 'ALL' ? eventsData : eventsData.filter(e => e.category === filterCat);
       list.innerHTML = filtered.map(ev => `
         <div class="bg-dfx-surface border border-slate-800 rounded-2xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="px-2 py-0.5 rounded bg-dfx-blue/25 text-dfx-cyan text-[9px] font-black">${ev.category}</span>
-            <span class="text-[10px] text-dfx-gold font-semibold">${ev.host}</span>
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded bg-dfx-blue/25 border border-dfx-blue/40 text-dfx-cyan text-[9px] font-black">${ev.category}</span>
+            <span class="text-[10px] font-mono text-dfx-gold">${ev.date}</span>
           </div>
           <h4 class="text-xs font-extrabold text-white leading-snug">${ev.title}</h4>
-          <p class="text-[10.5px] text-slate-400">${ev.date} • ${ev.location}</p>
-          <button type="button" onclick="registerEvent('${ev.title}')" class="w-full py-2 rounded-xl dfx-gradient-btn text-white text-xs font-bold">Daftar Event</button>
+          <p class="text-[10.5px] text-slate-400">Pembicara: <span class="text-slate-200 font-semibold">${ev.host}</span> • ${ev.location}</p>
+          <button type="button" onclick="showToast('Pendaftaran event &quot;${ev.title.replace(/'/g, '')}&quot; dikirim!')" class="w-full py-2 rounded-xl bg-dfx-gold/20 hover:bg-dfx-gold/30 border border-dfx-gold/40 text-dfx-gold text-[11px] font-bold transition-colors">
+            Daftar Event
+          </button>
         </div>
       `).join('');
     }
 
-    function registerEvent(title) {
-      showToast(`Pendaftaran "${title}" berhasil tercatat!`);
+    let selectedVipPackKey = '';
+
+    function toggleVipPasswordVisibility() {
+      const passInput = document.getElementById('input-vip-password');
+      const eyeIcon = document.getElementById('vip-eye-icon');
+      const eyeOffIcon = document.getElementById('vip-eye-off-icon');
+      if (!passInput || !eyeIcon || !eyeOffIcon) return;
+      const isHidden = passInput.type === 'password';
+      passInput.type = isHidden ? 'text' : 'password';
+      eyeIcon.classList.toggle('hidden', isHidden);
+      eyeOffIcon.classList.toggle('hidden', !isHidden);
     }
 
-    function renderHomeLiveChart() {
-      const container = document.getElementById('tv-home-chart');
-      if (!container || typeof TradingView === 'undefined') return;
-      container.innerHTML = '';
-      new TradingView.widget({
-        autosize: true,
-        symbol: 'OANDA:XAUUSD',
-        interval: '15',
-        timezone: 'Asia/Jakarta',
-        theme: 'dark',
-        style: '1',
-        locale: 'id',
-        toolbar_bg: '#0B0F19',
-        enable_publishing: false,
-        hide_top_toolbar: true,
-        hide_side_toolbar: true,
-        allow_symbol_change: false,
-        save_image: false,
-        container_id: 'tv-home-chart',
-        backgroundColor: '#0B0F19',
-        gridColor: 'rgba(30, 41, 59, 0.35)'
-      });
+    function backToVipPackages() {
+      selectedVipPackKey = '';
+      document.getElementById('selected-vip-pack').value = '';
+      document.getElementById('vip-packages-container').classList.remove('hidden');
+      document.getElementById('auth-form').classList.add('hidden');
+      document.getElementById('auth-subtitle').innerHTML = `<h2 class="text-sm font-bold text-white">Pilih Paket Member VIP DjakartaFX</h2><p class="text-[11px] text-slate-400 mt-0.5">Pilih paket sesuai target trading kamu untuk lanjut ke pendaftaran.</p>`;
     }
 
-    function renderFullTradingViewWidget() {
-      const container = document.getElementById('tv-full-chart');
-      if (!container || typeof TradingView === 'undefined') return;
-      container.innerHTML = '';
-      new TradingView.widget({
-        autosize: true,
-        symbol: syncedSymbol,
-        interval: syncedInterval,
-        timezone: 'Asia/Jakarta',
-        theme: 'dark',
-        style: '1',
-        locale: 'id',
-        toolbar_bg: '#0B0F19',
-        enable_publishing: false,
-        hide_top_toolbar: false,
-        hide_side_toolbar: true,
-        allow_symbol_change: true,
-        save_image: false,
-        container_id: 'tv-full-chart',
-        backgroundColor: '#0B0F19',
-        gridColor: 'rgba(30, 41, 59, 0.35)'
-      });
-      const symLabelEl = document.getElementById('sync-symbol-label');
-      const tfBadgeEl = document.getElementById('sync-tf-badge');
-      const feedDescEl = document.getElementById('sync-feed-desc');
-      if (symLabelEl) symLabelEl.textContent = syncedSymbol;
-      if (tfBadgeEl) tfBadgeEl.textContent = syncedTfLabel;
-      if (feedDescEl) feedDescEl.textContent = `${syncedDescription} • Real-Time Sync`;
-    }
+    function selectVipPack(packKey) {
+      selectedVipPackKey = packKey;
+      document.getElementById('selected-vip-pack').value = packKey;
+      document.getElementById('vip-packages-container').classList.add('hidden');
+      document.getElementById('auth-form').classList.remove('hidden');
+      document.getElementById('vip-selected-header').classList.remove('hidden');
+      document.getElementById('vip-extra-fields').classList.remove('hidden');
+      document.getElementById('vip-password-field').classList.remove('hidden');
 
-    function selectSyncedPair(symbol, displayPair, description, btnEl) {
-      syncedSymbol = symbol;
-      syncedDisplayPair = displayPair;
-      syncedDescription = description;
-      document.querySelectorAll('.pair-btn').forEach(b => {
-        b.className = 'pair-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0';
-      });
-      if (btnEl) btnEl.className = 'pair-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-dfx-blue text-white border border-dfx-gold/40 shrink-0';
-      renderFullTradingViewWidget();
-      showToast(`Chart tersinkronisasi: ${symbol}`);
-    }
+      const recBox = document.getElementById('vip-recovery-fields');
+      const compBox = document.getElementById('vip-compounding-fields');
+      const badge = document.getElementById('vip-selected-badge');
+      const subtitle = document.getElementById('auth-subtitle');
+      const submitSpan = document.getElementById('auth-submit-btn').querySelector('span');
 
-    function selectSyncedTimeframe(intervalCode, tfLabel, btnEl) {
-      syncedInterval = intervalCode;
-      syncedTfLabel = tfLabel;
-      document.querySelectorAll('.chart-tf-btn').forEach(b => {
-        b.className = 'chart-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold text-slate-400 hover:text-white';
-      });
-      if (btnEl) btnEl.className = 'chart-tf-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-dfx-red text-white';
-      renderFullTradingViewWidget();
-    }
+      // Reset required states on conditional fields
+      document.getElementById('input-city').required = true;
+      document.getElementById('input-vip-password').required = true;
+      document.getElementById('input-recovery-equity').required = false;
+      document.getElementById('input-recovery-capital').required = false;
+      document.getElementById('input-compounding-capital').required = false;
+      recBox.classList.add('hidden');
+      compBox.classList.add('hidden');
 
-    function openFullChartForPair(symbol, displayPair) {
-      syncedSymbol = symbol;
-      syncedDisplayPair = displayPair;
-      syncedDescription = 'Gold Spot vs US Dollar';
-      switchTab('chart');
+      if (packKey === 'starter') {
+        badge.textContent = 'STARTER PACK • $5 BLN 1';
+        badge.className = 'px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-dfx-blue/20 text-dfx-cyan border border-dfx-blue/40';
+        subtitle.innerHTML = `<h2 class="text-sm font-bold text-white">Pendaftaran Starter Pack</h2><p class="text-[11px] text-slate-400 mt-0.5">Lengkapi data diri untuk akses pair Forex, Gold &amp; Edukasi.</p>`;
+        submitSpan.textContent = 'Daftar Starter Pack';
+      } else if (packKey === 'recovery') {
+        badge.textContent = 'RECOVERY PACK • $15 BLN 1';
+        badge.className = 'px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-dfx-red/20 text-dfx-crimson border border-dfx-red/40';
+        subtitle.innerHTML = `<h2 class="text-sm font-bold text-white">Pendaftaran Recovery Pack</h2><p class="text-[11px] text-slate-400 mt-0.5">Isi detail target recovery equity untuk pendampingan strategi.</p>`;
+        recBox.classList.remove('hidden');
+        document.getElementById('input-recovery-equity').required = true;
+        document.getElementById('input-recovery-capital').required = true;
+        submitSpan.textContent = 'Daftar Recovery Pack';
+      } else {
+        badge.textContent = 'COMPOUNDING PACK • $50 BLN 1';
+        badge.className = 'px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-dfx-gold/20 text-dfx-gold border border-dfx-gold/40';
+        subtitle.innerHTML = `<h2 class="text-sm font-bold text-white">Pendaftaran Compounding Pack</h2><p class="text-[11px] text-slate-400 mt-0.5">Lengkapi kesiapan modal untuk rencana compounding terstruktur.</p>`;
+        compBox.classList.remove('hidden');
+        document.getElementById('input-compounding-capital').required = true;
+        submitSpan.textContent = 'Daftar Compounding Pack';
+      }
     }
 
     function switchAuthTab(mode) {
@@ -2278,31 +2486,63 @@
       const demoBtn = document.getElementById('tab-demo-btn');
       const realBtn = document.getElementById('tab-real-btn');
       const subtitle = document.getElementById('auth-subtitle');
-      const brokerField = document.getElementById('broker-field');
+      const packagesBox = document.getElementById('vip-packages-container');
+      const authForm = document.getElementById('auth-form');
       const submitBtn = document.getElementById('auth-submit-btn');
+
       if (mode === 'demo') {
         demoBtn.className = 'py-2 px-2 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-dfx-navy to-dfx-blue text-white border border-dfx-gold/30 shadow-md';
         realBtn.className = 'py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all';
         subtitle.innerHTML = `<h2 class="text-sm font-bold text-white">Akses Journal Gratis DjakartaFX &amp; Chart Real-Time</h2><p class="text-[11px] text-slate-400 mt-0.5">Coba fitur lengkap DjakartaFX dengan fitur VIP Member</p>`;
-        brokerField.classList.add('hidden');
+        packagesBox.classList.add('hidden');
+        authForm.classList.remove('hidden');
+        document.getElementById('vip-selected-header').classList.add('hidden');
+        document.getElementById('vip-recovery-fields').classList.add('hidden');
+        document.getElementById('vip-compounding-fields').classList.add('hidden');
+        document.getElementById('vip-extra-fields').classList.add('hidden');
+        document.getElementById('vip-password-field').classList.add('hidden');
+        document.getElementById('input-city').required = false;
+        document.getElementById('input-vip-password').required = false;
+        document.getElementById('input-recovery-equity').required = false;
+        document.getElementById('input-recovery-capital').required = false;
+        document.getElementById('input-compounding-capital').required = false;
         submitBtn.querySelector('span').textContent = 'Mulai Uji Coba Demo';
       } else {
         realBtn.className = 'py-2 px-2 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-dfx-red to-dfx-crimson text-white border border-dfx-gold/30 shadow-md';
         demoBtn.className = 'py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all';
-        subtitle.innerHTML = `<h2 class="text-sm font-bold text-white">Pendaftaran Member VIP DjakartaFX</h2><p class="text-[11px] text-slate-400 mt-0.5">Terhubung langsung dengan layanan PT. Mahadana Asta Berjangka.</p>`;
-        brokerField.classList.remove('hidden');
-        submitBtn.querySelector('span').textContent = 'Daftar & Masuk Aplikasi';
+        backToVipPackages();
       }
     }
 
     function handleAuthSubmit(e) {
       e.preventDefault();
+      const nameVal = document.getElementById('input-name').value.trim() || 'Trader DjakartaFX';
+      const waVal = document.getElementById('input-wa').value.trim() || '0812-0000-0000';
+      const emailVal = document.getElementById('input-email').value.trim() || 'member@djakartafx.co.id';
+      const passVal = document.getElementById('input-vip-password')?.value.trim() || '';
+
       currentUser = {
-        name: document.getElementById('input-name').value.trim() || 'Trader DjakartaFX',
-        wa: document.getElementById('input-wa').value.trim() || '0812-0000-0000',
-        email: document.getElementById('input-email').value.trim() || 'member@djakartafx.co.id',
-        type: authMode === 'demo' ? 'DEMO' : 'VIP MEMBER'
+        name: nameVal,
+        wa: waVal,
+        email: emailVal,
+        type: authMode === 'demo' ? 'DEMO' : 'VIP MEMBER',
+        pack: authMode === 'demo' ? '' : (selectedVipPackKey || 'starter').toUpperCase()
       };
+
+      // Save newly registered VIP member into Master Admin's membersData list
+      if (authMode === 'real') {
+        membersData.unshift({
+          name: `${nameVal} (${currentUser.pack})`,
+          email: emailVal,
+          wa: waVal,
+          password: passVal || 'vip2026',
+          tier: 'VIP MEMBER',
+          status: 'Aktif'
+        });
+        saveCmsState();
+        showToast(`Pendaftaran ${currentUser.pack} Pack berhasil!`);
+      }
+
       launchMainApp();
     }
 
