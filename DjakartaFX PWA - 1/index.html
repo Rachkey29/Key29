@@ -280,9 +280,7 @@
       font-size: 10px;
     }
 
-    /* ===================================================================== */
-    /* SEASONAL THEME: NATAL & TAHUN BARU (AUTO-DETECTED)                    */
-    /* ===================================================================== */
+    /* SEASONAL THEME: NATAL & TAHUN BARU (AUTO-DETECTED) */
     body.season-xmas-newyear {
       --accent-primary: #1D63B8;
       --accent-secondary: #C81E2B;
@@ -327,9 +325,7 @@
     <!-- Subtle Seasonal Snow Overlay (Active during Natal & Tahun Baru) -->
     <div id="seasonal-snow-layer" class="pointer-events-none absolute inset-0 z-0 overflow-hidden hidden"></div>
 
-    <!-- ===================================================================== -->
-    <!-- 0. LOADING OPENING SCENE (CINEMATIC INTRO SPLASH)                     -->
-    <!-- ===================================================================== -->
+    <!-- 0. LOADING OPENING SCENE -->
     <div id="opening-loader" class="absolute inset-0 z-[60] bg-[#05070B] bg-trading-grid flex flex-col items-center justify-between px-6 py-10 transition-opacity duration-700 ease-out">
       <div class="pointer-events-none absolute -top-20 -left-20 w-64 h-64 rounded-full bg-dfx-navy/40 blur-3xl animate-glow"></div>
       <div class="pointer-events-none absolute -bottom-20 -right-20 w-64 h-64 rounded-full bg-dfx-red/30 blur-3xl animate-glow" style="animation-delay: 1s;"></div>
@@ -389,9 +385,7 @@
       </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- 1. SPLASH & ONBOARDING SCREEN (EXACT DJAKARTAFX LOGO + DEMO / VIP)    -->
-    <!-- ===================================================================== -->
+    <!-- 1. SPLASH & ONBOARDING SCREEN -->
     <div id="splash-screen" class="absolute inset-0 z-40 bg-[#05070B]/75 bg-trading-grid flex flex-col justify-between overflow-y-auto no-scrollbar px-4 sm:px-5 safe-top safe-bottom transition-opacity duration-500">
       <div class="pointer-events-none absolute -top-16 -left-16 w-60 h-60 rounded-full bg-dfx-navy/35 blur-3xl animate-glow"></div>
       <div class="pointer-events-none absolute top-28 -right-16 w-60 h-60 rounded-full bg-dfx-red/25 blur-3xl animate-glow" style="animation-delay: 1.5s;"></div>
@@ -458,7 +452,6 @@
 
         <!-- Step 1 VIP: Pilihan Paket -->
         <div id="vip-packages-container" class="hidden space-y-2.5 max-h-[54dvh] overflow-y-auto no-scrollbar pr-0.5">
-          <!-- Starter Pack -->
           <div class="rounded-2xl bg-white text-slate-900 p-3.5 border border-slate-200 shadow-lg space-y-2.5">
             <div>
               <span class="text-[9px] font-extrabold uppercase tracking-wider text-dfx-blue block">Untuk Pemula &amp; Harian</span>
@@ -480,7 +473,6 @@
             </button>
           </div>
 
-          <!-- Recovery Pack -->
           <div class="relative rounded-2xl bg-[#070B14] text-white p-3.5 border border-dfx-red/80 shadow-[0_10px_28px_rgba(217,30,42,0.22)] space-y-2.5 mt-3">
             <span class="absolute -top-2.5 right-3 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-dfx-blue to-dfx-red text-white text-[8px] font-black uppercase tracking-wider shadow">Most Popular</span>
             <div>
@@ -503,7 +495,6 @@
             </button>
           </div>
 
-          <!-- Compounding Pack -->
           <div class="rounded-2xl bg-white text-slate-900 p-3.5 border border-slate-200 shadow-lg space-y-2.5">
             <div>
               <span class="text-[9px] font-extrabold uppercase tracking-wider text-dfx-blue block">Untuk Pertumbuhan Konsisten</span>
@@ -681,9 +672,7 @@
       </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- 2. MAIN APPLICATION WORKSPACE                                         -->
-    <!-- ===================================================================== -->
+    <!-- 2. MAIN APPLICATION WORKSPACE -->
     <div id="main-app" class="hidden relative z-10 flex-1 flex flex-col h-full overflow-hidden bg-transparent">
 
       <header class="px-3.5 sm:px-4 safe-top pb-2.5 bg-dfx-surface/95 backdrop-blur-md border-b border-slate-800/80 flex items-center justify-between shrink-0 z-20">
@@ -1186,7 +1175,6 @@
             </div>
           </div>
 
-          <!-- Horizontal Scrollable News Category Filter Bar -->
           <div class="flex items-center gap-1.5">
             <button type="button" onclick="scrollStripBy('news-topic-strip', -160)" class="w-7 h-8 rounded-xl bg-dfx-surface border border-slate-800 text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold shrink-0">&lsaquo;</button>
             <div id="news-topic-strip" class="h-scroll-track flex-1 flex gap-1.5 overflow-x-auto no-scrollbar">
@@ -1299,34 +1287,21 @@
                 <button type="button" onclick="scrollStripBy('ebook-shelf-strip', 220)" class="w-6 h-6 rounded-lg bg-dfx-surface border border-slate-800 text-slate-300 hover:text-white flex items-center justify-center text-xs font-bold">&rsaquo;</button>
               </div>
             </div>
-            <div id="ebook-shelf-strip" class="h-scroll-track flex gap-3 overflow-x-auto no-scrollbar pb-1">
-              <button type="button" onclick="openEbookReader(0)" class="min-w-[235px] max-w-[235px] shrink-0 text-left rounded-2xl bg-gradient-to-br from-[#0E2447] via-[#0B1220] to-[#1A0D13] border border-dfx-gold/40 p-3.5 shadow-lg hover:border-dfx-gold transition-all active:scale-[0.98]">
-                <span class="px-2 py-0.5 rounded bg-dfx-navy/80 border border-dfx-gold/30 text-dfx-gold text-[8.5px] font-extrabold">SLOT 01 • 12 BAB</span>
-                <h4 class="text-xs font-black text-white mt-2 leading-snug">Panduan XAUUSD &amp; Forex Pemula</h4>
-                <p class="text-[10px] text-slate-400 mt-1 line-clamp-2">Dasar sesi pasar, manajemen risiko, candlestick SMC &amp; psikologi.</p>
-                <span class="mt-2.5 inline-flex items-center gap-1 text-[10px] font-bold text-dfx-gold">Baca E-Book &rsaquo;</span>
-              </button>
-              <button type="button" onclick="openEbookReader(1)" class="min-w-[235px] max-w-[235px] shrink-0 text-left rounded-2xl bg-gradient-to-br from-[#2B0C14] via-[#120D18] to-[#0B1528] border border-dfx-red/40 p-3.5 shadow-lg hover:border-dfx-gold transition-all active:scale-[0.98]">
-                <span class="px-2 py-0.5 rounded bg-dfx-red/25 border border-dfx-red/40 text-dfx-crimson text-[8.5px] font-extrabold">SLOT 02 • LANJUTAN</span>
-                <h4 class="text-xs font-black text-white mt-2 leading-snug">Strategi Pending Order &amp; Likuiditas</h4>
-                <p class="text-[10px] text-slate-400 mt-1 line-clamp-2">Validasi Buy/Sell Limit M15–H1 serta manajemen partial profit.</p>
-                <span class="mt-2.5 inline-flex items-center gap-1 text-[10px] font-bold text-dfx-gold">Baca E-Book &rsaquo;</span>
-              </button>
-            </div>
+            <div id="ebook-shelf-strip" class="h-scroll-track flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
           </div>
 
           <div class="grid grid-cols-3 gap-2">
             <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-2.5 text-center">
               <span class="text-[9px] text-slate-400 block">Win Rate</span>
-              <span class="text-sm font-mono font-black text-emerald-400">84.5%</span>
+              <span id="jrn-stat-winrate" class="text-sm font-mono font-black text-emerald-400">-</span>
             </div>
             <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-2.5 text-center">
               <span class="text-[9px] text-slate-400 block">Net Pips</span>
-              <span class="text-sm font-mono font-black text-dfx-gold">+285</span>
+              <span id="jrn-stat-netpips" class="text-sm font-mono font-black text-dfx-gold">-</span>
             </div>
             <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-2.5 text-center">
               <span class="text-[9px] text-slate-400 block">Input</span>
-              <span class="text-sm font-mono font-black text-dfx-cyan">Harian</span>
+              <span id="jrn-stat-input" class="text-sm font-mono font-black text-dfx-cyan">-</span>
             </div>
           </div>
 
@@ -1674,9 +1649,7 @@
       </nav>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- 3. MASTER ADMIN APP MODE                                              -->
-    <!-- ===================================================================== -->
+    <!-- 3. MASTER ADMIN APP MODE -->
     <div id="master-admin-app" class="hidden relative z-10 flex-1 flex flex-col h-full overflow-hidden bg-[#0A080C]">
       <header class="px-3.5 safe-top pb-2.5 bg-gradient-to-r from-[#211508] via-[#130D0B] to-[#240B12] border-b border-dfx-gold/40 flex items-center justify-between shrink-0 z-20">
         <div class="flex items-center gap-2.5">
@@ -1783,6 +1756,34 @@
           <div id="admin-journals-list" class="space-y-2"></div>
         </section>
 
+        <section id="admin-view-ebooks" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-black text-white">Kelola Slot E-Book</h2>
+              <p class="text-[10px] text-slate-400">Tambah, edit, atau hapus modul E-Book di tab Journal</p>
+            </div>
+            <button type="button" onclick="resetAdminEbookForm()" class="px-2.5 py-1 rounded-lg bg-white/10 text-[10px] font-semibold text-slate-200">+ Baru</button>
+          </div>
+          <form id="admin-ebook-form" onsubmit="saveAdminEbook(event)" class="bg-[#141016] border border-dfx-gold/35 rounded-2xl p-3 space-y-2.5">
+            <input type="hidden" id="adm-eb-idx" value="-1" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="adm-eb-badge" type="text" required placeholder="Label (SLOT 03 • BARU)" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white focus:outline-none focus:border-dfx-gold" />
+              <select id="adm-eb-theme" class="px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white focus:outline-none focus:border-dfx-gold">
+                <option value="blue">Tema Biru-Emas</option>
+                <option value="red">Tema Merah-Emas</option>
+              </select>
+            </div>
+            <input id="adm-eb-title" type="text" required placeholder="Judul E-Book" class="w-full px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white focus:outline-none focus:border-dfx-gold" />
+            <input id="adm-eb-desc" type="text" required placeholder="Ringkasan singkat (tampil di kartu slot)" class="w-full px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white focus:outline-none focus:border-dfx-gold" />
+            <div>
+              <label class="block text-[9.5px] text-slate-400 mb-1">Isi Bab (1 baris per bab, format: <b>Judul Bab | Isi materi</b>)</label>
+              <textarea id="adm-eb-chapters" rows="4" required placeholder="Bab 1: Dasar Analisa | Tulis penjelasan bab di sini...&#10;Bab 2: Eksekusi | Tulis penjelasan bab kedua..." class="w-full px-2.5 py-2 rounded-xl bg-dfx-black border border-slate-800 text-xs text-white focus:outline-none focus:border-dfx-gold"></textarea>
+            </div>
+            <button type="submit" id="adm-eb-submit-btn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-dfx-gold to-amber-600 text-black font-black text-xs uppercase tracking-wide">Simpan E-Book</button>
+          </form>
+          <div id="admin-ebooks-list" class="space-y-2"></div>
+        </section>
+
         <section id="admin-view-members" class="hidden space-y-3">
           <div class="flex items-center justify-between">
             <div>
@@ -1873,34 +1874,36 @@
       </main>
 
       <nav class="relative shrink-0 bg-[#140E12]/95 backdrop-blur-xl border-t border-dfx-gold/35 px-2 pt-1.5 safe-bottom z-30">
-        <div class="grid grid-cols-5 items-center">
+        <div class="grid grid-cols-6 items-center">
           <button type="button" data-admin-nav="signals" onclick="switchAdminTab('signals')" class="admin-nav-btn flex flex-col items-center gap-0.5 py-1.5 text-dfx-gold">
             <span class="text-base leading-none">⚡</span>
-            <span class="text-[9.5px] font-bold">Signal</span>
+            <span class="text-[9px] font-bold">Signal</span>
           </button>
           <button type="button" data-admin-nav="journal" onclick="switchAdminTab('journal')" class="admin-nav-btn flex flex-col items-center gap-0.5 py-1.5 text-slate-400">
             <span class="text-base leading-none">📒</span>
-            <span class="text-[9.5px] font-semibold">Journal</span>
+            <span class="text-[9px] font-semibold">Journal</span>
+          </button>
+          <button type="button" data-admin-nav="ebooks" onclick="switchAdminTab('ebooks')" class="admin-nav-btn flex flex-col items-center gap-0.5 py-1.5 text-slate-400">
+            <span class="text-base leading-none">📚</span>
+            <span class="text-[9px] font-semibold">E-Book</span>
           </button>
           <button type="button" data-admin-nav="educators" onclick="switchAdminTab('educators')" class="admin-nav-btn flex flex-col items-center gap-0.5 py-1.5 text-slate-400">
             <span class="text-base leading-none">🎓</span>
-            <span class="text-[9.5px] font-semibold">Educator</span>
+            <span class="text-[9px] font-semibold">Educator</span>
           </button>
           <button type="button" data-admin-nav="members" onclick="switchAdminTab('members')" class="admin-nav-btn flex flex-col items-center gap-0.5 py-1.5 text-slate-400">
             <span class="text-base leading-none">👥</span>
-            <span class="text-[9.5px] font-semibold">Members</span>
+            <span class="text-[9px] font-semibold">Members</span>
           </button>
           <button type="button" data-admin-nav="events" onclick="switchAdminTab('events')" class="admin-nav-btn flex flex-col items-center gap-0.5 py-1.5 text-slate-400">
             <span class="text-base leading-none">📅</span>
-            <span class="text-[9.5px] font-semibold">Event</span>
+            <span class="text-[9px] font-semibold">Event</span>
           </button>
         </div>
       </nav>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- 4. EDUCATOR PANEL APP MODE                                            -->
-    <!-- ===================================================================== -->
+    <!-- 4. EDUCATOR PANEL APP MODE -->
     <div id="educator-panel-app" class="hidden relative z-10 flex-1 flex flex-col h-full overflow-hidden bg-[#060E10]">
       <header class="px-3.5 safe-top pb-2.5 bg-gradient-to-r from-[#072226] via-[#0B1620] to-[#0E2447] border-b border-emerald-500/40 flex items-center justify-between shrink-0 z-20">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -2227,16 +2230,23 @@
     let syncedDisplayPair = 'XAUUSD';
     let syncedDescription = 'Gold Spot vs US Dollar';
 
-    function renderHomeLiveChart() {
+    function renderHomeLiveChart(retryCount = 0) {
       const container = document.getElementById('tv-home-chart');
       if (!container) return;
-      container.innerHTML = '';
+      const homeView = document.getElementById('view-home');
+      if (homeView && homeView.classList.contains('hidden')) return;
       if (typeof TradingView === 'undefined' || !TradingView.widget) {
-        container.innerHTML = '<div class="w-full h-full flex items-center justify-center text-[11px] text-slate-400">Memuat chart TradingView...</div>';
+        if (retryCount < 10) {
+          container.innerHTML = '<div class="w-full h-full flex items-center justify-center text-[11px] text-slate-400">Memuat chart TradingView...</div>';
+          setTimeout(() => renderHomeLiveChart(retryCount + 1), 400);
+        }
         return;
       }
+      container.innerHTML = '';
       new TradingView.widget({
-        autosize: true,
+        width: '100%',
+        height: 260,
+        autosize: false,
         symbol: 'OANDA:XAUUSD',
         interval: '15',
         timezone: 'Asia/Jakarta',
@@ -2252,7 +2262,7 @@
       });
     }
 
-    function renderFullTradingViewWidget() {
+    function renderFullTradingViewWidget(retryCount = 0) {
       const container = document.getElementById('tv-full-chart');
       if (!container) return;
       const symLabel = document.getElementById('sync-symbol-label');
@@ -2262,13 +2272,18 @@
       if (tfBadge) tfBadge.textContent = syncedTfLabel;
       if (feedDesc) feedDesc.textContent = `${syncedDescription} • Real-Time Sync`;
 
-      container.innerHTML = '';
       if (typeof TradingView === 'undefined' || !TradingView.widget) {
-        container.innerHTML = '<div class="w-full h-full flex items-center justify-center text-[11px] text-slate-400">Memuat chart TradingView...</div>';
+        if (retryCount < 10) {
+          container.innerHTML = '<div class="w-full h-full flex items-center justify-center text-[11px] text-slate-400">Memuat chart TradingView...</div>';
+          setTimeout(() => renderFullTradingViewWidget(retryCount + 1), 400);
+        }
         return;
       }
+      container.innerHTML = '';
       new TradingView.widget({
-        autosize: true,
+        width: '100%',
+        height: 360,
+        autosize: false,
         symbol: syncedSymbol,
         interval: syncedInterval,
         timezone: 'Asia/Jakarta',
@@ -2324,7 +2339,9 @@
     const ebooksData = [
       {
         badge: 'SLOT 01 • 12 BAB',
+        theme: 'blue',
         title: 'Panduan XAUUSD & Forex Pemula',
+        desc: 'Dasar sesi pasar, manajemen risiko, candlestick SMC & psikologi.',
         chapters: [
           { heading: 'Bab 1: Mengenal Sesi Pasar', body: 'Pergerakan XAUUSD paling aktif saat sesi London dan Amerika (19:00–23:00 WIB).' },
           { heading: 'Bab 2: Manajemen Risiko 1–2%', body: 'Selalu hitung ukuran lot berdasarkan jarak Stop Loss agar modal tetap terjaga.' }
@@ -2332,7 +2349,9 @@
       },
       {
         badge: 'SLOT 02 • LANJUTAN',
+        theme: 'red',
         title: 'Strategi Pending Order & Likuiditas',
+        desc: 'Validasi Buy/Sell Limit M15–H1 serta manajemen partial profit.',
         chapters: [
           { heading: 'Bab 1: Validasi Zona Demand & Supply', body: 'Gunakan konfirmasi struktur M15–H1 sebelum memasang Buy/Sell Limit.' },
           { heading: 'Bab 2: Partial Profit & Trailing SL', body: 'Amankan sebagian keuntungan di TP1 dan geser SL ke Break Even.' }
@@ -2375,7 +2394,6 @@
     ];
 
     let currentNewsTopic = 'ALL';
-    let isRealtimeNewsConnected = false;
     let liveCalendarLoaded = false;
     let liveCalendarFeed = [];
     let liveNewsFeed = [
@@ -2402,7 +2420,6 @@
         const data = await res.json();
         if (data && data.ok) {
           if (Array.isArray(data.items) && data.items.length > 0) {
-            isRealtimeNewsConnected = true;
             liveNewsFeed = data.items;
             const liveClock = document.getElementById('news-live-clock');
             if (liveClock) {
@@ -2604,14 +2621,14 @@
 
     function toggleRolePasswordVisibility() {
       const passInput = document.getElementById('role-login-password');
-      const eyeOn = document.getElementById('role-eye-icon');
+      const eyeOpen = document.getElementById('role-eye-icon');
       const eyeOff = document.getElementById('role-eye-off-icon');
       if (!passInput) return;
-      const show = passInput.type === 'password';
-      passInput.type = show ? 'text' : 'password';
-      if (eyeOn && eyeOff) {
-        eyeOn.classList.toggle('hidden', show);
-        eyeOff.classList.toggle('hidden', !show);
+      const isHidden = passInput.type === 'password';
+      passInput.type = isHidden ? 'text' : 'password';
+      if (eyeOpen && eyeOff) {
+        eyeOpen.classList.toggle('hidden', isHidden);
+        eyeOff.classList.toggle('hidden', !isHidden);
       }
     }
 
@@ -2619,77 +2636,82 @@
       e.preventDefault();
       const nameVal = document.getElementById('role-login-name').value.trim();
       const passVal = document.getElementById('role-login-password').value.trim();
-      const shouldRemember = !!document.getElementById('role-login-remember')?.checked;
-
-      const saveRemembered = (mode) => {
-        try {
-          const store = JSON.parse(localStorage.getItem(ROLE_REMEMBER_KEY) || '{}');
-          if (shouldRemember) {
-            store[mode] = { name: nameVal, password: passVal };
-          } else {
-            delete store[mode];
-          }
-          localStorage.setItem(ROLE_REMEMBER_KEY, JSON.stringify(store));
-        } catch (err) {}
-      };
+      const rememberChecked = !!document.getElementById('role-login-remember')?.checked;
 
       if (roleLoginMode === 'admin') {
         if (nameVal.toLowerCase() === 'admin' && passVal === 'djakartafx27@') {
-          saveRemembered('admin');
+          try {
+            const store = JSON.parse(localStorage.getItem(ROLE_REMEMBER_KEY) || '{}');
+            if (rememberChecked) {
+              store.admin = { name: nameVal, password: passVal };
+            } else {
+              delete store.admin;
+            }
+            localStorage.setItem(ROLE_REMEMBER_KEY, JSON.stringify(store));
+          } catch (err) {}
           closeRoleLoginModal();
-          enterMasterAdminApp();
+          enterMasterAdminMode();
           return;
         }
-        showToast('Nama atau password Master Admin salah!');
+        showToast('Nama atau Password salah.');
         return;
       }
 
-      const foundEd = educatorsData.find(ed =>
+      const found = educatorsData.find(ed =>
         (ed.username.toLowerCase() === nameVal.toLowerCase() || ed.name.toLowerCase() === nameVal.toLowerCase()) &&
         ed.password === passVal
       );
-      if (foundEd) {
-        saveRemembered('educator');
-        closeRoleLoginModal();
-        enterEducatorPanelApp(foundEd.id);
+      if (!found) {
+        showToast('Nama atau Password salah.');
         return;
       }
-      showToast('Akun atau password Educator tidak cocok!');
+      try {
+        const store = JSON.parse(localStorage.getItem(ROLE_REMEMBER_KEY) || '{}');
+        if (rememberChecked) {
+          store.educator = { name: nameVal, password: passVal };
+        } else {
+          delete store.educator;
+        }
+        localStorage.setItem(ROLE_REMEMBER_KEY, JSON.stringify(store));
+      } catch (err) {}
+      closeRoleLoginModal();
+      enterEducatorMode(found);
     }
 
-    function enterMasterAdminApp() {
+    function enterMasterAdminMode() {
       currentRole = 'admin';
+      currentUser.type = 'ADMIN';
       document.getElementById('splash-screen')?.classList.add('hidden');
       document.getElementById('main-app')?.classList.add('hidden');
       document.getElementById('educator-panel-app')?.classList.add('hidden');
       document.getElementById('master-admin-app')?.classList.remove('hidden');
       switchAdminTab('signals');
-      showToast('Mode Master Admin aktif!');
+      showToast('Selamat datang di Master Admin App!');
     }
 
-    function enterEducatorPanelApp(educatorId) {
+    function enterEducatorMode(educator) {
       currentRole = 'educator';
-      currentEducatorSession = educatorsData.find(e => e.id === educatorId) || educatorsData[0];
-      const headerName = document.getElementById('ed-panel-header-name');
-      if (headerName) headerName.textContent = currentEducatorSession.name;
+      currentEducatorSession = educator;
+      currentUser.type = 'EDUCATOR';
       document.getElementById('splash-screen')?.classList.add('hidden');
       document.getElementById('main-app')?.classList.add('hidden');
       document.getElementById('master-admin-app')?.classList.add('hidden');
       document.getElementById('educator-panel-app')?.classList.remove('hidden');
+      document.getElementById('ed-panel-header-name').textContent = educator.name;
+      loadEducatorProfileForm();
+      renderEducatorAnalysesPanel();
+      renderEducatorTradesPanel();
       switchEducatorTab('analisa');
-      showToast(`Selamat datang, ${currentEducatorSession.name}!`);
+      showToast(`Login berhasil: ${educator.name}`);
     }
 
     function previewMainAppFromRole() {
-      currentUser = {
-        name: currentRole === 'admin' ? 'Master Admin' : (currentEducatorSession?.name || 'Educator DFX'),
-        wa: '-',
-        email: currentRole === 'admin' ? 'admin@djakartafx.co.id' : 'educator@djakartafx.co.id',
-        type: 'VIP MEMBER'
-      };
       document.getElementById('master-admin-app')?.classList.add('hidden');
       document.getElementById('educator-panel-app')?.classList.add('hidden');
-      enterMainApp();
+      document.getElementById('main-app')?.classList.remove('hidden');
+      applyAccessLocks();
+      switchTab('home');
+      showToast('Pratinjau aplikasi utama (Akses Penuh).');
     }
 
     function exitRoleMode() {
@@ -2697,11 +2719,16 @@
       currentEducatorSession = null;
       document.getElementById('master-admin-app')?.classList.add('hidden');
       document.getElementById('educator-panel-app')?.classList.add('hidden');
-      logoutToSplash();
+      document.getElementById('main-app')?.classList.add('hidden');
+      const splash = document.getElementById('splash-screen');
+      if (splash) {
+        splash.classList.remove('hidden', 'opacity-0');
+      }
+      showToast('Keluar dari panel.');
     }
 
     function switchAdminTab(tab) {
-      ['signals', 'journal', 'educators', 'members', 'events'].forEach(t => {
+      ['signals', 'journal', 'ebooks', 'educators', 'members', 'events'].forEach(t => {
         document.getElementById(`admin-view-${t}`)?.classList.toggle('hidden', t !== tab);
       });
       document.querySelectorAll('.admin-nav-btn').forEach(btn => {
@@ -2712,6 +2739,7 @@
       });
       if (tab === 'signals') renderAdminSignals();
       if (tab === 'journal') renderAdminJournals();
+      if (tab === 'ebooks') renderAdminEbooks();
       if (tab === 'educators') renderAdminEducators();
       if (tab === 'members') renderAdminMembers();
       if (tab === 'events') renderAdminEvents();
@@ -2725,10 +2753,10 @@
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="text-xs font-black text-white">${s.pair}</span>
-              <span class="px-1.5 py-0.5 rounded bg-dfx-blue/25 text-dfx-cyan text-[8.5px] font-bold">${s.action}</span>
-              <span class="text-[9px] font-mono text-dfx-gold">${s.status}</span>
+              <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-dfx-gold">${s.action}</span>
+              <span class="text-[9px] font-bold text-emerald-400">${s.status}</span>
             </div>
-            <p class="text-[9.5px] font-mono text-slate-400 mt-0.5">E:${s.entry} • SL:${s.sl} • TP:${s.tp1}/${s.tp2}</p>
+            <p class="text-[10px] font-mono text-slate-400 mt-0.5">E:${s.entry} • SL:${s.sl} • TP1:${s.tp1}</p>
           </div>
           <div class="flex items-center gap-1 shrink-0">
             <button type="button" onclick="editAdminSignal(${idx})" class="px-2 py-1 rounded-lg bg-dfx-gold/20 text-dfx-gold text-[10px] font-bold">Edit</button>
@@ -2738,7 +2766,7 @@
       `).join('');
     }
     function resetAdminSignalForm() {
-      document.getElementById('admin-signal-form').reset();
+      document.getElementById('admin-signal-form')?.reset();
       document.getElementById('adm-sig-idx').value = '-1';
       document.getElementById('adm-sig-submit-btn').textContent = 'Simpan Signal';
     }
@@ -2768,22 +2796,22 @@
         tp1: document.getElementById('adm-sig-tp1').value.trim(),
         tp2: document.getElementById('adm-sig-tp2').value.trim(),
         status: document.getElementById('adm-sig-status').value,
-        pipsLabel: document.getElementById('adm-sig-pips').value.trim() || 'RUNNING',
-        confidence: document.getElementById('adm-sig-conf').value.trim() || '88%',
+        pipsLabel: document.getElementById('adm-sig-pips').value.trim() || 'ACTIVE',
+        confidence: document.getElementById('adm-sig-conf').value.trim() || '90%',
         time: 'Baru saja'
       };
       if (idx >= 0) signalsData[idx] = item; else signalsData.unshift(item);
       resetAdminSignalForm();
       renderAdminSignals();
-      renderSignals('ALL');
       renderHomeRunningSignals();
-      showToast('Signal berhasil disimpan & tersinkron!');
+      renderSignals('ALL');
+      showToast('Signal berhasil disimpan & disinkronkan!');
     }
     function deleteAdminSignal(idx) {
       signalsData.splice(idx, 1);
       renderAdminSignals();
-      renderSignals('ALL');
       renderHomeRunningSignals();
+      renderSignals('ALL');
       showToast('Signal dihapus.');
     }
 
@@ -2795,10 +2823,10 @@
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="text-xs font-black text-white">${j.pair}</span>
-              <span class="text-[9px] font-bold text-dfx-cyan">${j.direction}</span>
-              <span class="text-[9px] font-mono text-emerald-400">${j.resultText}</span>
+              <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-dfx-cyan">${j.direction}</span>
+              <span class="text-[9px] font-bold text-dfx-gold">${j.resultText}</span>
             </div>
-            <p class="text-[9.5px] text-slate-400 truncate">${j.setupTag} • ${j.entryZone}</p>
+            <p class="text-[10px] text-slate-400 truncate mt-0.5">${j.setupTag} • ${j.masterNote}</p>
           </div>
           <div class="flex items-center gap-1 shrink-0">
             <button type="button" onclick="editAdminJournal(${idx})" class="px-2 py-1 rounded-lg bg-dfx-gold/20 text-dfx-gold text-[10px] font-bold">Edit</button>
@@ -2808,7 +2836,7 @@
       `).join('');
     }
     function resetAdminJournalForm() {
-      document.getElementById('admin-journal-form').reset();
+      document.getElementById('admin-journal-form')?.reset();
       document.getElementById('adm-jrn-idx').value = '-1';
       document.getElementById('adm-jrn-submit-btn').textContent = 'Simpan Journal';
     }
@@ -2819,14 +2847,14 @@
       document.getElementById('adm-jrn-pair').value = j.pair;
       document.getElementById('adm-jrn-dir').value = j.direction;
       document.getElementById('adm-jrn-group').value = j.dayGroup;
-      document.getElementById('adm-jrn-tag').value = j.setupTag || '';
+      document.getElementById('adm-jrn-tag').value = j.setupTag;
       document.getElementById('adm-jrn-entry').value = j.entryZone;
       document.getElementById('adm-jrn-sl').value = j.sl;
       document.getElementById('adm-jrn-tp1').value = j.tp1;
       document.getElementById('adm-jrn-tp2').value = j.tp2;
       document.getElementById('adm-jrn-res-type').value = j.resultType;
       document.getElementById('adm-jrn-res-text').value = j.resultText;
-      document.getElementById('adm-jrn-note').value = j.masterNote || '';
+      document.getElementById('adm-jrn-note').value = j.masterNote;
       document.getElementById('adm-jrn-submit-btn').textContent = 'Update Journal';
     }
     function saveAdminJournal(e) {
@@ -2834,17 +2862,17 @@
       const idx = parseInt(document.getElementById('adm-jrn-idx').value, 10);
       const item = {
         dayGroup: document.getElementById('adm-jrn-group').value,
-        dateWib: 'Update Admin • WIB',
+        dateWib: 'Update Admin • ' + new Date().toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' }) + ' WIB',
         pair: document.getElementById('adm-jrn-pair').value.trim().toUpperCase(),
         direction: document.getElementById('adm-jrn-dir').value,
-        setupTag: document.getElementById('adm-jrn-tag').value.trim() || 'Intraday Setup',
+        setupTag: document.getElementById('adm-jrn-tag').value.trim() || 'Setup DFX',
         entryZone: document.getElementById('adm-jrn-entry').value.trim(),
         sl: document.getElementById('adm-jrn-sl').value.trim(),
         tp1: document.getElementById('adm-jrn-tp1').value.trim(),
         tp2: document.getElementById('adm-jrn-tp2').value.trim(),
         resultType: document.getElementById('adm-jrn-res-type').value,
         resultText: document.getElementById('adm-jrn-res-text').value.trim(),
-        masterNote: document.getElementById('adm-jrn-note').value.trim()
+        masterNote: document.getElementById('adm-jrn-note').value.trim() || '-'
       };
       if (idx >= 0) masterJournalData[idx] = item; else masterJournalData.unshift(item);
       resetAdminJournalForm();
@@ -2859,17 +2887,149 @@
       showToast('Journal dihapus.');
     }
 
+    function renderAdminEbooks() {
+      const el = document.getElementById('admin-ebooks-list');
+      if (!el) return;
+      if (ebooksData.length === 0) {
+        el.innerHTML = '<div class="rounded-xl bg-[#141016] border border-slate-800 p-3 text-center text-[11px] text-slate-400">Belum ada slot E-Book.</div>';
+        return;
+      }
+      el.innerHTML = ebooksData.map((eb, idx) => `
+        <div class="bg-[#141016] border border-slate-800 rounded-xl p-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span class="text-[9px] font-bold text-dfx-gold block">${eb.badge}</span>
+            <p class="text-xs font-black text-white truncate">${eb.title}</p>
+            <p class="text-[9.5px] text-slate-400 truncate">${(eb.chapters || []).length} bab</p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="editAdminEbook(${idx})" class="px-2 py-1 rounded-lg bg-dfx-gold/20 text-dfx-gold text-[10px] font-bold">Edit</button>
+            <button type="button" onclick="deleteAdminEbook(${idx})" class="px-2 py-1 rounded-lg bg-dfx-red/20 text-dfx-crimson text-[10px] font-bold">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function resetAdminEbookForm() {
+      document.getElementById('admin-ebook-form')?.reset();
+      document.getElementById('adm-eb-idx').value = '-1';
+      document.getElementById('adm-eb-submit-btn').textContent = 'Simpan E-Book';
+    }
+    function editAdminEbook(idx) {
+      const eb = ebooksData[idx];
+      if (!eb) return;
+      document.getElementById('adm-eb-idx').value = idx;
+      document.getElementById('adm-eb-badge').value = eb.badge || '';
+      document.getElementById('adm-eb-theme').value = eb.theme || 'blue';
+      document.getElementById('adm-eb-title').value = eb.title || '';
+      document.getElementById('adm-eb-desc').value = eb.desc || '';
+      document.getElementById('adm-eb-chapters').value = (eb.chapters || [])
+        .map(ch => `${ch.heading} | ${ch.body}`)
+        .join('\n');
+      document.getElementById('adm-eb-submit-btn').textContent = 'Update E-Book';
+    }
+    function saveAdminEbook(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('adm-eb-idx').value, 10);
+      const rawChapters = document.getElementById('adm-eb-chapters').value.trim();
+      const chapters = rawChapters
+        .split('\n')
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map((line, i) => {
+          const parts = line.split('|');
+          if (parts.length >= 2) {
+            return { heading: parts[0].trim(), body: parts.slice(1).join('|').trim() };
+          }
+          return { heading: `Bab ${i + 1}`, body: line };
+        });
+      const item = {
+        badge: document.getElementById('adm-eb-badge').value.trim().toUpperCase(),
+        theme: document.getElementById('adm-eb-theme').value,
+        title: document.getElementById('adm-eb-title').value.trim(),
+        desc: document.getElementById('adm-eb-desc').value.trim(),
+        chapters
+      };
+      if (idx >= 0) ebooksData[idx] = item; else ebooksData.push(item);
+      resetAdminEbookForm();
+      renderAdminEbooks();
+      renderEbookShelf();
+      showToast('Slot E-Book berhasil disimpan!');
+    }
+    function deleteAdminEbook(idx) {
+      ebooksData.splice(idx, 1);
+      renderAdminEbooks();
+      renderEbookShelf();
+      showToast('Slot E-Book dihapus.');
+    }
+
+    function renderAdminMembers() {
+      const el = document.getElementById('admin-members-list');
+      if (!el) return;
+      el.innerHTML = membersData.map((m, idx) => `
+        <div class="bg-[#141016] border border-slate-800 rounded-xl p-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-black text-white truncate">${m.name}</span>
+              <span class="text-[8.5px] font-bold px-1.5 py-0.5 rounded bg-dfx-blue/25 text-dfx-cyan shrink-0">${m.tier}</span>
+            </div>
+            <p class="text-[9.5px] text-slate-400 truncate">${m.email} • ${m.wa}</p>
+            <p class="text-[9px] font-mono text-dfx-gold truncate">Pass/PIN: ${m.password || '-'} • Status: ${m.status}</p>
+            ${m.packLabel ? `<p class="text-[9px] font-bold text-emerald-400 truncate">${m.packLabel}${m.priceNote ? ' • ' + m.priceNote : ''}</p>` : ''}
+            ${m.paymentMethod ? `<p class="text-[9px] text-dfx-cyan truncate">Bayar: ${m.paymentMethod} (${m.paymentStatus || 'Menunggu'})</p>` : ''}
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="editAdminMember(${idx})" class="px-2 py-1 rounded-lg bg-dfx-gold/20 text-dfx-gold text-[10px] font-bold">Edit</button>
+            <button type="button" onclick="deleteAdminMember(${idx})" class="px-2 py-1 rounded-lg bg-dfx-red/20 text-dfx-crimson text-[10px] font-bold">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function resetAdminMemberForm() {
+      document.getElementById('admin-member-form')?.reset();
+      document.getElementById('adm-mem-idx').value = '-1';
+      document.getElementById('adm-mem-submit-btn').textContent = 'Simpan Member';
+    }
+    function editAdminMember(idx) {
+      const m = membersData[idx];
+      if (!m) return;
+      document.getElementById('adm-mem-idx').value = idx;
+      document.getElementById('adm-mem-name').value = m.name;
+      document.getElementById('adm-mem-email').value = m.email;
+      document.getElementById('adm-mem-wa').value = m.wa;
+      document.getElementById('adm-mem-pass').value = m.password || '';
+      document.getElementById('adm-mem-tier').value = m.tier;
+      document.getElementById('adm-mem-status').value = m.status;
+      document.getElementById('adm-mem-submit-btn').textContent = 'Update Member';
+    }
+    function saveAdminMember(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('adm-mem-idx').value, 10);
+      const item = {
+        name: document.getElementById('adm-mem-name').value.trim(),
+        email: document.getElementById('adm-mem-email').value.trim(),
+        wa: document.getElementById('adm-mem-wa').value.trim(),
+        password: document.getElementById('adm-mem-pass').value.trim(),
+        tier: document.getElementById('adm-mem-tier').value,
+        status: document.getElementById('adm-mem-status').value
+      };
+      if (idx >= 0) membersData[idx] = { ...membersData[idx], ...item }; else membersData.unshift(item);
+      resetAdminMemberForm();
+      renderAdminMembers();
+      showToast('Data member diperbarui!');
+    }
+    function deleteAdminMember(idx) {
+      membersData.splice(idx, 1);
+      renderAdminMembers();
+      showToast('Member dihapus.');
+    }
+
     function renderAdminEducators() {
       const el = document.getElementById('admin-educators-list');
       if (!el) return;
       el.innerHTML = educatorsData.map((ed, idx) => `
         <div class="bg-[#141016] border border-slate-800 rounded-xl p-2.5 flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <span class="text-xs font-black text-white">${ed.name}</span>
-              <span class="text-[9px] font-mono text-emerald-400">@${ed.username}</span>
-            </div>
-            <p class="text-[9.5px] font-mono text-slate-400 mt-0.5">Pass: <span class="text-dfx-gold font-bold">${ed.password}</span> • ${ed.pairs}</p>
+            <p class="text-xs font-black text-white truncate">${ed.name} <span class="text-[9.5px] font-mono text-emerald-400">@${ed.username}</span></p>
+            <p class="text-[9.5px] font-mono text-dfx-gold truncate">Pass: ${ed.password} • ${ed.wr} WR • ${ed.pips}</p>
           </div>
           <div class="flex items-center gap-1 shrink-0">
             <button type="button" onclick="editAdminEducator(${idx})" class="px-2 py-1 rounded-lg bg-dfx-gold/20 text-dfx-gold text-[10px] font-bold">Edit</button>
@@ -2879,7 +3039,7 @@
       `).join('');
     }
     function resetAdminEducatorForm() {
-      document.getElementById('admin-educator-form').reset();
+      document.getElementById('admin-educator-form')?.reset();
       document.getElementById('adm-ed-idx').value = '-1';
       document.getElementById('adm-ed-submit-btn').textContent = 'Buat / Simpan Educator';
     }
@@ -2898,93 +3058,36 @@
     function saveAdminEducator(e) {
       e.preventDefault();
       const idx = parseInt(document.getElementById('adm-ed-idx').value, 10);
-      const existing = idx >= 0 ? educatorsData[idx] : null;
-      const item = {
-        id: existing ? existing.id : document.getElementById('adm-ed-username').value.trim().toLowerCase().replace(/[^a-z0-9]/g, '') + Date.now().toString().slice(-3),
-        rank: existing ? existing.rank : `#${educatorsData.length + 1}`,
-        name: document.getElementById('adm-ed-name').value.trim(),
-        username: document.getElementById('adm-ed-username').value.trim(),
-        password: document.getElementById('adm-ed-pass').value.trim(),
-        pairs: document.getElementById('adm-ed-pairs').value.trim(),
-        visits: existing ? existing.visits : '1,2k',
-        wr: document.getElementById('adm-ed-wr').value.trim() || '80%',
-        pips: document.getElementById('adm-ed-pips').value.trim() || '+100',
-        bio: existing ? existing.bio : 'Educator resmi DjakartaFX.',
-        trades: existing ? existing.trades : []
-      };
-      if (idx >= 0) educatorsData[idx] = item; else educatorsData.push(item);
+      const name = document.getElementById('adm-ed-name').value.trim();
+      const username = document.getElementById('adm-ed-username').value.trim().toLowerCase().replace(/\s+/g, '');
+      const password = document.getElementById('adm-ed-pass').value.trim();
+      const pairs = document.getElementById('adm-ed-pairs').value.trim();
+      const wr = document.getElementById('adm-ed-wr').value.trim() || '80%';
+      const pips = document.getElementById('adm-ed-pips').value.trim() || '+0';
+      if (idx >= 0) {
+        educatorsData[idx] = { ...educatorsData[idx], name, username, password, pairs, wr, pips };
+      } else {
+        educatorsData.push({
+          id: username + Date.now().toString().slice(-3),
+          rank: `#${educatorsData.length + 1}`,
+          name, username, password, pairs,
+          visits: '1,2k', wr, pips,
+          bio: 'Educator & Analis Resmi DjakartaFX.',
+          trades: []
+        });
+      }
       resetAdminEducatorForm();
       renderAdminEducators();
       renderWatchlistEducators();
+      renderAllEducators();
       showToast('Akun Educator berhasil disimpan!');
     }
     function kickAdminEducator(idx) {
       const removed = educatorsData.splice(idx, 1)[0];
       renderAdminEducators();
       renderWatchlistEducators();
-      showToast(`Educator ${removed ? removed.name : ''} telah di-kick.`);
-    }
-
-    function renderAdminMembers() {
-      const el = document.getElementById('admin-members-list');
-      if (!el) return;
-      el.innerHTML = membersData.map((m, idx) => `
-        <div class="bg-[#141016] border border-slate-800 rounded-xl p-2.5 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <span class="text-xs font-black text-white truncate">${m.name}</span>
-              <span class="px-1.5 py-0.5 rounded bg-dfx-blue/25 text-dfx-cyan text-[8px] font-bold">${m.tier}</span>
-            </div>
-            <p class="text-[9.5px] font-mono text-slate-400 truncate">${m.email} • Pass: <span class="text-dfx-gold">${m.password}</span></p>
-            <p class="text-[9px] text-emerald-400">${m.wa} • ${m.status}${m.pack ? ` • ${m.pack}` : ''}${m.paymentMethod ? ` (${m.paymentMethod})` : ''}</p>
-            ${m.packPrice ? `<p class="text-[9px] font-mono text-dfx-gold">${m.packPrice}${m.isFirstMonthPromo ? ' (Promo Bln 1)' : ' (Normal)'}</p>` : ''}
-            ${m.recoveryEquity ? `<p class="text-[9px] text-slate-300">Equity Recovery: ${m.recoveryEquity} • Modal: ${m.recoveryCapital || '-'}</p>` : ''}
-            ${m.compoundingCapital ? `<p class="text-[9px] text-slate-300">Modal Compounding: ${m.compoundingCapital}</p>` : ''}
-          </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <button type="button" onclick="editAdminMember(${idx})" class="px-2 py-1 rounded-lg bg-dfx-gold/20 text-dfx-gold text-[10px] font-bold">Edit</button>
-            <button type="button" onclick="deleteAdminMember(${idx})" class="px-2 py-1 rounded-lg bg-dfx-red/20 text-dfx-crimson text-[10px] font-bold">Hapus</button>
-          </div>
-        </div>
-      `).join('');
-    }
-    function resetAdminMemberForm() {
-      document.getElementById('admin-member-form').reset();
-      document.getElementById('adm-mem-idx').value = '-1';
-      document.getElementById('adm-mem-submit-btn').textContent = 'Simpan Member';
-    }
-    function editAdminMember(idx) {
-      const m = membersData[idx];
-      if (!m) return;
-      document.getElementById('adm-mem-idx').value = idx;
-      document.getElementById('adm-mem-name').value = m.name;
-      document.getElementById('adm-mem-email').value = m.email;
-      document.getElementById('adm-mem-wa').value = m.wa;
-      document.getElementById('adm-mem-pass').value = m.password;
-      document.getElementById('adm-mem-tier').value = m.tier;
-      document.getElementById('adm-mem-status').value = m.status;
-      document.getElementById('adm-mem-submit-btn').textContent = 'Update Member';
-    }
-    function saveAdminMember(e) {
-      e.preventDefault();
-      const idx = parseInt(document.getElementById('adm-mem-idx').value, 10);
-      const item = {
-        name: document.getElementById('adm-mem-name').value.trim(),
-        email: document.getElementById('adm-mem-email').value.trim(),
-        wa: document.getElementById('adm-mem-wa').value.trim(),
-        password: document.getElementById('adm-mem-pass').value.trim(),
-        tier: document.getElementById('adm-mem-tier').value,
-        status: document.getElementById('adm-mem-status').value
-      };
-      if (idx >= 0) membersData[idx] = item; else membersData.unshift(item);
-      resetAdminMemberForm();
-      renderAdminMembers();
-      showToast('Data Member berhasil disimpan!');
-    }
-    function deleteAdminMember(idx) {
-      membersData.splice(idx, 1);
-      renderAdminMembers();
-      showToast('Member dihapus.');
+      renderAllEducators();
+      showToast(`${removed?.name || 'Educator'} telah di-kick.`);
     }
 
     function renderAdminEvents() {
@@ -2993,11 +3096,9 @@
       el.innerHTML = eventsData.map((ev, idx) => `
         <div class="bg-[#141016] border border-slate-800 rounded-xl p-2.5 flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <span class="px-1.5 py-0.5 rounded bg-dfx-blue/25 text-dfx-cyan text-[8px] font-bold">${ev.category}</span>
-              <span class="text-xs font-black text-white truncate">${ev.title}</span>
-            </div>
-            <p class="text-[9.5px] text-slate-400 truncate">${ev.date} • ${ev.host}</p>
+            <span class="text-[9px] font-bold text-dfx-cyan block">${ev.category} • ${ev.host}</span>
+            <p class="text-xs font-black text-white truncate">${ev.title}</p>
+            <p class="text-[9.5px] text-slate-400 truncate">${ev.date} • ${ev.location}</p>
           </div>
           <div class="flex items-center gap-1 shrink-0">
             <button type="button" onclick="editAdminEvent(${idx})" class="px-2 py-1 rounded-lg bg-dfx-gold/20 text-dfx-gold text-[10px] font-bold">Edit</button>
@@ -3007,7 +3108,7 @@
       `).join('');
     }
     function resetAdminEventForm() {
-      document.getElementById('admin-event-form').reset();
+      document.getElementById('admin-event-form')?.reset();
       document.getElementById('adm-ev-idx').value = '-1';
       document.getElementById('adm-ev-submit-btn').textContent = 'Simpan Event';
     }
@@ -3057,78 +3158,72 @@
           ? 'ed-nav-btn flex flex-col items-center gap-0.5 py-1.5 text-emerald-400'
           : 'ed-nav-btn flex flex-col items-center gap-0.5 py-1.5 text-slate-400';
       });
-      if (tab === 'analisa') renderEducatorAnalyses();
-      if (tab === 'profile') fillEducatorProfileForm();
-      if (tab === 'trades') renderEducatorPanelTrades();
     }
-
     function handleAnalysisPhotoUpload(e) {
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (ev) => {
-        uploadedAnalysisPhoto = ev.target.result;
+      reader.onload = () => {
+        uploadedAnalysisPhoto = reader.result;
         document.getElementById('ed-an-photo-preview').src = uploadedAnalysisPhoto;
-        document.getElementById('ed-an-photo-preview-wrap').classList.remove('hidden');
+        document.getElementById('ed-an-photo-preview-wrap')?.classList.remove('hidden');
       };
       reader.readAsDataURL(file);
     }
     function clearAnalysisPhoto() {
       uploadedAnalysisPhoto = '';
-      document.getElementById('ed-an-photo-file').value = '';
-      document.getElementById('ed-an-photo-preview').src = '';
-      document.getElementById('ed-an-photo-preview-wrap').classList.add('hidden');
+      const fileInput = document.getElementById('ed-an-photo-file');
+      if (fileInput) fileInput.value = '';
+      document.getElementById('ed-an-photo-preview-wrap')?.classList.add('hidden');
     }
-
     function saveEducatorAnalysis(e) {
       e.preventDefault();
       if (!currentEducatorSession) return;
-      const title = document.getElementById('ed-an-title').value.trim();
-      const desc = document.getElementById('ed-an-desc').value.trim();
-      const photo = uploadedAnalysisPhoto || 'https://placehold.co/640x340/0B171A/34D399?text=Analisa+DjakartaFX';
-      analysesData.unshift({
+      const idx = parseInt(document.getElementById('ed-an-idx').value, 10);
+      const item = {
         educatorId: currentEducatorSession.id,
         educatorName: currentEducatorSession.name,
-        title,
-        description: desc,
-        photo,
-        createdAt: 'Baru saja • WIB'
-      });
-      document.getElementById('ed-analysis-form').reset();
+        title: document.getElementById('ed-an-title').value.trim(),
+        description: document.getElementById('ed-an-desc').value.trim(),
+        photo: uploadedAnalysisPhoto || (idx >= 0 ? analysesData[idx].photo : ''),
+        createdAt: new Date().toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', day: '2-digit', month: 'short', year: 'numeric' }) + ' • ' + new Date().toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' }) + ' WIB'
+      };
+      if (idx >= 0) analysesData[idx] = item; else analysesData.unshift(item);
+      document.getElementById('ed-analysis-form')?.reset();
+      document.getElementById('ed-an-idx').value = '-1';
+      document.getElementById('ed-an-submit-btn').textContent = 'Publikasikan Analisa';
       clearAnalysisPhoto();
-      renderEducatorAnalyses();
-      showToast('Analisa baru dipublikasikan ke profil Anda!');
+      renderEducatorAnalysesPanel();
+      showToast('Analisa berhasil dipublikasikan!');
     }
-
-    function renderEducatorAnalyses() {
+    function renderEducatorAnalysesPanel() {
       const el = document.getElementById('ed-analyses-list');
       if (!el || !currentEducatorSession) return;
-      const list = analysesData.map((a, idx) => ({ ...a, idx })).filter(a => a.educatorId === currentEducatorSession.id);
-      if (list.length === 0) {
-        el.innerHTML = '<div class="rounded-xl bg-[#0B171A] border border-slate-800 p-4 text-center text-[11px] text-slate-400">Belum ada postingan analisa.</div>';
+      const mine = analysesData.map((a, idx) => ({ a, idx })).filter(x => x.a.educatorId === currentEducatorSession.id);
+      if (mine.length === 0) {
+        el.innerHTML = '<div class="rounded-xl bg-[#0B171A] border border-slate-800 p-3 text-center text-[11px] text-slate-400">Belum ada analisa diposting.</div>';
         return;
       }
-      el.innerHTML = list.map(a => `
-        <div class="rounded-2xl bg-[#0B171A] border border-emerald-500/30 overflow-hidden">
-          <img src="${a.photo}" alt="${a.title}" class="w-full h-36 object-cover bg-black" />
-          <div class="p-3 space-y-1.5">
-            <div class="flex items-start justify-between gap-2">
-              <h4 class="text-xs font-black text-white leading-snug">${a.title}</h4>
-              <button type="button" onclick="deleteEducatorAnalysis(${a.idx})" class="px-2 py-0.5 rounded bg-dfx-red/20 text-dfx-crimson text-[9.5px] font-bold shrink-0">Hapus</button>
-            </div>
-            <p class="text-[10.5px] text-slate-300 leading-relaxed">${a.description}</p>
-            <span class="text-[9px] font-mono text-emerald-400 block">${a.createdAt}</span>
+      el.innerHTML = mine.map(({ a, idx }) => `
+        <div class="bg-[#0B171A] border border-slate-800 rounded-xl p-2.5 space-y-2">
+          ${a.photo ? `<img src="${a.photo}" alt="${a.title}" class="w-full h-28 object-cover rounded-lg border border-slate-700" />` : ''}
+          <div>
+            <span class="text-[9px] font-mono text-emerald-400">${a.createdAt}</span>
+            <h4 class="text-xs font-black text-white">${a.title}</h4>
+            <p class="text-[10.5px] text-slate-300 mt-0.5 leading-relaxed">${a.description}</p>
+          </div>
+          <div class="flex justify-end gap-1.5">
+            <button type="button" onclick="deleteEducatorAnalysis(${idx})" class="px-2.5 py-1 rounded-lg bg-dfx-red/20 text-dfx-crimson text-[10px] font-bold">Hapus</button>
           </div>
         </div>
       `).join('');
     }
     function deleteEducatorAnalysis(idx) {
       analysesData.splice(idx, 1);
-      renderEducatorAnalyses();
+      renderEducatorAnalysesPanel();
       showToast('Analisa dihapus.');
     }
-
-    function fillEducatorProfileForm() {
+    function loadEducatorProfileForm() {
       if (!currentEducatorSession) return;
       document.getElementById('ed-prof-name').value = currentEducatorSession.name;
       document.getElementById('ed-prof-pairs').value = currentEducatorSession.pairs;
@@ -3146,13 +3241,12 @@
       currentEducatorSession.bio = document.getElementById('ed-prof-bio').value.trim();
       document.getElementById('ed-panel-header-name').textContent = currentEducatorSession.name;
       renderWatchlistEducators();
+      renderAllEducators();
       showToast('Profil Educator berhasil diperbarui!');
     }
-
     function saveEducatorTrade(e) {
       e.preventDefault();
       if (!currentEducatorSession) return;
-      if (!currentEducatorSession.trades) currentEducatorSession.trades = [];
       currentEducatorSession.trades.unshift({
         pair: document.getElementById('ed-tr-pair').value.trim().toUpperCase(),
         action: document.getElementById('ed-tr-action').value,
@@ -3160,132 +3254,100 @@
         sl: document.getElementById('ed-tr-sl').value.trim(),
         tp: document.getElementById('ed-tr-tp').value.trim(),
         result: document.getElementById('ed-tr-res').value.trim(),
-        note: document.getElementById('ed-tr-note').value.trim()
+        note: document.getElementById('ed-tr-note').value.trim() || '-'
       });
       e.target.reset();
-      renderEducatorPanelTrades();
-      showToast('Journal trade ditambahkan!');
+      renderEducatorTradesPanel();
+      showToast('Riwayat trade ditambahkan!');
     }
-    function renderEducatorPanelTrades() {
+    function renderEducatorTradesPanel() {
       const el = document.getElementById('ed-trades-list');
       if (!el || !currentEducatorSession) return;
-      const list = currentEducatorSession.trades || [];
-      el.innerHTML = list.map((t, idx) => `
-        <div class="rounded-xl bg-[#0B171A] border border-slate-800 p-2.5 flex items-center justify-between gap-2">
-          <div>
-            <p class="text-xs font-black text-white">${t.pair} <span class="text-[10px] text-emerald-400">${t.action} • ${t.result}</span></p>
-            <p class="text-[9.5px] font-mono text-slate-400">E:${t.entry} • SL:${t.sl} • TP:${t.tp}</p>
+      if (!currentEducatorSession.trades.length) {
+        el.innerHTML = '<div class="rounded-xl bg-[#0B171A] border border-slate-800 p-3 text-center text-[11px] text-slate-400">Belum ada riwayat trade.</div>';
+        return;
+      }
+      el.innerHTML = currentEducatorSession.trades.map((tr, idx) => `
+        <div class="bg-[#0B171A] border border-slate-800 rounded-xl p-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-black text-white">${tr.pair} <span class="text-emerald-400">${tr.action}</span> • <span class="text-dfx-gold font-mono">${tr.result}</span></p>
+            <p class="text-[9.5px] font-mono text-slate-400">E:${tr.entry} SL:${tr.sl} TP:${tr.tp}</p>
           </div>
-          <button type="button" onclick="deleteEducatorTrade(${idx})" class="px-2 py-1 rounded bg-dfx-red/20 text-dfx-crimson text-[9.5px] font-bold">Hapus</button>
+          <button type="button" onclick="deleteEducatorTrade(${idx})" class="px-2 py-1 rounded-lg bg-dfx-red/20 text-dfx-crimson text-[10px] font-bold shrink-0">Hapus</button>
         </div>
       `).join('');
     }
     function deleteEducatorTrade(idx) {
+      if (!currentEducatorSession) return;
       currentEducatorSession.trades.splice(idx, 1);
-      renderEducatorPanelTrades();
-      showToast('Riwayat trade dihapus.');
+      renderEducatorTradesPanel();
+      showToast('Trade dihapus.');
+    }
+
+    function renderHomeRunningSignals() {
+      const el = document.getElementById('home-running-signals');
+      if (!el) return;
+      const active = signalsData.filter(s => s.status === 'RUNNING' || s.status === 'PENDING').slice(0, 2);
+      if (active.length === 0) {
+        el.innerHTML = '<p class="text-[11px] text-slate-400 text-center py-2">Belum ada sinyal aktif saat ini.</p>';
+        return;
+      }
+      el.innerHTML = active.map(s => {
+        const isBuy = s.action.includes('BUY');
+        const badgeClass = isBuy
+          ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/35'
+          : 'bg-dfx-red/20 text-dfx-crimson border-dfx-red/40';
+        return `
+          <button type="button" onclick="openFullChartForPair('OANDA:${s.pair}', '${s.pair}')" class="w-full text-left rounded-xl bg-dfx-black/80 border border-slate-800 hover:border-dfx-gold/40 p-2.5 flex items-center justify-between gap-2 transition-all">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-black text-white">${s.pair}</span>
+                <span class="px-1.5 py-0.5 rounded border text-[8.5px] font-black ${badgeClass}">${s.action}</span>
+              </div>
+              <p class="text-[9.5px] font-mono text-slate-400 mt-0.5">Entry ${s.entry} • SL ${s.sl} • TP1 ${s.tp1}</p>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="text-[10.5px] font-mono font-black text-dfx-gold block">${s.pipsLabel}</span>
+              <span class="text-[8.5px] text-slate-400">${s.status}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
     }
 
     function renderWatchlistEducators() {
-      const el = document.getElementById('watchlist-educator-strip');
-      if (!el) return;
-      el.innerHTML = educatorsData.map(ed => `
-        <button type="button" onclick="openEducatorProfile('${ed.id}')" class="min-w-[148px] shrink-0 text-left rounded-2xl bg-dfx-black border border-slate-800 hover:border-dfx-gold/50 p-3 space-y-2 transition-all">
+      const strip = document.getElementById('watchlist-educator-strip');
+      if (!strip) return;
+      strip.innerHTML = educatorsData.map(ed => `
+        <button type="button" onclick="openEducatorProfile('${ed.id}')" class="min-w-[155px] shrink-0 text-left rounded-2xl bg-dfx-black/90 border border-slate-800 hover:border-dfx-gold/50 p-3 space-y-2 transition-all active:scale-[0.98]">
           <div class="flex items-center justify-between">
-            <span class="px-1.5 py-0.5 rounded bg-dfx-gold/20 text-dfx-gold text-[8.5px] font-black">${ed.rank}</span>
-            <span class="text-[9.5px] font-mono text-emerald-400 font-bold">${ed.wr} WR</span>
+            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-dfx-navy via-dfx-blue to-dfx-red flex items-center justify-center text-xs font-black text-white border border-dfx-gold/40">${ed.name.charAt(0)}</div>
+            <span class="px-1.5 py-0.5 rounded bg-dfx-gold/15 text-dfx-gold text-[8.5px] font-black">${ed.rank}</span>
           </div>
           <div>
             <h4 class="text-xs font-extrabold text-white truncate">${ed.name}</h4>
             <p class="text-[9.5px] text-slate-400 truncate">${ed.pairs}</p>
           </div>
-          <div class="pt-1.5 border-t border-slate-800/80 flex items-center justify-between text-[9px]">
-            <span class="text-dfx-cyan font-mono font-bold">${ed.pips}</span>
-            <span class="text-slate-400">${ed.visits}</span>
+          <div class="flex items-center justify-between pt-1 border-t border-slate-800/80 text-[9.5px] font-mono">
+            <span class="text-emerald-400 font-bold">WR ${ed.wr}</span>
+            <span class="text-dfx-gold font-bold">${ed.pips}</span>
           </div>
         </button>
       `).join('');
     }
 
-    function openAllEducators() {
-      const el = document.getElementById('educators-full-list');
-      if (el) {
-        el.innerHTML = educatorsData.map(ed => `
-          <button type="button" onclick="openEducatorProfile('${ed.id}')" class="w-full text-left rounded-2xl bg-dfx-surface border border-slate-800 hover:border-dfx-gold/50 p-3.5 flex items-center justify-between gap-3 transition-all">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="px-1.5 py-0.5 rounded bg-dfx-gold/20 text-dfx-gold text-[9px] font-black">${ed.rank}</span>
-                <h4 class="text-xs font-black text-white truncate">${ed.name}</h4>
-              </div>
-              <p class="text-[10px] text-slate-400 mt-0.5 truncate">${ed.pairs} • ${ed.visits} kunjungan</p>
-            </div>
-            <div class="text-right shrink-0">
-              <span class="text-xs font-mono font-black text-emerald-400 block">${ed.wr}</span>
-              <span class="text-[10px] font-mono text-dfx-cyan">${ed.pips}</span>
-            </div>
-          </button>
-        `).join('');
-      }
-      switchTab('educators');
-    }
-
-    function openEducatorProfile(id) {
-      const ed = educatorsData.find(e => e.id === id) || educatorsData[0];
-      const el = document.getElementById('educator-profile-content');
-      if (!el || !ed) return;
-      const edAnalyses = analysesData.filter(a => a.educatorId === ed.id);
-      const analysesHtml = edAnalyses.length === 0
-        ? '<p class="text-[11px] text-slate-400 text-center py-3">Belum ada analisa foto yang diposting.</p>'
-        : edAnalyses.map(a => `
-            <div class="rounded-2xl bg-dfx-surface border border-emerald-500/35 overflow-hidden">
-              <img src="${a.photo}" alt="${a.title}" class="w-full h-40 object-cover bg-black" />
-              <div class="p-3 space-y-1">
-                <h4 class="text-xs font-black text-white">${a.title}</h4>
-                <p class="text-[10.5px] text-slate-300 leading-relaxed">${a.description}</p>
-                <span class="text-[9px] font-mono text-emerald-400 block">${a.createdAt}</span>
-              </div>
-            </div>
-          `).join('');
-      const tradesHtml = (ed.trades || []).map(t => `
-        <div class="rounded-xl bg-dfx-black border border-slate-800 p-2.5 flex items-center justify-between">
-          <div>
-            <p class="text-xs font-bold text-white">${t.pair} <span class="text-dfx-cyan">${t.action}</span></p>
-            <p class="text-[9.5px] font-mono text-slate-400">E:${t.entry} • SL:${t.sl} • TP:${t.tp}</p>
-            ${t.note ? `<p class="text-[9.5px] text-slate-300 mt-0.5">${t.note}</p>` : ''}
-          </div>
-          <span class="text-[10.5px] font-mono font-bold text-emerald-400">${t.result}</span>
-        </div>
-      `).join('');
-      el.innerHTML = `
-        <div class="rounded-2xl bg-gradient-to-br from-[#0B162C] via-dfx-surface to-[#1B0D14] border border-dfx-gold/40 p-4 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="px-1.5 py-0.5 rounded bg-dfx-gold/20 text-dfx-gold text-[9px] font-black">${ed.rank}</span>
-              <h3 class="text-base font-black text-white mt-1">${ed.name}</h3>
-              <p class="text-[10.5px] text-dfx-cyan font-semibold">${ed.pairs}</p>
-            </div>
-            <div class="text-right">
-              <span class="text-sm font-mono font-black text-emerald-400 block">${ed.wr} WR</span>
-              <span class="text-xs font-mono text-dfx-gold">${ed.pips}</span>
-            </div>
-          </div>
-          <p class="text-[11px] text-slate-300 leading-relaxed">${ed.bio}</p>
-        </div>
-        <div class="space-y-2">
-          <h4 class="text-xs font-extrabold text-white">Analisa Terbaru</h4>
-          ${analysesHtml}
-        </div>
-        <div class="space-y-2">
-          <h4 class="text-xs font-extrabold text-white">Riwayat Journal Trade</h4>
-          ${tradesHtml || '<p class="text-[11px] text-slate-400">Belum ada riwayat trade.</p>'}
-        </div>
-      `;
-      switchTab('educator-profile');
-    }
-
     function renderHomeNextEvent() {
       const el = document.getElementById('home-next-event-card');
-      if (!el || eventsData.length === 0) return;
+      if (!el) return;
+      if (eventsData.length === 0) {
+        el.innerHTML = `
+          <div class="w-full py-1.5 text-center">
+            <p class="text-[11px] font-bold text-slate-300">Belum ada jadwal event</p>
+            <p class="text-[9.5px] text-slate-500">Event terbaru akan tampil di sini.</p>
+          </div>
+        `;
+        return;
+      }
       const ev = eventsData[0];
       el.innerHTML = `
         <div class="min-w-0">
@@ -3297,11 +3359,98 @@
       `;
     }
 
+    function openAllEducators() {
+      renderAllEducators();
+      switchTab('educators');
+    }
+    function renderAllEducators() {
+      const el = document.getElementById('educators-full-list');
+      if (!el) return;
+      el.innerHTML = educatorsData.map(ed => `
+        <button type="button" onclick="openEducatorProfile('${ed.id}')" class="w-full text-left rounded-2xl bg-dfx-surface border border-slate-800 hover:border-dfx-gold/50 p-3.5 flex items-center justify-between gap-3 transition-all">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-dfx-navy via-dfx-blue to-dfx-red flex items-center justify-center text-sm font-black text-white border border-dfx-gold/40 shrink-0">${ed.name.charAt(0)}</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-black text-white truncate">${ed.name}</span>
+                <span class="px-1.5 py-0.5 rounded bg-dfx-gold/15 text-dfx-gold text-[8.5px] font-black">${ed.rank}</span>
+              </div>
+              <p class="text-[10px] text-slate-400 truncate">${ed.pairs}</p>
+              <p class="text-[10px] font-mono text-emerald-400 font-bold mt-0.5">WR ${ed.wr} • ${ed.pips} Pips</p>
+            </div>
+          </div>
+          <span class="text-dfx-gold text-lg font-bold shrink-0">&rsaquo;</span>
+        </button>
+      `).join('');
+    }
+    function openEducatorProfile(id) {
+      const ed = educatorsData.find(e => e.id === id) || educatorsData[0];
+      if (!ed) return;
+      const content = document.getElementById('educator-profile-content');
+      const edAnalyses = analysesData.filter(a => a.educatorId === ed.id);
+      if (content) {
+        content.innerHTML = `
+          <div class="rounded-2xl bg-gradient-to-br from-[#0E2447] via-dfx-surface to-[#1D0C12] border border-dfx-gold/40 p-4 space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-14 h-14 rounded-2xl bg-dfx-black border border-dfx-gold/60 flex items-center justify-center text-xl font-black text-white shrink-0">${ed.name.charAt(0)}</div>
+              <div class="min-w-0">
+                <h3 class="text-sm font-black text-white truncate">${ed.name}</h3>
+                <p class="text-[10.5px] text-dfx-cyan truncate">${ed.pairs}</p>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded bg-dfx-gold/20 text-dfx-gold text-[9px] font-bold">Rank ${ed.rank} • ${ed.visits} Views</span>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">${ed.bio}</p>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="rounded-xl bg-dfx-black/80 border border-slate-800 p-2.5 text-center">
+                <span class="text-[9px] text-slate-400 block">Win Rate</span>
+                <span class="text-sm font-mono font-black text-emerald-400">${ed.wr}</span>
+              </div>
+              <div class="rounded-xl bg-dfx-black/80 border border-slate-800 p-2.5 text-center">
+                <span class="text-[9px] text-slate-400 block">Net Pips</span>
+                <span class="text-sm font-mono font-black text-dfx-gold">${ed.pips}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="text-xs font-extrabold text-white">Analisa Terbaru (${edAnalyses.length})</h4>
+            ${edAnalyses.length === 0
+              ? '<div class="rounded-2xl bg-dfx-surface border border-slate-800 p-3 text-center text-[11px] text-slate-400">Belum ada analisa diposting.</div>'
+              : edAnalyses.map(a => `
+                <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-3 space-y-2">
+                  ${a.photo ? `<img src="${a.photo}" alt="${a.title}" class="w-full h-36 object-cover rounded-xl border border-slate-700" />` : ''}
+                  <div>
+                    <span class="text-[9px] font-mono text-emerald-400">${a.createdAt}</span>
+                    <h5 class="text-xs font-black text-white mt-0.5">${a.title}</h5>
+                    <p class="text-[10.5px] text-slate-300 leading-relaxed mt-1">${a.description}</p>
+                  </div>
+                </div>
+              `).join('')
+            }
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="text-xs font-extrabold text-white">Riwayat Journal Trade</h4>
+            ${ed.trades.map(tr => `
+              <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-3 space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-black text-white">${tr.pair} • <span class="text-emerald-400">${tr.action}</span></span>
+                  <span class="text-xs font-mono font-bold text-dfx-gold">${tr.result}</span>
+                </div>
+                <p class="text-[10px] font-mono text-slate-400">Entry ${tr.entry} | SL ${tr.sl} | TP ${tr.tp}</p>
+                <p class="text-[10.5px] text-slate-300">${tr.note}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      switchTab('educator-profile');
+    }
+
     function openEventsPage() {
       renderEventsList('ALL');
       switchTab('events');
     }
-
     function filterEvents(cat, btnEl) {
       document.querySelectorAll('.ev-filter').forEach(b => {
         b.className = 'ev-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0';
@@ -3309,11 +3458,19 @@
       if (btnEl) btnEl.className = 'ev-filter px-3 py-1.5 rounded-xl text-xs font-bold bg-dfx-blue text-white shrink-0';
       renderEventsList(cat);
     }
-
     function renderEventsList(cat = 'ALL') {
       const el = document.getElementById('events-full-list');
       if (!el) return;
       const list = cat === 'ALL' ? eventsData : eventsData.filter(e => e.category === cat);
+      if (list.length === 0) {
+        el.innerHTML = `
+          <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-5 text-center space-y-1">
+            <p class="text-xs font-bold text-slate-200">Belum ada event tersedia</p>
+            <p class="text-[10.5px] text-slate-400">Jadwal Zoom, Webinar &amp; Seminar akan muncul setelah ditambahkan oleh admin.</p>
+          </div>
+        `;
+        return;
+      }
       el.innerHTML = list.map(ev => `
         <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-3.5 space-y-2">
           <div class="flex items-center justify-between">
@@ -3327,432 +3484,351 @@
       `).join('');
     }
 
-    function renderHomeRunningSignals() {
-      const el = document.getElementById('home-running-signals');
-      if (!el) return;
-      const preview = signalsData.filter(s => s.status === 'RUNNING' || s.status === 'PENDING').slice(0, 2);
-      if (preview.length === 0) {
-        el.innerHTML = '<div class="rounded-xl bg-dfx-black/70 border border-slate-800 p-3 text-center text-[10.5px] text-slate-400">Belum ada sinyal aktif saat ini.</div>';
+    function renderEbookShelf() {
+      const strip = document.getElementById('ebook-shelf-strip');
+      if (!strip) return;
+      if (ebooksData.length === 0) {
+        strip.innerHTML = '<div class="w-full rounded-2xl bg-dfx-surface border border-slate-800 p-4 text-center text-[11px] text-slate-400">Belum ada E-Book tersedia saat ini.</div>';
         return;
       }
-      el.innerHTML = preview.map(s => {
-        const isBuy = String(s.action || '').toUpperCase().includes('BUY');
-        const actionCls = isBuy
-          ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
-          : 'bg-dfx-red/20 text-dfx-crimson border-dfx-red/40';
-        const statusCls = s.status === 'RUNNING' ? 'text-emerald-400' : 'text-dfx-gold';
+      strip.innerHTML = ebooksData.map((book, idx) => {
+        const isRed = book.theme === 'red';
+        const cardBg = isRed
+          ? 'bg-gradient-to-br from-[#2B0C14] via-[#120D18] to-[#0B1528] border-dfx-red/40'
+          : 'bg-gradient-to-br from-[#0E2447] via-[#0B1220] to-[#1A0D13] border-dfx-gold/40';
+        const badgeBg = isRed
+          ? 'bg-dfx-red/25 border-dfx-red/40 text-dfx-crimson'
+          : 'bg-dfx-navy/80 border-dfx-gold/30 text-dfx-gold';
+        const descText = book.desc || (book.chapters?.[0]?.body || 'Klik untuk membaca modul lengkap.');
         return `
-          <button type="button" onclick="openFullChartForPair('OANDA:${s.pair}', '${s.pair}', '${s.action} • ${s.status}')" class="w-full text-left rounded-xl bg-dfx-black/80 border border-slate-800/90 hover:border-dfx-gold/50 p-2.5 flex items-center justify-between gap-2 transition-all">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="text-xs font-black text-white">${s.pair}</span>
-                <span class="px-1.5 py-0.5 rounded border text-[8.5px] font-black ${actionCls}">${s.action}</span>
-                <span class="text-[9px] font-mono font-bold ${statusCls}">● ${s.status}</span>
-              </div>
-              <p class="text-[9.5px] font-mono text-slate-400 mt-0.5">E:${s.entry} • SL:${s.sl} • TP:${s.tp1}</p>
-            </div>
-            <div class="text-right shrink-0">
-              <span class="text-[10.5px] font-mono font-black ${s.status === 'RUNNING' ? 'text-emerald-400' : 'text-dfx-gold'} block">${s.pipsLabel || s.status}</span>
-              <span class="text-[8.5px] text-slate-400">${s.confidence || '85%'} WR</span>
-            </div>
+          <button type="button" onclick="openEbookReader(${idx})" class="min-w-[235px] max-w-[235px] shrink-0 text-left rounded-2xl ${cardBg} border p-3.5 shadow-lg hover:border-dfx-gold transition-all active:scale-[0.98]">
+            <span class="px-2 py-0.5 rounded ${badgeBg} border text-[8.5px] font-extrabold">${book.badge}</span>
+            <h4 class="text-xs font-black text-white mt-2 leading-snug">${book.title}</h4>
+            <p class="text-[10px] text-slate-400 mt-1 line-clamp-2">${descText}</p>
+            <span class="mt-2.5 inline-flex items-center gap-1 text-[10px] font-bold text-dfx-gold">Baca E-Book &rsaquo;</span>
           </button>
         `;
       }).join('');
     }
 
-    function formatRelativeTimeId(ts) {
-      if (!ts) return 'Baru';
-      const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-      if (diffSec < 60) return 'Baru saja';
-      const diffMin = Math.floor(diffSec / 60);
-      if (diffMin < 60) return `${diffMin} mnt lalu`;
-      const diffHr = Math.floor(diffMin / 60);
-      if (diffHr < 24) return `${diffHr} jam lalu`;
-      const diffDay = Math.floor(diffHr / 24);
-      return `${diffDay} hr lalu`;
-    }
-
-    function renderLiveNewsWire() {
-      const listEl = document.getElementById('live-news-wire-list');
-      const filtered = currentNewsTopic === 'ALL'
-        ? liveNewsFeed
-        : liveNewsFeed.filter(item => item.topic === currentNewsTopic);
-
-      const topItem = liveNewsFeed[0];
-      if (topItem) {
-        const homeSnippet = document.getElementById('home-news-snippet');
-        const homeTime = document.getElementById('home-news-time');
-        const m1 = document.getElementById('marquee-news-text-1');
-        const m2 = document.getElementById('marquee-news-text-2');
-        if (homeSnippet) homeSnippet.textContent = topItem.title;
-        if (homeTime) homeTime.textContent = formatRelativeTimeId(topItem.createdAt);
-        if (m1) m1.textContent = topItem.title;
-        if (m2) m2.textContent = topItem.title;
-      }
-
-      if (!listEl) return;
-      if (filtered.length === 0) {
-        listEl.innerHTML = '<div class="rounded-2xl bg-dfx-surface border border-slate-800 p-4 text-center text-[11px] text-slate-400">Belum ada berita pada kategori ini.</div>';
-        return;
-      }
-
-      listEl.innerHTML = filtered.map(item => {
-        const safeTagStyle = item.tagStyle || 'bg-dfx-blue/25 text-dfx-cyan border-dfx-blue/40';
-        const timeStr = formatRelativeTimeId(item.createdAt);
-        const linkOpen = item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="block">` : '<div>';
-        const linkClose = item.url ? '</a>' : '</div>';
-        return `
-          <article class="rounded-2xl bg-dfx-surface border ${item.isNew ? 'border-dfx-gold/50' : 'border-slate-800'} hover:border-dfx-blue/60 p-3.5 transition-all">
-            ${linkOpen}
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <div class="flex items-center gap-1.5 min-w-0">
-                  <span class="px-1.5 py-0.5 rounded border text-[8.5px] font-black uppercase shrink-0 ${safeTagStyle}">${item.tag || item.topic}</span>
-                  ${item.isNew ? '<span class="px-1 py-0.5 rounded bg-dfx-red text-white text-[7.5px] font-black">NEW</span>' : ''}
-                </div>
-                <span class="text-[9.5px] font-mono text-slate-400 shrink-0">${timeStr}</span>
-              </div>
-              <h4 class="text-xs font-extrabold text-white leading-snug">${item.title}</h4>
-              <p class="text-[10.5px] text-slate-400 mt-1 leading-relaxed line-clamp-2">${item.summary || ''}</p>
-              <div class="mt-2 pt-2 border-t border-slate-800/70 flex items-center justify-between text-[9.5px]">
-                <span class="text-dfx-gold font-semibold">${item.source || 'DjakartaFX Wire'}</span>
-                <span class="text-dfx-cyan font-bold">${item.url ? 'Baca Sumber &rsaquo;' : 'Update Wire'}</span>
-              </div>
-            ${linkClose}
-          </article>
-        `;
-      }).join('');
-    }
-
-    function loadNewsTimelineWidget() {
-      const container = document.getElementById('tv-news-timeline-container');
-      if (!container || container.dataset.loaded === '1') return;
-      container.dataset.loaded = '1';
-      container.innerHTML = '';
-      const script = document.createElement('script');
-      script.type = 'text/javascript';
-      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-timeline.js';
-      script.async = true;
-      script.textContent = JSON.stringify({
-        feedMode: 'market',
-        market: 'forex',
-        isTransparent: true,
-        displayMode: 'regular',
-        width: '100%',
-        height: '100%',
-        colorTheme: 'dark',
-        locale: 'id'
-      });
-      container.appendChild(script);
-    }
-
-    function scrollStripBy(id, delta) {
-      const el = document.getElementById(id);
-      if (el) el.scrollBy({ left: delta, behavior: 'smooth' });
-    }
-
-    function enableHorizontalScroll(el) {
-      if (!el || el.dataset.hscrollBound === '1') return;
-      el.dataset.hscrollBound = '1';
-      let isDown = false;
-      let startX = 0;
-      let scrollLeft = 0;
-      el.addEventListener('mousedown', (e) => {
-        isDown = true;
-        el.classList.add('is-dragging');
-        startX = e.pageX - el.offsetLeft;
-        scrollLeft = el.scrollLeft;
-      });
-      el.addEventListener('mouseleave', () => {
-        isDown = false;
-        el.classList.remove('is-dragging');
-      });
-      el.addEventListener('mouseup', () => {
-        isDown = false;
-        el.classList.remove('is-dragging');
-      });
-      el.addEventListener('mousemove', (e) => {
-        if (!isDown) return;
-        e.preventDefault();
-        const x = e.pageX - el.offsetLeft;
-        const walk = (x - startX) * 1.4;
-        el.scrollLeft = scrollLeft - walk;
-      });
-    }
-
     function openEbookReader(index) {
-      const book = ebooksData[index] || ebooksData[0];
+      const book = ebooksData[index];
       if (!book) return;
-      const badge = document.getElementById('ebook-modal-badge');
-      const title = document.getElementById('ebook-modal-title');
-      const content = document.getElementById('ebook-modal-content');
-      if (badge) badge.textContent = book.badge;
-      if (title) title.textContent = book.title;
-      if (content) {
-        content.innerHTML = (book.chapters || []).map(ch => `
-          <div class="rounded-2xl bg-dfx-black border border-slate-800 p-3 space-y-1">
-            <h4 class="text-xs font-extrabold text-dfx-gold">${ch.heading}</h4>
-            <p class="text-[11px] text-slate-300 leading-relaxed">${ch.body}</p>
-          </div>
-        `).join('');
-      }
+      document.getElementById('ebook-modal-badge').textContent = book.badge;
+      document.getElementById('ebook-modal-title').textContent = book.title;
+      document.getElementById('ebook-modal-content').innerHTML = (book.chapters || []).map(ch => `
+        <div class="rounded-xl bg-dfx-black border border-slate-800 p-3 space-y-1">
+          <h4 class="text-xs font-extrabold text-dfx-gold">${ch.heading}</h4>
+          <p class="text-[11px] text-slate-300 leading-relaxed">${ch.body}</p>
+        </div>
+      `).join('');
       document.getElementById('ebook-modal')?.classList.remove('hidden');
     }
-
     function closeEbookReader() {
       document.getElementById('ebook-modal')?.classList.add('hidden');
     }
 
-    function openImagePreview(src, title, price) {
-      const img = document.getElementById('image-preview-img');
-      const titleEl = document.getElementById('image-preview-title');
-      const priceEl = document.getElementById('image-preview-price');
-      const orderBtn = document.getElementById('image-preview-order-btn');
-      if (img) img.src = src || '';
-      if (titleEl) titleEl.textContent = title || 'Detail Produk';
-      if (priceEl) priceEl.textContent = price || '';
-      if (orderBtn) {
-        orderBtn.onclick = () => {
-          closeImagePreview();
-          orderStoreItem(title || 'Merchandise DjakartaFX');
-        };
+    let seasonBannerIdx = 0;
+    function applySeasonalTheme() {
+      const now = new Date();
+      const month = now.getMonth();
+      const day = now.getDate();
+      const isXmasSeason = (month === 11 && day >= 10) || (month === 0 && day <= 10);
+      const banner = document.getElementById('home-season-banner');
+      const snowLayer = document.getElementById('seasonal-snow-layer');
+
+      if (isXmasSeason) {
+        document.body.classList.add('season-xmas-newyear');
+        if (banner) banner.classList.remove('hidden');
+        if (snowLayer) {
+          snowLayer.classList.remove('hidden');
+          snowLayer.innerHTML = Array.from({ length: 18 }).map((_, i) => {
+            const left = (i * 5.8 + (i % 3) * 2) % 98;
+            const size = 9 + (i % 4) * 3;
+            const dur = 8 + (i % 5) * 2.2;
+            const delay = (i * 0.7) % 7;
+            const anim = i % 2 === 0 ? 'snowFall' : 'snowSway';
+            return `<span class="dfx-snowflake" style="left:${left}%;font-size:${size}px;animation-name:${anim};animation-duration:${dur}s;animation-delay:${delay}s;">❄</span>`;
+          }).join('');
+        }
+        setInterval(() => {
+          seasonBannerIdx = (seasonBannerIdx + 1) % 2;
+          const title = document.getElementById('season-banner-title');
+          const sub = document.getElementById('season-banner-sub');
+          const icon = document.getElementById('season-banner-icon');
+          if (!title || !sub || !icon) return;
+          if (seasonBannerIdx === 0) {
+            icon.textContent = '🎄';
+            title.textContent = "Season's Greetings • Natal & Tahun Baru";
+            sub.textContent = 'Selamat Hari Natal 2026 & Menyambut Tahun Baru 2027';
+          } else {
+            icon.textContent = '🎆';
+            title.textContent = 'Happy New Year 2027 • DjakartaFX';
+            sub.textContent = 'Semoga profit konsisten & disiplin risiko di tahun baru!';
+          }
+        }, 4500);
       }
-      document.getElementById('image-preview-modal')?.classList.remove('hidden');
     }
 
-    function closeImagePreview() {
-      document.getElementById('image-preview-modal')?.classList.add('hidden');
+    function startOpeningLoader() {
+      const loader = document.getElementById('opening-loader');
+      const status = document.getElementById('opening-loader-status');
+      if (!loader) return;
+      setTimeout(() => { if (status) status.textContent = 'Menghubungkan data pasar real-time...'; }, 850);
+      setTimeout(() => { if (status) status.textContent = 'Siap digunakan!'; }, 1700);
+      setTimeout(() => {
+        loader.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => loader.classList.add('hidden'), 650);
+      }, 2150);
     }
 
-    const VIP_PACKS = {
-      starter: { name: 'Starter Pack', badge: 'STARTER PACK', normalPrice: 50, firstMonthPrice: 5, badgeCls: 'px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-dfx-blue/20 text-dfx-cyan border border-dfx-blue/40' },
-      recovery: { name: 'Recovery Pack', badge: 'RECOVERY PACK', normalPrice: 150, firstMonthPrice: 15, badgeCls: 'px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-dfx-red/20 text-dfx-crimson border border-dfx-red/40' },
-      compounding: { name: 'Compounding Pack', badge: 'COMPOUNDING PACK', normalPrice: 500, firstMonthPrice: 50, badgeCls: 'px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-dfx-gold/20 text-dfx-gold border border-dfx-gold/40' }
+    function updateWibClock() {
+      const now = new Date();
+      const str = now.toLocaleTimeString('id-ID', {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).replace(/\./g, ':');
+      const clock = document.getElementById('wib-clock');
+      if (clock) clock.textContent = `${str} WIB`;
+    }
+
+    const partnerTexts = ['PT. Mahadana Asta Berjangka', 'PT. Cakra Elite Lumina'];
+    let partnerIdx = 0;
+    function startPartnerTextRotation() {
+      const el = document.getElementById('header-partner-text');
+      if (!el) return;
+      setInterval(() => {
+        el.classList.add('partner-fade-out');
+        setTimeout(() => {
+          partnerIdx = (partnerIdx + 1) % partnerTexts.length;
+          el.textContent = partnerTexts[partnerIdx];
+          el.classList.remove('partner-fade-out');
+        }, 250);
+      }, 3600);
+    }
+
+    const VIP_PACK_CONFIG = {
+      starter: {
+        name: 'Starter Pack',
+        badge: 'STARTER PACK',
+        badgeClass: 'px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-dfx-blue/20 text-dfx-cyan border border-dfx-blue/40',
+        normalPrice: 50,
+        promoPrice: 5
+      },
+      recovery: {
+        name: 'Recovery Pack',
+        badge: 'RECOVERY PACK',
+        badgeClass: 'px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-dfx-red/20 text-dfx-crimson border border-dfx-red/40',
+        normalPrice: 150,
+        promoPrice: 15
+      },
+      compounding: {
+        name: 'Compounding Pack',
+        badge: 'COMPOUNDING PACK',
+        badgeClass: 'px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-dfx-gold/20 text-dfx-gold border border-dfx-gold/40',
+        normalPrice: 500,
+        promoPrice: 50
+      }
     };
 
-    function getVipPricingInfo(packKey, email, wa) {
-      const pack = VIP_PACKS[packKey] || VIP_PACKS.starter;
-      const eClean = (email || '').trim().toLowerCase();
-      const wClean = (wa || '').replace(/\D/g, '');
-      const isExisting = membersData.some(m =>
-        (eClean && m.email && m.email.toLowerCase() === eClean) ||
-        (wClean.length >= 8 && m.wa && m.wa.replace(/\D/g, '') === wClean)
-      );
-      const isNew = !isExisting;
-      return {
-        pack,
-        isNew,
-        price: isNew ? pack.firstMonthPrice : pack.normalPrice
-      };
+    const ADMIN_PAYMENT_INFO = {
+      BCA: { label: 'Bank BCA', accountNo: '5270 1234 5678', holder: 'Admin DjakartaFX', note: 'Transfer sesuai nominal unik & kirim bukti ke Admin.' },
+      MANDIRI: { label: 'Bank Mandiri', accountNo: '1240 0098 7654 3', holder: 'Admin DjakartaFX', note: 'Transfer bebas biaya admin dari aplikasi Livin.' },
+      BRI: { label: 'Bank BRI', accountNo: '0341 0100 5678 509', holder: 'Admin DjakartaFX', note: 'Transfer sesuai nominal melalui BRImo / ATM.' },
+      QRIS: { label: 'QRIS DjakartaFX', accountNo: 'NMID: ID1020260012345', holder: 'DjakartaFX Official', note: 'Scan QRIS via BCA, Mandiri, BRI, GoPay, OVO, atau DANA.' }
+    };
+
+    let selectedPaymentMethod = 'BCA';
+    let pendingVipRegistration = null;
+    const IDR_RATE = 14000;
+    const MEMBER_REMEMBER_KEY = 'dfx_member_remember_v1';
+
+    function formatIdr(amount) {
+      return 'Rp ' + Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function isExistingMemberByIdentity(email, wa) {
+      const cleanEmail = (email || '').trim().toLowerCase();
+      const cleanWa = (wa || '').replace(/\D/g, '');
+      return membersData.some(m => {
+        const mEmail = (m.email || '').trim().toLowerCase();
+        const mWa = (m.wa || '').replace(/\D/g, '');
+        return (cleanEmail && mEmail === cleanEmail) || (cleanWa && cleanWa.length >= 8 && mWa === cleanWa);
+      });
     }
 
     function updateVipPricingPreview() {
       if (authMode !== 'real') return;
       const packKey = document.getElementById('selected-vip-pack')?.value;
-      if (!packKey) return;
+      const pack = VIP_PACK_CONFIG[packKey];
+      if (!pack) return;
       const email = document.getElementById('input-email')?.value || '';
       const wa = document.getElementById('input-wa')?.value || '';
-      const { pack, isNew, price } = getVipPricingInfo(packKey, email, wa);
-
+      const exists = isExistingMemberByIdentity(email, wa);
       const box = document.getElementById('vip-pricing-summary');
-      const statusEl = document.getElementById('vip-pricing-status');
-      const amountEl = document.getElementById('vip-pricing-amount');
-      const noteEl = document.getElementById('vip-pricing-note');
-      const submitBtn = document.getElementById('auth-submit-btn');
-
-      if (!box) return;
-      box.classList.remove('hidden');
-      if (isNew) {
-        box.className = 'rounded-2xl bg-emerald-500/10 border border-emerald-500/40 p-2.5 text-[10.5px] leading-snug';
-        statusEl.className = 'font-extrabold text-emerald-400';
-        statusEl.textContent = 'Akun Baru • Diskon 90% Bulan Pertama';
-        amountEl.textContent = `$${price}`;
-        noteEl.textContent = `Bulan ke-1 cukup $${price}. Bulan berikutnya kembali harga normal $${pack.normalPrice}/bulan.`;
+      const status = document.getElementById('vip-pricing-status');
+      const amt = document.getElementById('vip-pricing-amount');
+      const note = document.getElementById('vip-pricing-note');
+      if (!box || !status || !amt || !note) return;
+      if (exists) {
+        box.className = 'rounded-2xl bg-amber-500/10 border border-amber-500/40 p-2.5 text-[10.5px] leading-snug';
+        status.className = 'font-extrabold text-dfx-gold';
+        status.textContent = 'Akun Terdaftar • Harga Normal Berlaku';
+        amt.textContent = `$${pack.normalPrice}`;
+        note.textContent = `Promo diskon 90% hanya berlaku untuk akun baru. Biaya normal: $${pack.normalPrice}/bln.`;
       } else {
-        box.className = 'rounded-2xl bg-amber-500/10 border border-dfx-gold/45 p-2.5 text-[10.5px] leading-snug';
-        statusEl.className = 'font-extrabold text-dfx-gold';
-        statusEl.textContent = 'Akun Terdaftar • Harga Normal';
-        amountEl.textContent = `$${price}`;
-        noteEl.textContent = `Email/WA sudah pernah terdaftar, sehingga dikenakan harga normal $${pack.normalPrice}/bulan.`;
+        box.className = 'rounded-2xl bg-emerald-500/10 border border-emerald-500/40 p-2.5 text-[10.5px] leading-snug';
+        status.className = 'font-extrabold text-emerald-400';
+        status.textContent = 'Akun Baru • Diskon 90% Bln Pertama';
+        amt.textContent = `$${pack.promoPrice}`;
+        note.textContent = `Bulan pertama $${pack.promoPrice} (≈ ${formatIdr(pack.promoPrice * IDR_RATE)}), bulan berikutnya normal $${pack.normalPrice}/bln.`;
       }
-      if (submitBtn) {
-        submitBtn.querySelector('span').textContent = `Lanjut Pembayaran ($${price})`;
-      }
+    }
+
+    function toggleVipPasswordVisibility() {
+      const inp = document.getElementById('input-vip-password');
+      const open = document.getElementById('vip-eye-icon');
+      const off = document.getElementById('vip-eye-off-icon');
+      if (!inp) return;
+      const isHidden = inp.type === 'password';
+      inp.type = isHidden ? 'text' : 'password';
+      open?.classList.toggle('hidden', isHidden);
+      off?.classList.toggle('hidden', !isHidden);
+    }
+
+    function toggleMemberLoginPassVisibility() {
+      const inp = document.getElementById('member-login-pass');
+      const open = document.getElementById('member-eye-icon');
+      const off = document.getElementById('member-eye-off-icon');
+      if (!inp) return;
+      const isHidden = inp.type === 'password';
+      inp.type = isHidden ? 'text' : 'password';
+      open?.classList.toggle('hidden', isHidden);
+      off?.classList.toggle('hidden', !isHidden);
     }
 
     function openMemberLoginForm() {
       document.getElementById('vip-packages-container')?.classList.add('hidden');
       document.getElementById('auth-form')?.classList.add('hidden');
       document.getElementById('vip-login-form')?.classList.remove('hidden');
-      document.getElementById('auth-subtitle').innerHTML = `
-        <h2 class="text-sm font-bold text-white">Login Akun VIP Member</h2>
-        <p class="text-[11px] text-slate-400 mt-0.5">Masuk menggunakan Email/WhatsApp &amp; Password terdaftar</p>
-      `;
-    }
-
-    function toggleMemberLoginPassVisibility() {
-      const input = document.getElementById('member-login-pass');
-      const eyeOn = document.getElementById('member-eye-icon');
-      const eyeOff = document.getElementById('member-eye-off-icon');
-      if (!input) return;
-      const show = input.type === 'password';
-      input.type = show ? 'text' : 'password';
-      eyeOn?.classList.toggle('hidden', show);
-      eyeOff?.classList.toggle('hidden', !show);
+      const sub = document.getElementById('auth-subtitle');
+      if (sub) {
+        sub.innerHTML = '<h2 class="text-sm font-bold text-white">Login Akun VIP Member</h2><p class="text-[11px] text-slate-400 mt-0.5">Masuk menggunakan Email/WA &amp; Password yang terdaftar</p>';
+      }
+      try {
+        const saved = JSON.parse(localStorage.getItem(MEMBER_REMEMBER_KEY) || 'null');
+        if (saved && saved.id && saved.password) {
+          document.getElementById('member-login-id').value = saved.id;
+          document.getElementById('member-login-pass').value = saved.password;
+          document.getElementById('member-login-remember').checked = true;
+        }
+      } catch (err) {}
     }
 
     function handleMemberLoginSubmit(e) {
       e.preventDefault();
-      const idVal = document.getElementById('member-login-id').value.trim().toLowerCase();
-      const passVal = document.getElementById('member-login-pass').value.trim();
-      const idDigits = idVal.replace(/\D/g, '');
-      const found = membersData.find(m =>
-        (m.email && m.email.toLowerCase() === idVal) ||
-        (idDigits.length >= 8 && m.wa && m.wa.replace(/\D/g, '') === idDigits)
-      );
-      if (!found || found.password !== passVal) {
-        showToast('Email/WA atau password salah!');
+      const loginId = document.getElementById('member-login-id').value.trim();
+      const loginPass = document.getElementById('member-login-pass').value.trim();
+      const remember = !!document.getElementById('member-login-remember')?.checked;
+      const cleanEmail = loginId.toLowerCase();
+      const cleanWa = loginId.replace(/\D/g, '');
+      const found = membersData.find(m => {
+        const mEmail = (m.email || '').trim().toLowerCase();
+        const mWa = (m.wa || '').replace(/\D/g, '');
+        const matchId = mEmail === cleanEmail || (cleanWa.length >= 6 && mWa === cleanWa);
+        return matchId && m.password === loginPass;
+      });
+      if (!found) {
+        showToast('Email/WA atau Password tidak ditemukan.');
         return;
       }
+      try {
+        if (remember) {
+          localStorage.setItem(MEMBER_REMEMBER_KEY, JSON.stringify({ id: loginId, password: loginPass }));
+        } else {
+          localStorage.removeItem(MEMBER_REMEMBER_KEY);
+        }
+      } catch (err) {}
       currentUser = {
         name: found.name,
         wa: found.wa,
         email: found.email,
         type: found.tier || 'VIP MEMBER'
       };
-      showToast(`Selamat datang kembali, ${found.name}!`);
       enterMainApp();
+      showToast(`Selamat datang kembali, ${found.name}!`);
     }
 
-    function toggleVipPasswordVisibility() {
-      const input = document.getElementById('input-vip-password');
-      const eyeOn = document.getElementById('vip-eye-icon');
-      const eyeOff = document.getElementById('vip-eye-off-icon');
-      if (!input) return;
-      const show = input.type === 'password';
-      input.type = show ? 'text' : 'password';
-      eyeOn?.classList.toggle('hidden', show);
-      eyeOff?.classList.toggle('hidden', !show);
+    function selectVipPack(packKey) {
+      const pack = VIP_PACK_CONFIG[packKey];
+      if (!pack) return;
+      document.getElementById('selected-vip-pack').value = packKey;
+      document.getElementById('vip-packages-container')?.classList.add('hidden');
+      document.getElementById('vip-login-form')?.classList.add('hidden');
+      document.getElementById('auth-form')?.classList.remove('hidden');
+      document.getElementById('vip-selected-header')?.classList.remove('hidden');
+      document.getElementById('vip-extra-fields')?.classList.remove('hidden');
+      document.getElementById('vip-password-field')?.classList.remove('hidden');
+      const passEl = document.getElementById('input-vip-password');
+      if (passEl) passEl.required = true;
+      const badge = document.getElementById('vip-selected-badge');
+      if (badge) {
+        badge.textContent = pack.badge;
+        badge.className = pack.badgeClass;
+      }
+      document.getElementById('vip-recovery-fields')?.classList.toggle('hidden', packKey !== 'recovery');
+      document.getElementById('vip-compounding-fields')?.classList.toggle('hidden', packKey !== 'compounding');
+      const reqRec = packKey === 'recovery';
+      const reqCmp = packKey === 'compounding';
+      const recEq = document.getElementById('input-recovery-equity');
+      const recCap = document.getElementById('input-recovery-capital');
+      const cmpCap = document.getElementById('input-compounding-capital');
+      if (recEq) recEq.required = reqRec;
+      if (recCap) recCap.required = reqRec;
+      if (cmpCap) cmpCap.required = reqCmp;
+
+      const sub = document.getElementById('auth-subtitle');
+      if (sub) {
+        sub.innerHTML = `<h2 class="text-sm font-bold text-white">Pendaftaran ${pack.name}</h2><p class="text-[11px] text-slate-400 mt-0.5">Lengkapi data diri &amp; lanjut ke metode pembayaran</p>`;
+      }
+      document.getElementById('auth-submit-btn').innerHTML = '<span>Lanjut ke Pembayaran</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>';
+      updateVipPricingPreview();
     }
 
     function backToVipPackages() {
       document.getElementById('selected-vip-pack').value = '';
-      document.getElementById('auth-form').classList.add('hidden');
+      document.getElementById('auth-form')?.classList.add('hidden');
       document.getElementById('vip-login-form')?.classList.add('hidden');
-      document.getElementById('vip-packages-container').classList.remove('hidden');
-      document.getElementById('vip-selected-header').classList.add('hidden');
-      document.getElementById('vip-pricing-summary').classList.add('hidden');
-      document.getElementById('vip-recovery-fields').classList.add('hidden');
-      document.getElementById('vip-compounding-fields').classList.add('hidden');
-      document.getElementById('auth-subtitle').innerHTML = `
-        <h2 class="text-sm font-bold text-white">Pilih Paket VIP Member DjakartaFX</h2>
-        <p class="text-[11px] text-slate-400 mt-0.5">Diskon 90% bulan pertama khusus akun baru terdaftar</p>
-      `;
-    }
-
-    function selectVipPack(packKey) {
-      const pack = VIP_PACKS[packKey];
-      if (!pack) return;
-      document.getElementById('selected-vip-pack').value = packKey;
-      document.getElementById('vip-packages-container').classList.add('hidden');
-      document.getElementById('auth-form').classList.remove('hidden');
-      document.getElementById('vip-selected-header').classList.remove('hidden');
-      const badgeEl = document.getElementById('vip-selected-badge');
-      badgeEl.textContent = pack.badge;
-      badgeEl.className = pack.badgeCls;
-
-      const recBox = document.getElementById('vip-recovery-fields');
-      const recEq = document.getElementById('input-recovery-equity');
-      const recCap = document.getElementById('input-recovery-capital');
-      const compBox = document.getElementById('vip-compounding-fields');
-      const compCap = document.getElementById('input-compounding-capital');
-
-      recBox.classList.toggle('hidden', packKey !== 'recovery');
-      recEq.required = packKey === 'recovery';
-      recCap.required = packKey === 'recovery';
-
-      compBox.classList.toggle('hidden', packKey !== 'compounding');
-      compCap.required = packKey === 'compounding';
-
-      document.getElementById('auth-subtitle').innerHTML = `
-        <h2 class="text-sm font-bold text-white">Lengkapi Data • ${pack.name}</h2>
-        <p class="text-[11px] text-slate-400 mt-0.5">Isi formulir &amp; password untuk aktivasi VIP Member</p>
-      `;
-      updateVipPricingPreview();
-    }
-
-    function switchAuthTab(mode) {
-      authMode = mode;
-      const tabDemo = document.getElementById('tab-demo-btn');
-      const tabReal = document.getElementById('tab-real-btn');
-      const subtitle = document.getElementById('auth-subtitle');
-      const submitBtn = document.getElementById('auth-submit-btn');
-      const extraFields = document.getElementById('vip-extra-fields');
-      const cityInput = document.getElementById('input-city');
-      const passField = document.getElementById('vip-password-field');
-      const passInput = document.getElementById('input-vip-password');
-      const pkgContainer = document.getElementById('vip-packages-container');
-      const authForm = document.getElementById('auth-form');
-
-      document.getElementById('vip-login-form')?.classList.add('hidden');
-      if (mode === 'demo') {
-        tabDemo.className = 'py-2 px-2 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-dfx-navy to-dfx-blue text-white border border-dfx-gold/30 shadow-md';
-        tabReal.className = 'py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all';
-        subtitle.innerHTML = `
-          <h2 class="text-sm font-bold text-white">Akses Journal Gratis DjakartaFX &amp; Chart Real-Time</h2>
-          <p class="text-[11px] text-slate-400 mt-0.5">Coba fitur lengkap DjakartaFX dengan fitur VIP Member</p>
-        `;
-        submitBtn.querySelector('span').textContent = 'Mulai Uji Coba Demo';
-        pkgContainer?.classList.add('hidden');
-        authForm?.classList.remove('hidden');
-        document.getElementById('vip-selected-header')?.classList.add('hidden');
-        document.getElementById('vip-pricing-summary')?.classList.add('hidden');
-        document.getElementById('vip-recovery-fields')?.classList.add('hidden');
-        document.getElementById('vip-compounding-fields')?.classList.add('hidden');
-        document.getElementById('input-recovery-equity').required = false;
-        document.getElementById('input-recovery-capital').required = false;
-        document.getElementById('input-compounding-capital').required = false;
-        extraFields?.classList.add('hidden');
-        if (cityInput) cityInput.required = false;
-        passField?.classList.add('hidden');
-        if (passInput) passInput.required = false;
-      } else {
-        tabReal.className = 'py-2 px-2 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-dfx-red to-red-700 text-white border border-dfx-gold/30 shadow-md';
-        tabDemo.className = 'py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all';
-        extraFields?.classList.remove('hidden');
-        if (cityInput) cityInput.required = true;
-        passField?.classList.remove('hidden');
-        if (passInput) passInput.required = true;
-        backToVipPackages();
+      document.getElementById('vip-packages-container')?.classList.remove('hidden');
+      document.getElementById('vip-selected-header')?.classList.add('hidden');
+      document.getElementById('vip-pricing-summary')?.classList.add('hidden');
+      document.getElementById('vip-recovery-fields')?.classList.add('hidden');
+      document.getElementById('vip-compounding-fields')?.classList.add('hidden');
+      const sub = document.getElementById('auth-subtitle');
+      if (sub) {
+        sub.innerHTML = '<h2 class="text-sm font-bold text-white">Pilih Paket Member VIP DjakartaFX</h2><p class="text-[11px] text-slate-400 mt-0.5">Diskon 90% bulan pertama khusus pendaftar akun baru</p>';
       }
     }
 
-    let pendingVipRegistration = null;
-    let selectedPaymentMethod = 'BCA';
-    const ADMIN_PAYMENT_ACCOUNTS = {
-      BCA: { bank: 'Bank BCA', number: '123 456 7890', holder: 'ADMIN DJAKARTAFX' },
-      MANDIRI: { bank: 'Bank Mandiri', number: '123 00 9876543 2', holder: 'ADMIN DJAKARTAFX' },
-      BRI: { bank: 'Bank BRI', number: '0012 01 002345 50 1', holder: 'ADMIN DJAKARTAFX' },
-      QRIS: { bank: 'QRIS DjakartaFX', number: 'ID102026DJAKARTAFX', holder: 'ADMIN DJAKARTAFX' }
-    };
-
-    function formatIdrFromUsd(usd) {
-      return 'Rp ' + (Number(usd || 0) * 14000).toLocaleString('id-ID');
-    }
-
-    function openPaymentModal() {
-      if (!pendingVipRegistration) return;
-      document.getElementById('pay-pack-name').textContent = pendingVipRegistration.pack.toUpperCase();
+    function openPaymentModal(reg) {
+      pendingVipRegistration = reg;
+      document.getElementById('pay-pack-name').textContent = reg.packBadge;
       const promoBadge = document.getElementById('pay-promo-badge');
-      if (pendingVipRegistration.isFirstMonthPromo) {
-        promoBadge.textContent = 'DISKON 90% BLN 1';
-        promoBadge.className = 'px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/35 text-emerald-400 text-[8.5px] font-black';
-      } else {
-        promoBadge.textContent = 'HARGA NORMAL';
-        promoBadge.className = 'px-1.5 py-0.5 rounded bg-amber-500/20 border border-dfx-gold/40 text-dfx-gold text-[8.5px] font-black';
+      if (promoBadge) {
+        if (reg.isNewAccount) {
+          promoBadge.textContent = 'DISKON 90% BLN 1';
+          promoBadge.className = 'px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/35 text-emerald-400 text-[8.5px] font-black';
+        } else {
+          promoBadge.textContent = 'HARGA NORMAL';
+          promoBadge.className = 'px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-500/35 text-dfx-gold text-[8.5px] font-black';
+        }
       }
-      document.getElementById('pay-total-usd').textContent = pendingVipRegistration.packPrice;
-      document.getElementById('pay-total-idr').textContent = `≈ ${formatIdrFromUsd(pendingVipRegistration.priceUsd)} (rate 14.000)`;
-      selectPaymentMethod(selectedPaymentMethod || 'BCA');
+      document.getElementById('pay-total-usd').textContent = `$${reg.amountUsd}`;
+      document.getElementById('pay-total-idr').textContent = `≈ ${formatIdr(reg.amountUsd * IDR_RATE)} (rate 14.000)`;
+      selectPaymentMethod('BCA');
       document.getElementById('payment-modal')?.classList.remove('hidden');
     }
 
@@ -3767,89 +3843,140 @@
         btn.className = active
           ? 'pay-method-btn w-full flex items-center justify-between p-2.5 rounded-xl bg-dfx-black border border-dfx-gold/60 text-left transition-all'
           : 'pay-method-btn w-full flex items-center justify-between p-2.5 rounded-xl bg-dfx-black border border-slate-800 hover:border-slate-700 text-left transition-all';
-        const chk = btn.querySelector('.pay-check');
-        if (chk) chk.classList.toggle('hidden', !active);
+        btn.querySelector('.pay-check')?.classList.toggle('hidden', !active);
       });
-      const acc = ADMIN_PAYMENT_ACCOUNTS[method] || ADMIN_PAYMENT_ACCOUNTS.BCA;
+      const info = ADMIN_PAYMENT_INFO[method] || ADMIN_PAYMENT_INFO.BCA;
       const box = document.getElementById('payment-detail-box');
       if (!box) return;
       if (method === 'QRIS') {
         box.innerHTML = `
           <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold text-dfx-cyan">Scan QRIS Resmi</span>
-            <span class="text-[9.5px] text-slate-300 font-semibold">${acc.holder}</span>
+            <span class="text-[10.5px] font-extrabold text-dfx-gold">${info.label}</span>
+            <span class="text-[9px] text-emerald-400 font-bold">Instant Scan</span>
           </div>
-          <div class="bg-white rounded-xl p-3 flex flex-col items-center justify-center gap-1.5">
-            <svg class="w-28 h-28" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="29" height="29" fill="#FFFFFF"/>
-              <rect x="2" y="2" width="7" height="7" fill="#0B0F19"/><rect x="3" y="3" width="5" height="5" fill="#FFFFFF"/><rect x="4" y="4" width="3" height="3" fill="#0B0F19"/>
-              <rect x="20" y="2" width="7" height="7" fill="#0B0F19"/><rect x="21" y="3" width="5" height="5" fill="#FFFFFF"/><rect x="22" y="4" width="3" height="3" fill="#0B0F19"/>
-              <rect x="2" y="20" width="7" height="7" fill="#0B0F19"/><rect x="3" y="21" width="5" height="5" fill="#FFFFFF"/><rect x="4" y="22" width="3" height="3" fill="#0B0F19"/>
-              <rect x="11" y="3" width="2" height="2" fill="#0B0F19"/><rect x="15" y="3" width="2" height="4" fill="#0B0F19"/><rect x="11" y="7" width="3" height="2" fill="#0B0F19"/>
-              <rect x="3" y="11" width="3" height="2" fill="#0B0F19"/><rect x="8" y="11" width="4" height="2" fill="#0B0F19"/><rect x="14" y="11" width="5" height="2" fill="#0B0F19"/><rect x="21" y="11" width="6" height="2" fill="#0B0F19"/>
-              <rect x="3" y="15" width="5" height="2" fill="#0B0F19"/><rect x="10" y="15" width="2" height="4" fill="#0B0F19"/><rect x="14" y="15" width="4" height="3" fill="#0B0F19"/><rect x="20" y="15" width="3" height="2" fill="#0B0F19"/><rect x="25" y="15" width="2" height="4" fill="#0B0F19"/>
-              <rect x="11" y="21" width="4" height="2" fill="#0B0F19"/><rect x="17" y="20" width="3" height="3" fill="#0B0F19"/><rect x="22" y="21" width="5" height="2" fill="#0B0F19"/>
-              <rect x="11" y="25" width="6" height="2" fill="#0B0F19"/><rect x="19" y="25" width="4" height="2" fill="#0B0F19"/><rect x="25" y="24" width="2" height="3" fill="#0B0F19"/>
-            </svg>
-            <span class="text-[9.5px] font-mono font-bold text-slate-900">NMID: ${acc.number}</span>
+          <div class="flex items-center gap-3">
+            <div class="w-16 h-16 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 36 36" class="w-full h-full" fill="#000000">
+                <rect x="2" y="2" width="10" height="10" fill="none" stroke="#000" stroke-width="2.5"/>
+                <rect x="5" y="5" width="4" height="4"/>
+                <rect x="24" y="2" width="10" height="10" fill="none" stroke="#000" stroke-width="2.5"/>
+                <rect x="27" y="5" width="4" height="4"/>
+                <rect x="2" y="24" width="10" height="10" fill="none" stroke="#000" stroke-width="2.5"/>
+                <rect x="5" y="27" width="4" height="4"/>
+                <rect x="16" y="4" width="3" height="3"/><rect x="16" y="10" width="3" height="3"/>
+                <rect x="15" y="16" width="6" height="6"/><rect x="24" y="16" width="3" height="3"/>
+                <rect x="30" y="18" width="3" height="5"/><rect x="16" y="26" width="4" height="4"/>
+                <rect x="24" y="24" width="4" height="3"/><rect x="30" y="28" width="4" height="4"/>
+              </svg>
+            </div>
+            <div class="min-w-0 text-[10px] text-slate-300 space-y-0.5">
+              <p class="font-bold text-white">${info.holder}</p>
+              <p class="font-mono text-[9.5px] text-dfx-cyan">${info.accountNo}</p>
+              <p class="text-[9.5px] text-slate-400 leading-snug">${info.note}</p>
+            </div>
           </div>
         `;
       } else {
         box.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <span class="text-[10px] font-bold text-dfx-cyan block">${acc.bank}</span>
-              <span class="text-sm font-mono font-black text-white tracking-wider">${acc.number}</span>
-              <span class="block text-[10px] text-slate-300">a.n. ${acc.holder}</span>
-            </div>
-            <button type="button" onclick="copyPaymentAccount('${acc.number}')" class="px-2.5 py-1.5 rounded-lg bg-dfx-gold/20 border border-dfx-gold/40 text-dfx-gold text-[10px] font-bold shrink-0">Salin</button>
+          <div class="flex items-center justify-between">
+            <span class="text-[10.5px] font-extrabold text-dfx-gold">${info.label}</span>
+            <button type="button" onclick="copyBankNumber('${info.accountNo.replace(/\s+/g, '')}', '${info.label}')" class="px-2 py-0.5 rounded-lg bg-dfx-blue/25 border border-dfx-blue/40 text-dfx-cyan text-[9.5px] font-bold">Salin No. Rek</button>
           </div>
+          <p class="text-sm font-mono font-black text-white tracking-wider">${info.accountNo}</p>
+          <p class="text-[10px] text-slate-300">a.n. <strong class="text-white">${info.holder}</strong></p>
+          <p class="text-[9.5px] text-slate-400">${info.note}</p>
         `;
       }
     }
 
-    function copyPaymentAccount(num) {
-      const clean = String(num || '').replace(/\s+/g, '');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(clean).catch(() => {});
-      }
-      showToast('Nomor rekening disalin!');
+    function copyBankNumber(num, label) {
+      if (navigator.clipboard) navigator.clipboard.writeText(num).catch(() => {});
+      showToast(`No. rekening ${label} disalin!`);
     }
 
     function confirmVipPayment() {
       if (!pendingVipRegistration) return;
       const reg = pendingVipRegistration;
-      membersData.unshift({
+      const existingIdx = membersData.findIndex(m =>
+        (m.email && m.email.toLowerCase() === reg.email.toLowerCase()) ||
+        (m.wa && m.wa.replace(/\D/g, '') === reg.wa.replace(/\D/g, ''))
+      );
+      const memberRecord = {
         name: reg.name,
         email: reg.email,
         wa: reg.wa,
         password: reg.password,
         tier: 'VIP MEMBER',
-        status: 'Menunggu Verifikasi',
-        pack: reg.pack,
-        packPrice: reg.packPrice,
-        isFirstMonthPromo: reg.isFirstMonthPromo,
+        status: 'Aktif',
+        packLabel: reg.packBadge,
+        priceNote: `$${reg.amountUsd} (${reg.isNewAccount ? 'Promo 90%' : 'Normal'})`,
         paymentMethod: selectedPaymentMethod,
+        paymentStatus: 'Menunggu Verifikasi',
         city: reg.city,
         experience: reg.experience,
         target: reg.target,
-        recoveryEquity: reg.recoveryEquity,
-        recoveryCapital: reg.recoveryCapital,
-        compoundingCapital: reg.compoundingCapital
-      });
+        recoveryEquity: reg.recoveryEquity || '',
+        recoveryCapital: reg.recoveryCapital || '',
+        compoundingCapital: reg.compoundingCapital || ''
+      };
+      if (existingIdx >= 0) {
+        membersData[existingIdx] = { ...membersData[existingIdx], ...memberRecord };
+      } else {
+        membersData.unshift(memberRecord);
+      }
       currentUser = {
         name: reg.name,
         wa: reg.wa,
         email: reg.email,
-        city: reg.city,
-        experience: reg.experience,
-        target: reg.target,
         type: 'VIP MEMBER'
       };
-      pendingVipRegistration = null;
       closePaymentModal();
+      pendingVipRegistration = null;
       enterMainApp();
-      showToast(`Pembayaran via ${selectedPaymentMethod} dicatat! Akun ${reg.pack} aktif.`);
+      showToast(`Pembayaran ${selectedPaymentMethod} dikirim! Menunggu verifikasi Admin.`);
+    }
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      const demoBtn = document.getElementById('tab-demo-btn');
+      const realBtn = document.getElementById('tab-real-btn');
+      const sub = document.getElementById('auth-subtitle');
+      const submitBtn = document.getElementById('auth-submit-btn');
+      const extraFields = document.getElementById('vip-extra-fields');
+      const cityInput = document.getElementById('input-city');
+      const pkgBox = document.getElementById('vip-packages-container');
+      const authForm = document.getElementById('auth-form');
+      const loginForm = document.getElementById('vip-login-form');
+      const passInput = document.getElementById('input-vip-password');
+      const recEq = document.getElementById('input-recovery-equity');
+      const recCap = document.getElementById('input-recovery-capital');
+      const cmpCap = document.getElementById('input-compounding-capital');
+
+      if (mode === 'demo') {
+        demoBtn.className = 'py-2 px-2 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-dfx-navy to-dfx-blue text-white border border-dfx-gold/30 shadow-md';
+        realBtn.className = 'py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all';
+        sub.innerHTML = '<h2 class="text-sm font-bold text-white">Akses Journal Gratis DjakartaFX &amp; Chart Real-Time</h2><p class="text-[11px] text-slate-400 mt-0.5">Coba fitur lengkap DjakartaFX dengan fitur VIP Member</p>';
+        submitBtn.innerHTML = '<span>Mulai Uji Coba Demo</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>';
+        pkgBox?.classList.add('hidden');
+        loginForm?.classList.add('hidden');
+        authForm?.classList.remove('hidden');
+        extraFields?.classList.add('hidden');
+        document.getElementById('vip-selected-header')?.classList.add('hidden');
+        document.getElementById('vip-pricing-summary')?.classList.add('hidden');
+        document.getElementById('vip-password-field')?.classList.add('hidden');
+        document.getElementById('vip-recovery-fields')?.classList.add('hidden');
+        document.getElementById('vip-compounding-fields')?.classList.add('hidden');
+        if (cityInput) cityInput.required = false;
+        if (passInput) passInput.required = false;
+        if (recEq) recEq.required = false;
+        if (recCap) recCap.required = false;
+        if (cmpCap) cmpCap.required = false;
+      } else {
+        realBtn.className = 'py-2 px-2 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-dfx-blue to-dfx-red text-white border border-dfx-gold/30 shadow-md';
+        demoBtn.className = 'py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all';
+        if (cityInput) cityInput.required = true;
+        backToVipPackages();
+      }
     }
 
     function handleAuthSubmit(e) {
@@ -3857,274 +3984,256 @@
       const name = document.getElementById('input-name').value.trim();
       const wa = document.getElementById('input-wa').value.trim();
       const email = document.getElementById('input-email').value.trim();
+      if (!name || !wa || !email) return;
 
-      if (authMode === 'real') {
-        const packKey = document.getElementById('selected-vip-pack')?.value;
-        if (!packKey) {
-          showToast('Pilih salah satu paket VIP terlebih dahulu!');
-          return;
-        }
-        const city = document.getElementById('input-city')?.value.trim() || '-';
-        const experience = document.getElementById('input-experience')?.value || '-';
-        const target = document.getElementById('input-target')?.value.trim() || '-';
-        const vipPassword = document.getElementById('input-vip-password')?.value.trim() || 'vip2026';
-        const { pack, isNew, price } = getVipPricingInfo(packKey, email, wa);
-
-        const recoveryEquity = packKey === 'recovery' ? (document.getElementById('input-recovery-equity')?.value.trim() || '') : '';
-        const recoveryCapital = packKey === 'recovery' ? (document.getElementById('input-recovery-capital')?.value.trim() || '') : '';
-        const compoundingCapital = packKey === 'compounding' ? (document.getElementById('input-compounding-capital')?.value.trim() || '') : '';
-
-        pendingVipRegistration = {
-          name,
-          email,
-          wa,
-          password: vipPassword,
-          pack: pack.name,
-          packPrice: `$${price}`,
-          priceUsd: price,
-          isFirstMonthPromo: isNew,
-          city,
-          experience,
-          target,
-          recoveryEquity,
-          recoveryCapital,
-          compoundingCapital
-        };
-        openPaymentModal();
+      if (authMode === 'demo') {
+        currentUser = { name, wa, email, type: 'DEMO' };
+        enterMainApp();
         return;
       }
 
-      currentUser = {
-        name,
-        wa,
-        email,
-        type: 'DEMO'
-      };
-      enterMainApp();
+      const packKey = document.getElementById('selected-vip-pack')?.value;
+      const pack = VIP_PACK_CONFIG[packKey];
+      if (!pack) {
+        showToast('Silakan pilih paket terlebih dahulu.');
+        return;
+      }
+      const password = document.getElementById('input-vip-password')?.value.trim() || '';
+      if (password.length < 4) {
+        showToast('Password minimal 4 karakter.');
+        return;
+      }
+      const city = document.getElementById('input-city')?.value.trim() || '';
+      const experience = document.getElementById('input-experience')?.value || '';
+      const target = document.getElementById('input-target')?.value.trim() || '';
+      const recoveryEquity = document.getElementById('input-recovery-equity')?.value.trim() || '';
+      const recoveryCapital = document.getElementById('input-recovery-capital')?.value.trim() || '';
+      const compoundingCapital = document.getElementById('input-compounding-capital')?.value.trim() || '';
+      const isNewAccount = !isExistingMemberByIdentity(email, wa);
+      const amountUsd = isNewAccount ? pack.promoPrice : pack.normalPrice;
+
+      openPaymentModal({
+        name, wa, email, password, city, experience, target,
+        recoveryEquity, recoveryCapital, compoundingCapital,
+        packKey, packBadge: pack.badge,
+        isNewAccount, amountUsd
+      });
     }
 
     function enterInstantDemo() {
       currentUser = {
         name: 'Tamu Demo',
-        wa: '0812-0000-0000',
-        email: 'guest@djakartafx.co.id',
+        wa: '0812-8888-9999',
+        email: 'tamu@djakartafx.co.id',
         type: 'GUEST'
       };
       enterMainApp();
     }
 
-    function isRestrictedTier() {
-      return currentUser.type === 'DEMO' || currentUser.type === 'GUEST';
+    function isNavLockedForUser(tab) {
+      if (currentRole === 'admin' || currentRole === 'educator') return false;
+      const t = currentUser.type;
+      if (t === 'VIP MEMBER') return false;
+      if (t === 'DEMO') return tab !== 'journal';
+      if (t === 'GUEST') return tab !== 'store' && tab !== 'setting';
+      return false;
     }
 
-    function getNavAllowed(tabName) {
-      if (currentUser.type === 'VIP MEMBER') return true;
-      if (currentUser.type === 'DEMO') return tabName === 'home' || tabName === 'journal' || tabName === 'setting';
-      if (currentUser.type === 'GUEST') return tabName === 'home' || tabName === 'setting';
-      return true;
-    }
-
-    function applyTierLocks() {
-      const restricted = isRestrictedTier();
-      const homeView = document.getElementById('view-home');
-      const homeOverlay = document.getElementById('home-lock-overlay');
-      const homeLockTitle = document.getElementById('home-lock-title');
-      const homeLockDesc = document.getElementById('home-lock-desc');
-      const homeSecBtn = document.getElementById('home-lock-secondary-btn');
-
-      if (homeView && homeOverlay) {
-        homeView.classList.toggle('dfx-locked-view', restricted);
-        homeOverlay.classList.toggle('hidden', !restricted);
-        if (currentUser.type === 'DEMO') {
-          if (homeLockTitle) homeLockTitle.textContent = 'Home Terkunci (Mode Demo)';
-          if (homeLockDesc) homeLockDesc.innerHTML = 'Mode <b class="text-dfx-gold">Uji Coba Demo</b> hanya dapat mengakses <b>Journal</b> &amp; <b>Settings</b>. Upgrade ke VIP untuk membuka seluruh fitur.';
-          if (homeSecBtn) homeSecBtn.classList.remove('hidden');
-        } else if (currentUser.type === 'GUEST') {
-          if (homeLockTitle) homeLockTitle.textContent = 'Home Terkunci (Mode Tamu)';
-          if (homeLockDesc) homeLockDesc.innerHTML = 'Akun <b class="text-dfx-gold">Tamu Demo</b> hanya dapat mengakses halaman <b>Settings</b>. Daftar <b>VIP Member</b> untuk membuka semua fitur.';
-          if (homeSecBtn) homeSecBtn.classList.add('hidden');
-        }
+    function getLockModalCopy(tab) {
+      if (currentUser.type === 'DEMO') {
+        return {
+          title: 'Khusus VIP Member',
+          desc: 'Akun Uji Coba Demo hanya membuka tab Journal & E-Book. Upgrade ke VIP Member untuk membuka seluruh fitur lengkap DjakartaFX.'
+        };
       }
-
-      document.querySelectorAll('.nav-item').forEach(btn => {
-        const nav = btn.dataset.nav;
-        const allowed = getNavAllowed(nav);
-        const existingBadge = btn.querySelector('.dfx-nav-lock-badge');
-        btn.classList.toggle('dfx-nav-locked', !allowed);
-        if (!allowed && !existingBadge) {
-          const badge = document.createElement('span');
-          badge.className = nav === 'tanya' ? 'dfx-nav-lock-badge dfx-fab-lock-badge' : 'dfx-nav-lock-badge';
-          badge.textContent = '🔒';
-          btn.appendChild(badge);
-        } else if (allowed && existingBadge) {
-          existingBadge.remove();
-        }
-      });
+      return {
+        title: 'Fitur Tamu Terbatas',
+        desc: 'Akun Tamu Demo hanya bisa mengakses Merchandise Store. Daftar Demo untuk membuka Journal atau daftar VIP Member untuk akses penuh.'
+      };
     }
 
-    function openLockModal(tabName) {
-      const labels = {
-        home: 'Home & Market Live',
-        journal: 'Journal & E-Book Academy',
-        tanya: 'Tanya Djakarta AI',
-        store: 'DjakartaFX Store',
-        chart: 'Chart Real-Time',
-        signal: 'Radar Signal',
-        news: 'Breaking News & Kalender',
-        educators: 'Watchlist Educator',
-        events: 'Jadwal Event'
-      };
-      const tierLabel = currentUser.type === 'DEMO' ? 'Uji Coba Demo' : 'Tamu Demo';
-      const allowNote = currentUser.type === 'DEMO' ? 'Journal dan Settings' : 'Settings';
-      document.getElementById('lock-modal-title').textContent = `${labels[tabName] || 'Fitur'} Terkunci`;
-      document.getElementById('lock-modal-desc').innerHTML = `Akun <b>${tierLabel}</b> hanya bisa mengakses <b>${allowNote}</b>. Upgrade ke <b class="text-dfx-gold">VIP Member</b> untuk membuka semua fitur DjakartaFX.`;
+    function openLockModal(tab) {
+      const copy = getLockModalCopy(tab);
+      document.getElementById('lock-modal-title').textContent = copy.title;
+      document.getElementById('lock-modal-desc').textContent = copy.desc;
       document.getElementById('lock-modal')?.classList.remove('hidden');
     }
-
     function closeLockModal() {
       document.getElementById('lock-modal')?.classList.add('hidden');
     }
 
     function openUpgradeToVip() {
       closeLockModal();
-      logoutToSplash();
+      document.getElementById('main-app')?.classList.add('hidden');
+      const splash = document.getElementById('splash-screen');
+      if (splash) splash.classList.remove('hidden', 'opacity-0');
       switchAuthTab('real');
     }
 
+    function applyAccessLocks() {
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const nav = btn.dataset.nav;
+        const locked = isNavLockedForUser(nav);
+        btn.classList.toggle('dfx-nav-locked', locked);
+        btn.querySelector('.dfx-nav-lock-badge')?.remove();
+        if (locked) {
+          const badge = document.createElement('span');
+          badge.className = nav === 'tanya' ? 'dfx-nav-lock-badge dfx-fab-lock-badge' : 'dfx-nav-lock-badge';
+          badge.textContent = '🔒';
+          btn.appendChild(badge);
+        }
+      });
+
+      const homeView = document.getElementById('view-home');
+      const overlay = document.getElementById('home-lock-overlay');
+      const homeLocked = isNavLockedForUser('home');
+      if (homeView && overlay) {
+        homeView.classList.toggle('dfx-locked-view', homeLocked);
+        overlay.classList.toggle('hidden', !homeLocked);
+        const secBtn = document.getElementById('home-lock-secondary-btn');
+        if (secBtn) {
+          if (currentUser.type === 'DEMO') {
+            secBtn.textContent = 'Buka Journal';
+            secBtn.onclick = () => switchTab('journal');
+          } else {
+            secBtn.textContent = 'Buka Store';
+            secBtn.onclick = () => switchTab('store');
+          }
+        }
+      }
+    }
+
     function enterMainApp() {
+      const splash = document.getElementById('splash-screen');
+      const mainApp = document.getElementById('main-app');
+
       document.getElementById('home-user-name').textContent = currentUser.name;
+      document.getElementById('home-account-type').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-dfx-gold"></span> ${currentUser.type === 'VIP MEMBER' ? 'VIP Member' : currentUser.type === 'DEMO' ? 'Demo Account' : 'Tamu Demo'}`;
+      document.getElementById('header-badge').textContent = currentUser.type === 'VIP MEMBER' ? 'VIP' : currentUser.type === 'DEMO' ? 'DEMO' : 'GUEST';
       document.getElementById('setting-user-name').textContent = currentUser.name;
       document.getElementById('setting-user-email').textContent = currentUser.email;
       document.getElementById('setting-user-wa').textContent = currentUser.wa;
-      document.getElementById('header-badge').textContent = currentUser.type;
 
-      const accEl = document.getElementById('home-account-type');
-      if (currentUser.type === 'VIP MEMBER') {
-        accEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> VIP Member`;
-        accEl.className = 'inline-flex items-center gap-1 text-[11px] font-bold text-emerald-400';
-      } else if (currentUser.type === 'DEMO') {
-        accEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-dfx-gold"></span> Demo Account`;
-        accEl.className = 'inline-flex items-center gap-1 text-[11px] font-bold text-dfx-gold';
-      } else {
-        accEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Tamu Demo`;
-        accEl.className = 'inline-flex items-center gap-1 text-[11px] font-bold text-slate-300';
-      }
-
-      const splash = document.getElementById('splash-screen');
-      splash.style.opacity = '0';
+      splash.classList.add('opacity-0');
       setTimeout(() => {
         splash.classList.add('hidden');
-        document.getElementById('main-app').classList.remove('hidden');
-        applyTierLocks();
-        if (currentUser.type === 'DEMO') {
-          switchTab('journal');
-        } else if (currentUser.type === 'GUEST') {
-          switchTab('setting');
-        } else {
-          switchTab('home');
-        }
+        mainApp.classList.remove('hidden');
         renderHomeLiveChart();
         renderHomeRunningSignals();
         renderSignals('ALL');
+        renderEbookShelf();
         renderMasterJournal('TODAY');
         renderWatchlistEducators();
         renderHomeNextEvent();
         renderEventsList('ALL');
-        renderLiveNewsWire();
-        renderEconomicCalendar();
-        fetchRealtimeNews();
-        calculateLot();
-      }, 300);
+        applyAccessLocks();
+        if (currentUser.type === 'DEMO') {
+          switchTab('journal');
+        } else if (currentUser.type === 'GUEST') {
+          switchTab('store');
+        } else {
+          switchTab('home');
+        }
+      }, 320);
     }
 
     function logoutToSplash() {
       document.getElementById('main-app').classList.add('hidden');
       const splash = document.getElementById('splash-screen');
-      splash.classList.remove('hidden');
-      splash.style.opacity = '1';
+      splash.classList.remove('hidden', 'opacity-0');
     }
 
-    function switchTab(tabName) {
-      const targetTab = (tabName === 'educator-profile') ? 'educators' : tabName;
-      if (isRestrictedTier() && !getNavAllowed(targetTab)) {
-        openLockModal(targetTab);
+    function switchTab(tab) {
+      if (isNavLockedForUser(tab)) {
+        openLockModal(tab);
         return;
       }
-
-      const views = ['home', 'journal', 'tanya', 'store', 'setting', 'chart', 'signal', 'news', 'educators', 'educator-profile', 'events'];
-      views.forEach(v => {
-        const el = document.getElementById(`view-${v}`);
-        if (el) el.classList.toggle('hidden', v !== tabName);
+      const tabs = ['home', 'chart', 'signal', 'news', 'educators', 'educator-profile', 'events', 'journal', 'tanya', 'store', 'setting'];
+      tabs.forEach(t => {
+        const el = document.getElementById(`view-${t}`);
+        if (el) el.classList.toggle('hidden', t !== tab);
       });
 
-      const activeNav = (['chart', 'signal', 'news', 'educators', 'educator-profile', 'events'].includes(tabName)) ? 'home' : tabName;
+      const activeNav = (tab === 'chart' || tab === 'signal' || tab === 'news' || tab === 'educators' || tab === 'educator-profile' || tab === 'events') ? 'home' : tab;
       document.querySelectorAll('.nav-item').forEach(btn => {
-        const nav = btn.dataset.nav;
-        if (nav === 'tanya') return;
-        if (nav === activeNav) {
-          btn.classList.add('text-dfx-gold');
-          btn.classList.remove('text-slate-400');
-          btn.querySelector('span')?.classList.add('font-bold');
-        } else {
-          btn.classList.remove('text-dfx-gold');
-          btn.classList.add('text-slate-400');
-          btn.querySelector('span')?.classList.remove('font-bold');
-        }
+        if (btn.dataset.nav === 'tanya') return;
+        const isActive = btn.dataset.nav === activeNav;
+        btn.classList.toggle('text-dfx-gold', isActive);
+        btn.classList.toggle('text-slate-400', !isActive);
       });
 
-      document.getElementById('content-area').scrollTo({ top: 0, behavior: 'smooth' });
+      const content = document.getElementById('content-area');
+      if (content) content.scrollTop = 0;
 
-      if (tabName === 'home') renderHomeLiveChart();
-      if (tabName === 'chart') renderFullTradingViewWidget();
-      if (tabName === 'news') {
+      if (tab === 'home') {
+        const homeChartEl = document.getElementById('tv-home-chart');
+        if (homeChartEl && !homeChartEl.querySelector('iframe')) {
+          setTimeout(() => renderHomeLiveChart(), 80);
+        }
+      }
+      if (tab === 'chart') setTimeout(() => renderFullTradingViewWidget(), 80);
+      if (tab === 'news') {
         renderLiveNewsWire();
         renderEconomicCalendar();
         fetchRealtimeNews();
-        loadNewsTimelineWidget();
+        initNewsTimelineWidget();
       }
-      if (tabName === 'tanya') {
-        setTimeout(() => {
-          const chatBox = document.getElementById('chat-messages');
-          if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-        }, 60);
-      }
+    }
+
+    function initNewsTimelineWidget() {
+      const container = document.getElementById('tv-news-timeline-container');
+      if (!container || container.childElementCount > 0) return;
+      const script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-timeline.js';
+      script.async = true;
+      script.innerHTML = JSON.stringify({
+        feedMode: 'market',
+        market: 'forex',
+        isTransparent: true,
+        displayMode: 'regular',
+        width: '100%',
+        height: '100%',
+        colorTheme: 'dark',
+        locale: 'id'
+      });
+      container.appendChild(script);
     }
 
     function renderSignals(filter = 'ALL') {
       const container = document.getElementById('signal-list-container');
       if (!container) return;
       const list = filter === 'ALL' ? signalsData : signalsData.filter(s => s.status === filter);
+      if (list.length === 0) {
+        container.innerHTML = '<div class="rounded-2xl bg-dfx-surface border border-slate-800 p-4 text-center text-[11px] text-slate-400">Belum ada signal pada kategori ini.</div>';
+        return;
+      }
       container.innerHTML = list.map(s => {
         const isBuy = s.action.includes('BUY');
-        const actionBadge = isBuy ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' : 'bg-dfx-red/20 text-dfx-crimson border-dfx-red/40';
-        const statusBadge = s.status === 'HIT TP'
-          ? 'bg-emerald-500/15 text-emerald-400'
-          : (s.status === 'RUNNING' ? 'bg-dfx-blue/25 text-dfx-cyan' : 'bg-dfx-gold/20 text-dfx-gold');
-
+        const badgeClass = isBuy ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/35' : 'bg-dfx-red/20 text-dfx-crimson border-dfx-red/40';
         return `
-          <div class="bg-dfx-surface border border-slate-800 rounded-2xl p-3.5 space-y-2.5 shadow-md">
+          <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-3.5 space-y-2.5">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="text-sm font-black text-white">${s.pair}</span>
-                <span class="px-2 py-0.5 rounded-lg border text-[10px] font-black ${actionBadge}">${s.action}</span>
+                <span class="px-2 py-0.5 rounded border text-[9px] font-black ${badgeClass}">${s.action}</span>
               </div>
-              <span class="px-2 py-0.5 rounded-md text-[9.5px] font-bold ${statusBadge}">${s.status} • ${s.pipsLabel}</span>
+              <span class="text-xs font-mono font-black text-dfx-gold">${s.pipsLabel}</span>
             </div>
-            <div class="grid grid-cols-4 gap-1.5 text-center bg-dfx-black rounded-xl p-2 border border-slate-800/80 font-mono">
-              <div><span class="text-[9px] text-slate-400 block">ENTRY</span><span class="text-[11px] font-bold text-white">${s.entry}</span></div>
-              <div><span class="text-[9px] text-dfx-crimson block">SL</span><span class="text-[11px] font-bold text-dfx-crimson">${s.sl}</span></div>
-              <div><span class="text-[9px] text-emerald-400 block">TP 1</span><span class="text-[11px] font-bold text-emerald-400">${s.tp1}</span></div>
-              <div><span class="text-[9px] text-emerald-300 block">TP 2</span><span class="text-[11px] font-bold text-emerald-300">${s.tp2}</span></div>
+            <div class="grid grid-cols-4 gap-1.5 text-center font-mono text-[10.5px]">
+              <div class="rounded-lg bg-dfx-black border border-slate-800 p-1.5"><span class="block text-[8px] text-slate-400">ENTRY</span><b class="text-white">${s.entry}</b></div>
+              <div class="rounded-lg bg-dfx-black border border-slate-800 p-1.5"><span class="block text-[8px] text-slate-400">SL</span><b class="text-dfx-crimson">${s.sl}</b></div>
+              <div class="rounded-lg bg-dfx-black border border-slate-800 p-1.5"><span class="block text-[8px] text-slate-400">TP1</span><b class="text-emerald-400">${s.tp1}</b></div>
+              <div class="rounded-lg bg-dfx-black border border-slate-800 p-1.5"><span class="block text-[8px] text-slate-400">TP2</span><b class="text-emerald-300">${s.tp2}</b></div>
             </div>
             <div class="flex items-center justify-between text-[10px] text-slate-400">
-              <span>Keyakinan Analis: <b class="text-dfx-gold">${s.confidence}</b> • ${s.time}</span>
-              <button type="button" onclick="openFullChartForPair('OANDA:${s.pair}', '${s.pair}')" class="text-dfx-cyan font-bold hover:text-white">Lihat Chart &rsaquo;</button>
+              <span>Status: <b class="text-white">${s.status}</b> • WR ${s.confidence}</span>
+              <button type="button" onclick="openFullChartForPair('OANDA:${s.pair}', '${s.pair}')" class="text-dfx-cyan font-bold">Lihat Chart &rsaquo;</button>
             </div>
           </div>
         `;
       }).join('');
     }
-
     function filterSignals(status, btnEl) {
       document.querySelectorAll('.sig-filter').forEach(b => {
         b.className = 'sig-filter px-3 py-1.5 rounded-xl text-xs font-semibold bg-dfx-surface border border-slate-800 text-slate-300 shrink-0';
@@ -4133,6 +4242,73 @@
       renderSignals(status);
     }
 
+    function renderMasterJournal(group = 'TODAY') {
+      const container = document.getElementById('master-journal-list');
+      const wrEl = document.getElementById('jrn-stat-winrate');
+      const pipsEl = document.getElementById('jrn-stat-netpips');
+      const inputEl = document.getElementById('jrn-stat-input');
+      const list = group === 'WEEK' ? masterJournalData : masterJournalData.filter(j => j.dayGroup === group);
+
+      if (list.length === 0) {
+        if (wrEl) wrEl.textContent = '-';
+        if (pipsEl) {
+          pipsEl.textContent = '-';
+          pipsEl.className = 'text-sm font-mono font-black text-dfx-gold';
+        }
+        if (inputEl) inputEl.textContent = '-';
+      } else {
+        const wins = list.filter(j => j.resultType === 'WIN').length;
+        const losses = list.filter(j => j.resultType === 'LOSS').length;
+        const closed = wins + losses;
+        if (wrEl) wrEl.textContent = closed > 0 ? `${((wins / closed) * 100).toFixed(1)}%` : '-';
+
+        const totalPips = list.reduce((sum, j) => {
+          const match = String(j.resultText || '').match(/[+-]?\d+(\.\d+)?/);
+          return sum + (match ? parseFloat(match[0]) : 0);
+        }, 0);
+        if (pipsEl) {
+          const formatted = Number.isInteger(totalPips) ? totalPips.toString() : totalPips.toFixed(1);
+          pipsEl.textContent = totalPips > 0 ? `+${formatted}` : formatted;
+          pipsEl.className = totalPips < 0
+            ? 'text-sm font-mono font-black text-dfx-crimson'
+            : 'text-sm font-mono font-black text-dfx-gold';
+        }
+        if (inputEl) inputEl.textContent = `${list.length} Entry`;
+      }
+
+      if (!container) return;
+      if (list.length === 0) {
+        container.innerHTML = '<div class="rounded-2xl bg-dfx-surface border border-slate-800 p-4 text-center text-[11px] text-slate-400">Belum ada catatan journal pada periode ini.</div>';
+        return;
+      }
+      container.innerHTML = list.map(j => {
+        const isWin = j.resultType === 'WIN';
+        const isLoss = j.resultType === 'LOSS';
+        const resColor = isWin ? 'text-emerald-400' : isLoss ? 'text-dfx-crimson' : 'text-dfx-gold';
+        return `
+          <div class="rounded-2xl bg-dfx-surface border border-slate-800 p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-black text-white">${j.pair}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-dfx-blue/25 text-dfx-cyan text-[8.5px] font-bold">${j.direction}</span>
+                  <span class="text-[9px] text-slate-400">${j.setupTag}</span>
+                </div>
+                <span class="text-[9.5px] text-slate-500">${j.dateWib}</span>
+              </div>
+              <span class="text-xs font-mono font-black ${resColor}">${j.resultText}</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5 text-center font-mono text-[10px]">
+              <div class="rounded-lg bg-dfx-black border border-slate-800 py-1"><span class="block text-[7.5px] text-slate-500">ZONA</span><b class="text-white">${j.entryZone}</b></div>
+              <div class="rounded-lg bg-dfx-black border border-slate-800 py-1"><span class="block text-[7.5px] text-slate-500">SL</span><b class="text-dfx-crimson">${j.sl}</b></div>
+              <div class="rounded-lg bg-dfx-black border border-slate-800 py-1"><span class="block text-[7.5px] text-slate-500">TP1</span><b class="text-emerald-400">${j.tp1}</b></div>
+              <div class="rounded-lg bg-dfx-black border border-slate-800 py-1"><span class="block text-[7.5px] text-slate-500">TP2</span><b class="text-emerald-300">${j.tp2}</b></div>
+            </div>
+            <p class="text-[10.5px] text-slate-300 leading-relaxed">${j.masterNote}</p>
+          </div>
+        `;
+      }).join('');
+    }
     function filterMasterJournal(group, btnEl) {
       document.querySelectorAll('.mj-filter').forEach(b => {
         b.className = 'mj-filter px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-dfx-surface border border-slate-800 text-slate-300';
@@ -4141,221 +4317,174 @@
       renderMasterJournal(group);
     }
 
-    function renderMasterJournal(group = 'TODAY') {
-      const container = document.getElementById('master-journal-list');
+    function formatRelativeTime(ts) {
+      const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (diffSec < 60) return `${diffSec} dtk lalu`;
+      const m = Math.floor(diffSec / 60);
+      if (m < 60) return `${m} mnt lalu`;
+      const h = Math.floor(m / 60);
+      return `${h} jam lalu`;
+    }
+
+    function renderLiveNewsWire() {
+      const container = document.getElementById('live-news-wire-list');
+      const filtered = currentNewsTopic === 'ALL' ? liveNewsFeed : liveNewsFeed.filter(n => n.topic === currentNewsTopic);
+
+      if (liveNewsFeed.length > 0) {
+        const latest = liveNewsFeed[0];
+        const homeSnippet = document.getElementById('home-news-snippet');
+        const homeTime = document.getElementById('home-news-time');
+        const m1 = document.getElementById('marquee-news-text-1');
+        const m2 = document.getElementById('marquee-news-text-2');
+        if (homeSnippet) homeSnippet.textContent = latest.title;
+        if (homeTime) homeTime.textContent = formatRelativeTime(latest.createdAt);
+        if (m1) m1.textContent = latest.title;
+        if (m2) m2.textContent = latest.title;
+      }
+
       if (!container) return;
-      const list = group === 'WEEK' ? masterJournalData : masterJournalData.filter(j => j.dayGroup === group);
-      container.innerHTML = list.map(j => {
-        const isBuy = j.direction === 'BUY';
-        const dirBadge = isBuy ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/35' : 'bg-dfx-red/20 text-dfx-crimson border-dfx-red/35';
-        const resBadge = j.resultType === 'WIN' ? 'text-emerald-400 bg-emerald-500/15' : 'text-dfx-cyan bg-dfx-blue/20';
-        return `
-          <div class="bg-dfx-surface border border-slate-800 rounded-2xl p-3.5 space-y-2.5 shadow-md">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <div class="flex items-center gap-1.5">
-                  <span class="text-sm font-black text-white">${j.pair}</span>
-                  <span class="px-1.5 py-0.5 rounded border text-[9px] font-black ${dirBadge}">${j.direction}</span>
-                  <span class="text-[9.5px] font-semibold text-dfx-gold">${j.setupTag}</span>
-                </div>
-                <span class="text-[9.5px] font-mono text-slate-400 block mt-0.5">${j.dateWib}</span>
-              </div>
-              <span class="px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold ${resBadge}">${j.resultText}</span>
-            </div>
-            <div class="grid grid-cols-4 gap-1.5 text-center bg-dfx-black rounded-xl p-2 border border-slate-800/80 font-mono">
-              <div><span class="text-[8.5px] text-slate-400 block">ZONA</span><span class="text-[10.5px] font-bold text-white">${j.entryZone}</span></div>
-              <div><span class="text-[8.5px] text-dfx-crimson block">SL</span><span class="text-[10.5px] font-bold text-dfx-crimson">${j.sl}</span></div>
-              <div><span class="text-[8.5px] text-emerald-400 block">TP 1</span><span class="text-[10.5px] font-bold text-emerald-400">${j.tp1}</span></div>
-              <div><span class="text-[8.5px] text-emerald-300 block">TP 2</span><span class="text-[10.5px] font-bold text-emerald-300">${j.tp2}</span></div>
-            </div>
-            <p class="text-[10.5px] text-slate-300 leading-relaxed">${j.masterNote}</p>
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="rounded-2xl bg-dfx-surface border border-slate-800 p-4 text-center text-[11px] text-slate-400">Belum ada berita untuk topik ini.</div>';
+        return;
+      }
+      container.innerHTML = filtered.slice(0, 12).map(n => `
+        <article class="rounded-2xl bg-dfx-surface border ${n.isNew ? 'border-dfx-gold/50' : 'border-slate-800'} p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded border text-[8.5px] font-black ${n.tagStyle}">${n.tag}</span>
+            <span class="text-[9.5px] font-mono text-slate-400">${formatRelativeTime(n.createdAt)}</span>
           </div>
-        `;
-      }).join('');
+          <h4 class="text-xs font-black text-white leading-snug">${n.title}</h4>
+          <p class="text-[10.5px] text-slate-300 leading-relaxed">${n.summary}</p>
+          <div class="flex items-center justify-between pt-1 text-[9.5px]">
+            <span class="text-slate-500">${n.source}</span>
+            ${n.url ? `<a href="${n.url}" target="_blank" rel="noopener noreferrer" class="text-dfx-cyan font-bold">Baca Sumber &rsaquo;</a>` : ''}
+          </div>
+        </article>
+      `).join('');
     }
 
     function calculateLot() {
-      const balance = parseFloat(document.getElementById('calc-balance')?.value) || 0;
+      const bal = parseFloat(document.getElementById('calc-balance')?.value) || 0;
       const riskPct = parseFloat(document.getElementById('calc-risk')?.value) || 0;
       const slPips = parseFloat(document.getElementById('calc-sl')?.value) || 1;
-      const riskUsd = balance * (riskPct / 100);
-      const rawLot = riskUsd / (slPips * 10);
-      const lot = Math.max(0.01, Math.floor(rawLot * 100) / 100);
+      const riskUsd = bal * (riskPct / 100);
+      const lot = Math.max(0.01, riskUsd / (slPips * 10));
       const usdEl = document.getElementById('calc-result-usd');
       const lotEl = document.getElementById('calc-result-lot');
       if (usdEl) usdEl.textContent = `Max Risk: $${riskUsd.toFixed(2)}`;
       if (lotEl) lotEl.textContent = `${lot.toFixed(2)} Lot`;
     }
 
-    function appendChatBubble(sender, htmlText) {
-      const box = document.getElementById('chat-messages');
-      if (!box) return;
-      const wrapper = document.createElement('div');
-      if (sender === 'user') {
-        wrapper.className = 'flex justify-end';
-        wrapper.innerHTML = `<div class="bg-dfx-blue text-white rounded-2xl rounded-tr-none px-3 py-2 text-xs leading-relaxed max-w-[82%] shadow">${htmlText}</div>`;
-      } else {
-        wrapper.className = 'flex items-start gap-2.5';
-        wrapper.innerHTML = `
-          <div class="w-7 h-7 rounded-full bg-dfx-navy border border-dfx-gold/50 flex items-center justify-center text-[10px] font-black shrink-0 text-white">DFX</div>
-          <div class="bg-dfx-surface border border-slate-800 rounded-2xl rounded-tl-none p-3 text-xs text-slate-200 leading-relaxed max-w-[85%]">${htmlText}</div>
-        `;
-      }
-      box.appendChild(wrapper);
-      box.scrollTop = box.scrollHeight;
+    function askQuickQuestion(q) {
+      const inp = document.getElementById('chat-input');
+      if (inp) inp.value = q;
+      handleChatSubmit({ preventDefault: () => {} });
     }
-
-    function getAiReply(q) {
-      const text = q.toLowerCase();
-      if (text.includes('xau') || text.includes('emas') || text.includes('gold')) {
-        return 'Untuk <b>XAUUSD</b> saat ini struktur M15–H1 bertahan di atas zona Demand. Pantau konfirmasi di area <b>2654–2658</b> dengan SL terukur di bawah <b>2651</b> dan target bertahap ke <b>2666 / 2674</b>. Selalu gunakan risk 1–2% per posisi!';
-      }
-      if (text.includes('mahadana') || text.includes('legal') || text.includes('broker')) {
-        return '<b>PT. Mahadana Asta Berjangka</b> adalah pialang berjangka resmi mitra DjakartaFX yang terdaftar dan diawasi oleh <b>BAPPEBTI</b>, <b>JFX</b>, dan <b>ICDX</b> dengan sistem <i>Segregated Account</i>.';
-      }
-      if (text.includes('lot') || text.includes('risiko') || text.includes('risk')) {
-        return 'Rumus praktis lot XAUUSD: <b>Lot = (Modal × %Risk) ÷ (SL Pips × 10)</b>. Contoh modal $1.000, risk 2% ($20), SL 50 pips → rekomendasi <b>0.04 Lot</b>. Kamu bisa buka menu <b>Chart</b> untuk memakai kalkulator otomatis.';
-      }
-      return 'Terima kasih atas pertanyaannya! Saat ini saya bisa bantu jelaskan seputar <b>analisa XAUUSD</b>, <b>perhitungan lot</b>, <b>jadwal berita WIB</b>, atau <b>legalitas PT. Mahadana Asta Berjangka</b>.';
-    }
-
-    function askQuickQuestion(text) {
-      appendChatBubble('user', text);
-      setTimeout(() => appendChatBubble('ai', getAiReply(text)), 350);
-    }
-
     function handleChatSubmit(e) {
       e.preventDefault();
-      const input = document.getElementById('chat-input');
-      const val = input.value.trim();
-      if (!val) return;
-      input.value = '';
-      appendChatBubble('user', val);
-      setTimeout(() => appendChatBubble('ai', getAiReply(val)), 350);
+      const inp = document.getElementById('chat-input');
+      const box = document.getElementById('chat-messages');
+      if (!inp || !box) return;
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      box.innerHTML += `<div class="flex justify-end"><div class="bg-dfx-blue text-white rounded-2xl rounded-tr-none px-3 py-2 text-xs max-w-[82%]">${text}</div></div>`;
+      const q = text.toLowerCase();
+      let reply = 'Untuk pertanyaan ini, kamu bisa memantau tab Chart Live XAUUSD & Radar Signal harian kami.';
+      if (q.includes('xau') || q.includes('emas') || q.includes('analisa')) {
+        reply = 'XAUUSD saat ini fokus pada zona Demand M15 (2654–2658). Selama bertahan di atas area ini, bias tetap bullish menuju TP1 2666 dan TP2 2674.';
+      } else if (q.includes('mahadana') || q.includes('legal')) {
+        reply = '<b>PT. Mahadana Asta Berjangka</b> adalah pialang berjangka resmi dengan fasilitas <b>Segregated Account</b> yang diawasi oleh BAPPEBTI, OJK, JFX & ICDX.';
+      } else if (q.includes('lot') || q.includes('risiko')) {
+        reply = 'Gunakan rumus risiko 1–2% dari modal. Contoh modal $1.000 dengan risiko 2% ($20) dan SL 50 pips = <b>0.04 Lot</b>. Cek langsung di Kalkulator Lot!';
+      }
+      setTimeout(() => {
+        box.innerHTML += `<div class="flex items-start gap-2.5"><div class="w-7 h-7 rounded-full bg-dfx-navy border border-dfx-gold/50 flex items-center justify-center text-[10px] font-black shrink-0 text-white">DFX</div><div class="bg-dfx-surface border border-slate-800 rounded-2xl rounded-tl-none p-3 text-xs text-slate-200 leading-relaxed max-w-[85%]">${reply}</div></div>`;
+        box.scrollTop = box.scrollHeight;
+      }, 350);
     }
 
-    function orderStoreItem(itemName) {
-      showToast(`Pesanan "${itemName}" siap dihubungkan ke admin DjakartaFX!`);
-    }
+    function openBrokerModal() { document.getElementById('broker-modal')?.classList.remove('hidden'); }
+    function closeBrokerModal() { document.getElementById('broker-modal')?.classList.add('hidden'); }
+    function confirmBrokerRequest() { closeBrokerModal(); showToast('Membuka pendaftaran PT. Mahadana...'); }
+    function openSocial(name) { showToast(`Membuka ${name} resmi DjakartaFX...`); }
+    function orderStoreItem(item) { showToast(`Pesanan "${item}" siap diarahkan ke CS DjakartaFX!`); }
 
-    function openBrokerModal() {
-      document.getElementById('broker-modal')?.classList.remove('hidden');
+    function openImagePreview(src, title, price) {
+      document.getElementById('image-preview-img').src = src;
+      document.getElementById('image-preview-title').textContent = title;
+      document.getElementById('image-preview-price').textContent = price;
+      document.getElementById('image-preview-order-btn').onclick = () => {
+        closeImagePreview();
+        orderStoreItem(title);
+      };
+      document.getElementById('image-preview-modal')?.classList.remove('hidden');
     }
-    function closeBrokerModal() {
-      document.getElementById('broker-modal')?.classList.add('hidden');
-    }
-    function confirmBrokerRequest() {
-      closeBrokerModal();
-      showToast('Membuka halaman registrasi resmi PT. Mahadana Asta Berjangka...');
-    }
-
-    function openSocial(platform) {
-      showToast(`Membuka kanal resmi ${platform} DjakartaFX...`);
+    function closeImagePreview() {
+      document.getElementById('image-preview-modal')?.classList.add('hidden');
     }
 
     function copyReferralCode() {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText('P41106').catch(() => {});
-      }
-      showToast('Kode referral P41106 berhasil disalin!');
+      if (navigator.clipboard) navigator.clipboard.writeText('P41106').catch(() => {});
+      showToast('Kode referral P41106 disalin!');
+    }
+
+    function scrollStripBy(id, amount) {
+      const el = document.getElementById(id);
+      if (el) el.scrollBy({ left: amount, behavior: 'smooth' });
+    }
+
+    function enableHorizontalScroll(track) {
+      let isDown = false;
+      let startX = 0;
+      let scrollLeft = 0;
+      track.addEventListener('mousedown', (e) => {
+        isDown = true;
+        track.classList.add('is-dragging');
+        startX = e.pageX - track.offsetLeft;
+        scrollLeft = track.scrollLeft;
+      });
+      track.addEventListener('mouseleave', () => { isDown = false; track.classList.remove('is-dragging'); });
+      track.addEventListener('mouseup', () => { isDown = false; track.classList.remove('is-dragging'); });
+      track.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - track.offsetLeft;
+        track.scrollLeft = scrollLeft - (x - startX) * 1.4;
+      });
     }
 
     let toastTimer = null;
     function showToast(msg) {
       const box = document.getElementById('toast-box');
-      const text = document.getElementById('toast-text');
-      if (!box || !text) return;
-      text.textContent = msg;
+      const txt = document.getElementById('toast-text');
+      if (!box || !txt) return;
+      txt.textContent = msg;
       box.classList.remove('opacity-0');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => box.classList.add('opacity-0'), 2600);
+      toastTimer = setTimeout(() => box.classList.add('opacity-0'), 2800);
     }
 
-    function updateWibClock() {
-      const el = document.getElementById('wib-clock');
-      if (!el) return;
-      const now = new Date();
-      el.textContent = now.toLocaleTimeString('id-ID', {
-        timeZone: 'Asia/Jakarta',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false
-      }).replace(/\./g, ':') + ' WIB';
-    }
-
-    let partnerIdx = 0;
-    const partners = ['PT. Mahadana Asta Berjangka', 'PT. Cakra Elite Lumina'];
-    function startPartnerTextRotation() {
-      const el = document.getElementById('header-partner-text');
-      if (!el) return;
-      setInterval(() => {
-        el.classList.add('partner-fade-out');
-        setTimeout(() => {
-          partnerIdx = (partnerIdx + 1) % partners.length;
-          el.textContent = partners[partnerIdx];
-          el.classList.remove('partner-fade-out');
-        }, 250);
-      }, 3800);
-    }
-
-    function applySeasonalTheme() {
-      const now = new Date();
-      const month = now.getMonth() + 1;
-      const day = now.getDate();
-      const isXmasNewYear = (month === 12 && day >= 10) || (month === 1 && day <= 15);
-      if (!isXmasNewYear) return;
-
-      document.body.classList.add('season-xmas-newyear');
-      document.getElementById('home-season-banner')?.classList.remove('hidden');
-
-      const snowLayer = document.getElementById('seasonal-snow-layer');
-      if (!snowLayer) return;
-      snowLayer.classList.remove('hidden');
-      const glyphs = ['❄', '❅', '✻', '•'];
-      let html = '';
-      for (let i = 0; i < 18; i++) {
-        const left = (i * 5.7) % 100;
-        const size = 9 + (i % 4) * 3.5;
-        const dur = 8 + (i % 5) * 2.5;
-        const delay = (i * 0.7) % 8;
-        const anim = i % 2 === 0 ? 'snowFall' : 'snowSway';
-        const glyph = glyphs[i % glyphs.length];
-        html += `<span class="dfx-snowflake" style="left:${left}%;font-size:${size}px;animation-name:${anim};animation-duration:${dur}s;animation-delay:${delay}s;">${glyph}</span>`;
-      }
-      snowLayer.innerHTML = html;
-    }
-
-    let deferredPwaPrompt = null;
+    let deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
-      deferredPwaPrompt = e;
+      deferredPrompt = e;
+      const sub = document.getElementById('install-pwa-sub');
+      if (sub) sub.textContent = 'Ketuk untuk langsung install di HP';
     });
-
     function triggerPwaInstall() {
-      if (deferredPwaPrompt) {
-        deferredPwaPrompt.prompt();
-        deferredPwaPrompt.userChoice.then(() => { deferredPwaPrompt = null; });
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.finally(() => { deferredPrompt = null; });
         return;
       }
-      showToast('Untuk iOS: ketuk Share → Add to Home Screen.');
+      showToast('Gunakan menu browser: Tambah ke Layar Utama.');
     }
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
-    }
-
-    function startOpeningLoader() {
-      const loader = document.getElementById('opening-loader');
-      const status = document.getElementById('opening-loader-status');
-      if (!loader) return;
-      setTimeout(() => { if (status) status.textContent = 'Menghubungkan Chart & News Real-Time...'; }, 850);
-      setTimeout(() => {
-        loader.style.opacity = '0';
-        setTimeout(() => loader.classList.add('hidden'), 650);
-      }, 2100);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -4365,6 +4494,7 @@
       applySeasonalTheme();
       startOpeningLoader();
       renderHomeRunningSignals();
+      renderEbookShelf();
       renderWatchlistEducators();
       renderHomeNextEvent();
       renderLiveNewsWire();
